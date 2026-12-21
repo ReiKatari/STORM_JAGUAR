@@ -79,6 +79,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Canvas as ComposeCanvas
 import com.stormjaguar.emulator.R
+import com.stormjaguar.emulator.data.StormUserStorage
 import com.stormjaguar.emulator.data.JaguarPrefs
 import com.stormjaguar.emulator.model.ConsoleSystem
 import com.stormjaguar.emulator.model.SystemOverlayProfile
@@ -116,7 +117,7 @@ enum class SystemBezelStyle(
 }
 
 object BezelRepository {
-    fun bezelsDir(context: Context): File = File(context.filesDir, "bezels").apply { mkdirs() }
+    fun bezelsDir(context: Context): File = StormUserStorage.resolveSubdir(context, "bezels")
 
     private val studioCache = object : LruCache<String, ImageBitmap>(14 * 1024 * 1024) {
         override fun sizeOf(key: String, value: ImageBitmap): Int = (value.width * value.height * 4).coerceAtLeast(1)

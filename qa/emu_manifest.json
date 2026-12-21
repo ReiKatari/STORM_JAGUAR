@@ -2,10 +2,10 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM JAGUAR",
   "package": "com.stormjaguar.emulator",
-  "version": "1.0.1",
-  "version_code": 10001,
-  "previous_version": "1.0.0",
-  "rules_version_audited": 316,
+  "version": "1.0.2",
+  "version_code": 10002,
+  "previous_version": "1.0.1",
+  "rules_version_audited": 317,
   "platforms_verified": [
     "atari_jaguar",
     "atari_jaguar_cd",
@@ -24,7 +24,7 @@
   },
   "target_level": "EQ8",
   "status": "READY_FOR_BUILD",
-  "verified_at_utc": "2026-12-21T10:57:27Z",
+  "verified_at_utc": "2026-12-21T11:44:37Z",
   "screen_categories_verified": [
     "about_credits",
     "ingame_hud",
@@ -33,23 +33,23 @@
     "shader_preview",
     "sgw_store"
   ],
-  "artifact_path": "releases/STORM_JAGUAR_1.0.1.apk",
-  "artifact_sha256": "b853ad6c33cee99e68a27d1be215b7731912526333c3fa1ed3864143f0893094",
+  "artifact_path": "releases/STORM_JAGUAR_1.0.2.apk",
+  "artifact_sha256": "88bcf1a77693529c4aa84265caa8a46ce0f874cf29d39fb9f2f8d8d84da18bab",
   "release_artifacts": {
     "android_apk": {
-      "path": "releases/STORM_JAGUAR_1.0.1.apk",
-      "sha256": "b853ad6c33cee99e68a27d1be215b7731912526333c3fa1ed3864143f0893094",
-      "size_bytes": 24690830
+      "path": "releases/STORM_JAGUAR_1.0.2.apk",
+      "sha256": "88bcf1a77693529c4aa84265caa8a46ce0f874cf29d39fb9f2f8d8d84da18bab",
+      "size_bytes": 24693510
     },
     "windows_setup": {
-      "path": "releases/STORM_JAGUAR_1.0.1_Setup.exe",
-      "sha256": "c261c75ef8d95e93cd64ff8e64708482bd6cb49de39daace5050064306d81f3f",
+      "path": "releases/STORM_JAGUAR_1.0.2_Setup.exe",
+      "sha256": "128711ef327b43477a1d246b9e056b83e1d096c962a15ec6af242a5001338c66",
       "size_bytes": 129367976
     },
     "windows_zip": {
-      "path": "releases/STORM_JAGUAR_1.0.1_Windows.zip",
-      "sha256": "52537f75c01de362b1960461151b10fdc6309d887d088a4615a1b511be880aaa",
-      "size_bytes": 77221587
+      "path": "releases/STORM_JAGUAR_1.0.2_Windows.zip",
+      "sha256": "bfcf075e1a52fe53d7fa20d603a0739f127af9bac45789b3c48e76ad992c2aac",
+      "size_bytes": 77221615
     }
   },
   "runtime_checks": {
@@ -68,6 +68,7 @@
     "ui_canonical_12_locale_verified": true,
     "zero_hscroll_and_overlap_verified": true,
     "compiler_simd_wx_verified": true,
-    "hotpath_zero_alloc_verified": true
+    "hotpath_zero_alloc_verified": true,
+    "internal_storage_storm_root_verified": true
   }
 }

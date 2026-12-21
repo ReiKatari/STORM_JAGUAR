@@ -1,41 +1,39 @@
-# STORM JAGUAR 1.0.1
+# STORM JAGUAR 1.0.2
 
 ## Русский (RU)
-- Уникальная неоновая иконка без рамок `STORM JAGUAR` для Android (`logo.png`, `drawable/storm_jaguar_logo.png`, адаптивные `mipmap-*/ic_launcher*.png`) и Windows (`assets/icon_512.png`, `assets/AppIcon.ico`).
-- Полный русский `README.md` по эталонному шаблону с описанием платформ, форматов, управления, сборки и разделом «Благодарности и открытые проекты (Credits)».
-- Сохранены все улучшения Block 24 (316 правил): 12-локальная унификация UI, сворачиваемая 12-клавишная клавиатура Jaguar и кнопки `OPT1`/`OPT2` Lynx, `alignas(64)`, `rewind_scratch`, кэш `std::exp` в `StormAudioStereoPanorama.hpp` и Release-флаги `/Gy /OPT:REF /OPT:ICF`.
+- Единый каталог внутренней памяти `/storage/emulated/0/STORM JAGUAR/` со всеми стандартными подпапками (`bios`, `saves`, `states`, `cheats`, `covers`, `screenshots`, `shaders`, `bezels`, `roms`, `logs`, `settings`, `drivers`, `cache`), асинхронным созданием и безопасной неразрушающей миграцией (`StormUserStorage`, `E317`, 317 правил).
+- Сохранена полная совместимость со Scoped Storage (`getExternalFilesDir` / `filesDir`), уникальная иконка без рамок, полный русский `README.md` с благодарностями и все оптимизации Block 24.
 
 ## English (EN)
-- Added unique borderless neon `STORM JAGUAR` icon for Android (`logo.png`, `drawable/storm_jaguar_logo.png`, adaptive `mipmap-*/ic_launcher*.png`) and Windows (`assets/icon_512.png`, `assets/AppIcon.ico`).
-- Added full Russian `README.md` following the standard template with platforms, formats, controls, build instructions, and Credits.
-- Preserved all Block 24 (316 rules) fixes: 12-locale UI unification, collapsible Jaguar 12-key keypad and Lynx `OPT1`/`OPT2`, `alignas(64)`, `rewind_scratch`, cached `std::exp`, and Release flags.
+- Added unified internal storage root `/storage/emulated/0/STORM JAGUAR/` with all standard subdirectories, async creation, non-destructive migration, and Scoped Storage fallback (`StormUserStorage`, `E317`, 317 rules).
+- Preserved unique borderless icon, full Russian `README.md` with Credits, and all Block 24 optimizations.
 
 ## Espanol (ES)
-- Nuevo icono neon sin bordes `STORM JAGUAR`, `README.md` completo en ruso con creditos y paridad Block 24 (316 reglas).
+- Directorio unificado `/storage/emulated/0/STORM JAGUAR/` con todas las subcarpetas estandar, migracion segura y respaldo Scoped Storage (`E317`, 317 reglas).
 
 ## Francais (FR)
-- Nouvelle icone neon sans bordure `STORM JAGUAR`, `README.md` complet en russe avec credits et parite Block 24 (316 regles).
+- Dossier unifie `/storage/emulated/0/STORM JAGUAR/` avec tous les sous-dossiers standard, migration sure et repli Scoped Storage (`E317`, 317 regles).
 
 ## Deutsch (DE)
-- Neues rahmenloses Neon-Icon `STORM JAGUAR`, vollstandige russische `README.md` mit Danksagungen und Block-24-Paritat (316 Regeln).
+- Einheitliches Verzeichnis `/storage/emulated/0/STORM JAGUAR/` mit allen Standard-Unterordnern, sicherer Migration und Scoped-Storage-Fallback (`E317`, 317 Regeln).
 
 ## Italiano (IT)
-- Nuova icona neon senza bordi `STORM JAGUAR`, `README.md` completo in russo con crediti e parita Block 24 (316 regole).
+- Cartella unificata `/storage/emulated/0/STORM JAGUAR/` con tutte le sottocartelle standard, migrazione sicura e fallback Scoped Storage (`E317`, 317 regole).
 
 ## Portugues do Brasil (pt-BR)
-- Novo icone neon sem bordas `STORM JAGUAR`, `README.md` completo em russo com creditos e paridade Block 24 (316 regras).
+- Pasta unificada `/storage/emulated/0/STORM JAGUAR/` com todas as subpastas padrao, migracao segura e fallback Scoped Storage (`E317`, 317 regras).
 
 ## Bahasa Indonesia (ID)
-- Ikon neon tanpa bingkai baru `STORM JAGUAR`, `README.md` lengkap berbahasa Rusia dengan kredit dan paritas Block 24 (316 aturan).
+- Direktori terpadu `/storage/emulated/0/STORM JAGUAR/` dengan semua subfolder standar, migrasi aman, dan cadangan Scoped Storage (`E317`, 317 aturan).
 
 ## 日本語 (JA)
-- 独自のボーダーレスネオンアイコン`STORM JAGUAR`、クレジット付きロシア語`README.md`、Block 24（316ルール）の完全互換を適用しました。
+- 統一内部ストレージ`/storage/emulated/0/STORM JAGUAR/`と全標準サブフォルダ、非破壊移行、Scoped Storageフォールバックを追加しました（`E317`、317ルール）。
 
 ## 한국어 (KO)
-- 고유 테두리 없는 네온 `STORM JAGUAR` 아이콘, 크레딧이 포함된 러시아어 `README.md` 및 Block 24(316규칙) 호환을 적용했습니다.
+- 통합 내부 저장소 `/storage/emulated/0/STORM JAGUAR/` 및 모든 표준 하위 폴더, 안전한 마이그레이션, Scoped Storage 폴백을 추가했습니다(`E317`, 317규칙).
 
 ## 简体中文 (zh-Hans)
-- 全新无边框霓虹`STORM JAGUAR`图标、完整俄语`README.md`与致谢，以及Block 24（316条规则）全面对齐。
+- 新增统一内部存储目录 `/storage/emulated/0/STORM JAGUAR/` 及全部标准子目录、安全迁移与 Scoped Storage 回退（`E317`，317条规则）。
 
 ## हिन्दी (HI)
-- नया बॉर्डरलेस नियॉन `STORM JAGUAR` आइकन, क्रेडिट सहित पूरा रूसी `README.md` और Block 24 (316 नियम) संगतता लागू की गई।
+- एकीकृत आंतरिक संग्रहण `/storage/emulated/0/STORM JAGUAR/` सभी मानक उपफ़ोल्डरों, सुरक्षित माइग्रेशन और Scoped Storage फ़ॉलबैक के साथ जोड़ा गया (`E317`, 317 नियम)।

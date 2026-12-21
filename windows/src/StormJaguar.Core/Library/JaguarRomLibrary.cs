@@ -88,7 +88,7 @@ public sealed partial class JaguarRomLibrary
 
     public JaguarRomLibrary()
     {
-        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("STORM-JAGUAR/1.0.1 (Windows)");
+        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("STORM-JAGUAR/1.0.2 (Windows)");
         try
         {
             var initial = JaguarSettingsStore.Load();

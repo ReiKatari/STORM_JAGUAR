@@ -46,6 +46,7 @@ import com.stormjaguar.emulator.data.JaguarPrefs
 import com.stormjaguar.emulator.data.RaGameSession
 import com.stormjaguar.emulator.data.RetroAchievementsClient
 import com.stormjaguar.emulator.data.RomRepository
+import com.stormjaguar.emulator.data.StormUserStorage
 import com.stormjaguar.emulator.data.RomSaveFileManager
 import com.stormjaguar.emulator.data.ShaderRepository
 import com.stormjaguar.emulator.model.RomEntry
@@ -639,6 +640,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         supportActionBar?.hide()
         AppThemeManager.applyImmersiveFullscreen(this)
+        StormUserStorage.ensureAndMigrateAsync(this, force = true)
         StormUpdateSession.retryPendingInstallIfPermitted(this)
         installedMetaByUriState.value = JaguarPrefs.getSgwInstalledMeta()
         if (JaguarPrefs.consumeRomFoldersDirty()) {

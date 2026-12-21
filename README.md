@@ -6,12 +6,12 @@
 
 <p align="center">
   <strong>Кроссплатформенный эмулятор Atari Jaguar, Atari Jaguar CD и Atari Lynx для Android и Windows x64 (VirtualJaguar + Handy + Vulkan 1.1 + OpenGL ES 3.2 + RetroArch librashader + 3D-скины + системные безелы + RetroAchievements + интерфейс Watermelon / AuroraFluid)</strong><br />
-  Версия <code>1.0.1</code> | Платформы: <code>Android (arm64-v8a, armeabi-v7a, x86_64)</code> и <code>Windows x64</code>
+  Версия <code>1.0.2</code> | Платформы: <code>Android (arm64-v8a, armeabi-v7a, x86_64)</code> и <code>Windows x64</code>
 </p>
 
 <p align="center">
   <a href="https://github.com/ReiKatari/STORM_JAGUAR">GitHub Repository</a> -
-  <a href="https://github.com/ReiKatari/STORM_JAGUAR/releases/tag/1.0.1">Релиз STORM JAGUAR 1.0.1</a> -
+  <a href="https://github.com/ReiKatari/STORM_JAGUAR/releases/tag/1.0.2">Релиз STORM JAGUAR 1.0.2</a> -
   <a href="https://stormgamesworld.ru/programs?repo=STORM_JAGUAR">Страница на STORM GAMES WORLD</a> -
   <a href="PRIVACY_POLICY.md">Политика конфиденциальности (Privacy Policy)</a> -
   <a href="THIRD_PARTY_LICENSES.md">Лицензии и компоненты (Third-Party Licenses)</a>
@@ -27,7 +27,7 @@
 
 ---
 
-## Что нового в версии 1.0.1
+## Что нового в версии 1.0.2
 
 - **Уникальная неоновая иконка без рамок:** заменены временные ресурсы иконки на собственный фирменный логотип `STORM JAGUAR` для Android (`logo.png`, `drawable/storm_jaguar_logo.png`, адаптивные `mipmap-*/ic_launcher*.png`) и Windows (`assets/icon_512.png`, `assets/AppIcon.ico`).
 - **Полная русская документация и благодарности:** оформлен подробный `README.md` по эталонной структуре с описанием платформ, форматов, управления, сборки и полным списком авторов открытых библиотек.
@@ -97,9 +97,9 @@ dotnet publish windows/src/StormJaguar.Desktop/StormJaguar.Desktop.csproj -c Rel
 ```
 
 Готовые артефакты сохраняются в `releases/`:
-- `releases/STORM_JAGUAR_1.0.1.apk`
-- `releases/STORM_JAGUAR_1.0.1_Windows.zip`
-- `releases/STORM_JAGUAR_1.0.1_Setup.exe`
+- `releases/STORM_JAGUAR_1.0.2.apk`
+- `releases/STORM_JAGUAR_1.0.2_Windows.zip`
+- `releases/STORM_JAGUAR_1.0.2_Setup.exe`
 
 ---
 

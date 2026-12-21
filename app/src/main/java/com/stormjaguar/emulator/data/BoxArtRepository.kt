@@ -44,7 +44,7 @@ import java.util.concurrent.TimeUnit
  */
 object BoxArtRepository {
     private const val TAG = "BoxArtRepository"
-    private const val USER_AGENT = "STORM-JAGUAR/1.0.1 (Android)"
+    private const val USER_AGENT = "STORM-JAGUAR/1.0.2 (Android)"
     private const val FUZZY_MATCH_THRESHOLD = 0.58
 
     private const val REPO_GB = "Atari_-_Jaguar"
@@ -98,7 +98,7 @@ object BoxArtRepository {
         File(context.filesDir, "ra_boxart").apply { mkdirs() }
 
     private fun customDir(context: Context): File =
-        File(context.filesDir, "custom_covers").apply { mkdirs() }
+        File(StormUserStorage.resolveSubdir(context, "covers"), "custom").apply { mkdirs() }
 
     private fun downloadedIndexFile(context: Context, system: ConsoleSystem): File =
         File(libretroCacheDir(context), "gh_index_jaguar_${system.name.lowercase()}_v4.txt")

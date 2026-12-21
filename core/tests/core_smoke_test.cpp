@@ -75,7 +75,7 @@ static std::vector<uint8_t> make_synthetic_jaguar_rom() {
 
 int main() {
     std::printf("[SMOKE] STORM JAGUAR %s\n", storm_jaguar_version());
-    assert(std::strcmp(storm_jaguar_version(), "1.0.1") == 0);
+    assert(std::strcmp(storm_jaguar_version(), "1.0.2") == 0);
     StormJaguarContext* ctx = storm_jaguar_create();
     assert(ctx != nullptr);
     storm_jaguar_set_audio_stereo_panorama(ctx, 6);
