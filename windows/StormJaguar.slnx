@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Storm.AuroraFluid.Kit/Storm.AuroraFluid.Kit.csproj" />
+    <Project Path="src/StormJaguar.Core/StormJaguar.Core.csproj" />
+    <Project Path="src/StormJaguar.UI/StormJaguar.UI.csproj" />
+    <Project Path="src/StormJaguar.Desktop/StormJaguar.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/installer/">
+    <Project Path="installer/StormJaguar.Installer.csproj" />
+  </Folder>
+</Solution>

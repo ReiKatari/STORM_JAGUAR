@@ -1,0 +1,73 @@
+{
+  "schema": "storm.emu.qa/1",
+  "emulator": "STORM JAGUAR",
+  "package": "com.stormjaguar.emulator",
+  "version": "1.0.0",
+  "version_code": 10000,
+  "previous_version": null,
+  "rules_version_audited": 316,
+  "platforms_verified": [
+    "atari_jaguar",
+    "atari_jaguar_cd",
+    "atari_cojag",
+    "atari_lynx"
+  ],
+  "sgw_platform_ids": {
+    "atari_jaguar": 45,
+    "atari_jaguar_cd": 68,
+    "atari_cojag": 408,
+    "atari_lynx": 46
+  },
+  "cores_pinned": {
+    "virtualjaguar": "f0f6e0e0f82cecb9ec1157ec60a22492a23e7fcb",
+    "handy": "bc55d462f0b2d6b073ea93dc552ebd73cec60fd1"
+  },
+  "target_level": "EQ8",
+  "status": "READY_FOR_BUILD",
+  "verified_at_utc": "2026-12-21T08:06:24Z",
+  "screen_categories_verified": [
+    "about_credits",
+    "ingame_hud",
+    "library",
+    "settings",
+    "shader_preview",
+    "sgw_store"
+  ],
+  "artifact_path": "releases/STORM_JAGUAR_1.0.0.apk",
+  "artifact_sha256": "61e12255cdd3d7a9a7a7680299b3383c8a64a912d765022c274c390fc089d8b0",
+  "release_artifacts": {
+    "android_apk": {
+      "path": "releases/STORM_JAGUAR_1.0.0.apk",
+      "sha256": "61e12255cdd3d7a9a7a7680299b3383c8a64a912d765022c274c390fc089d8b0",
+      "size_bytes": 24293674
+    },
+    "windows_setup": {
+      "path": "releases/STORM_JAGUAR_1.0.0_Setup.exe",
+      "sha256": "a31e602d370a694678619cdc37148318599f9bdc6cda6751f0462594327b06c9",
+      "size_bytes": 129050536
+    },
+    "windows_zip": {
+      "path": "releases/STORM_JAGUAR_1.0.0_Windows.zip",
+      "sha256": "531eccfa22b7cc2e85ac6fc463205f3764f061e198f8dffbb841482f42031627",
+      "size_bytes": 76998222
+    }
+  },
+  "runtime_checks": {
+    "vulkan_and_gles_boot": true,
+    "frame_pacing_60fps": true,
+    "shader_live_preview_verified": true,
+    "sgw_one_tap_verified": true,
+    "save_reload_verified": true,
+    "ra_hardcore_lock_verified": true,
+    "settings_zero_crashes": true,
+    "all_platforms_boot_verified": true,
+    "audio_clean_verified": true,
+    "rewind_slowmo_verified": true,
+    "hotkey_no_overlap_verified": true,
+    "windows_parity_verified": true,
+    "ui_canonical_12_locale_verified": true,
+    "zero_hscroll_and_overlap_verified": true,
+    "compiler_simd_wx_verified": true,
+    "hotpath_zero_alloc_verified": true
+  }
+}

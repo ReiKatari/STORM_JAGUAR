@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "skins": [
+    {
+      "id": "atari_jaguar__classic_3d",
+      "platform": "atari_jaguar",
+      "style": "classic_3d",
+      "assetFile": "atari_jaguar/classic_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_jaguar__pearl_white_3d",
+      "platform": "atari_jaguar",
+      "style": "pearl_white_3d",
+      "assetFile": "atari_jaguar/pearl_white_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_jaguar__cobalt_matte_3d",
+      "platform": "atari_jaguar",
+      "style": "cobalt_matte_3d",
+      "assetFile": "atari_jaguar/cobalt_matte_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_jaguar__obsidian_3d",
+      "platform": "atari_jaguar",
+      "style": "obsidian_3d",
+      "assetFile": "atari_jaguar/obsidian_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_jaguar__atomic_smoke_3d",
+      "platform": "atari_jaguar",
+      "style": "atomic_smoke_3d",
+      "assetFile": "atari_jaguar/atomic_smoke_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_cojag__classic_3d",
+      "platform": "atari_cojag",
+      "style": "classic_3d",
+      "assetFile": "atari_cojag/classic_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0597,
+          "top": 0.12,
+          "right": 0.9403,
+          "bottom": 0.3844
+        }
+      ]
+    },
+    {
+      "id": "atari_cojag__pearl_white_3d",
+      "platform": "atari_cojag",
+      "style": "pearl_white_3d",
+      "assetFile": "atari_cojag/pearl_white_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0597,
+          "top": 0.12,
+          "right": 0.9403,
+          "bottom": 0.3844
+        }
+      ]
+    },
+    {
+      "id": "atari_cojag__cobalt_matte_3d",
+      "platform": "atari_cojag",
+      "style": "cobalt_matte_3d",
+      "assetFile": "atari_cojag/cobalt_matte_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0597,
+          "top": 0.12,
+          "right": 0.9403,
+          "bottom": 0.3844
+        }
+      ]
+    },
+    {
+      "id": "atari_cojag__obsidian_3d",
+      "platform": "atari_cojag",
+      "style": "obsidian_3d",
+      "assetFile": "atari_cojag/obsidian_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0597,
+          "top": 0.12,
+          "right": 0.9403,
+          "bottom": 0.3844
+        }
+      ]
+    },
+    {
+      "id": "atari_cojag__atomic_smoke_3d",
+      "platform": "atari_cojag",
+      "style": "atomic_smoke_3d",
+      "assetFile": "atari_cojag/atomic_smoke_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.0597,
+          "top": 0.12,
+          "right": 0.9403,
+          "bottom": 0.3844
+        }
+      ]
+    },
+    {
+      "id": "atari_jaguar_cd__classic_3d",
+      "platform": "atari_jaguar_cd",
+      "style": "classic_3d",
+      "assetFile": "atari_jaguar_cd/classic_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_jaguar_cd__pearl_white_3d",
+      "platform": "atari_jaguar_cd",
+      "style": "pearl_white_3d",
+      "assetFile": "atari_jaguar_cd/pearl_white_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_jaguar_cd__cobalt_matte_3d",
+      "platform": "atari_jaguar_cd",
+      "style": "cobalt_matte_3d",
+      "assetFile": "atari_jaguar_cd/cobalt_matte_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_jaguar_cd__obsidian_3d",
+      "platform": "atari_jaguar_cd",
+      "style": "obsidian_3d",
+      "assetFile": "atari_jaguar_cd/obsidian_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_jaguar_cd__atomic_smoke_3d",
+      "platform": "atari_jaguar_cd",
+      "style": "atomic_smoke_3d",
+      "assetFile": "atari_jaguar_cd/atomic_smoke_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_lynx__classic_3d",
+      "platform": "atari_lynx",
+      "style": "classic_3d",
+      "assetFile": "atari_lynx/classic_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_lynx__pearl_white_3d",
+      "platform": "atari_lynx",
+      "style": "pearl_white_3d",
+      "assetFile": "atari_lynx/pearl_white_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_lynx__cobalt_matte_3d",
+      "platform": "atari_lynx",
+      "style": "cobalt_matte_3d",
+      "assetFile": "atari_lynx/cobalt_matte_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_lynx__obsidian_3d",
+      "platform": "atari_lynx",
+      "style": "obsidian_3d",
+      "assetFile": "atari_lynx/obsidian_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    },
+    {
+      "id": "atari_lynx__atomic_smoke_3d",
+      "platform": "atari_lynx",
+      "style": "atomic_smoke_3d",
+      "assetFile": "atari_lynx/atomic_smoke_3d.webp",
+      "dual": false,
+      "cutouts": [
+        {
+          "left": 0.1194,
+          "top": 0.1075,
+          "right": 0.8806,
+          "bottom": 0.4156
+        }
+      ]
+    }
+  ]
+}
