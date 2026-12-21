@@ -26,7 +26,7 @@ public readonly record struct OverlayHitbox(StormKeyMask Key, Rect Bounds, bool 
 
 /// <summary>
 /// Per-System Overlay & Interactive Button Deck renderer using SkiaSharp.
-/// Renders selectable bezel/deck styles and authentic GB/GBC/GBA buttons (hiding L/R on GB/GBC by default).
+/// Renders selectable bezel/deck styles and authentic Atari Jaguar / Lynx buttons (hiding L/R on Jaguar/Lynx by default).
 /// </summary>
 public static class JaguarOverlayRenderer
 {

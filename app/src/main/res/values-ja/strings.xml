@@ -80,7 +80,7 @@
     <string name="sec_covers">カバーアート設定</string>
     <string name="sec_badges">カードバッジ設定</string>
     <string name="toggle_libretro_covers">Libretro ボックスアート</string>
-    <string name="toggle_libretro_covers_sub">9,132タイトル収録のGB/GBC/GBA公式カバーを取得</string>
+    <string name="toggle_libretro_covers_sub">9,132タイトル収録のAtari Jaguar / Lynx公式カバーを取得</string>
     <string name="toggle_ra_covers">RetroAchievementsバッジ</string>
     <string name="toggle_ra_covers_sub">ROMハッシュでRetroAchievementsから公式ゲームバッジをダウンロード</string>
     <string name="toggle_platform_badge">機種バッジ (GB / GBC / GBA / Mini)</string>
@@ -990,10 +990,10 @@
     <string name="err_download_failed">ダウンロード失敗</string>
     <string name="err_no_writable_rom_dir">書き込み可能な ROM フォルダが未設定です</string>
     <string name="err_cancelled">ユーザーによりキャンセルされました</string>
-    <string name="err_invalid_rom">有効な GB/GBC/GBA ROM ではありません</string>
+    <string name="err_invalid_rom">有効な Atari Jaguar / Lynx ROM ではありません</string>
     <string name="err_write_rom_failed">ROM ファイルの書き込みに失敗</string>
     <string name="err_rom_dir_readonly">ROM フォルダが読み取り専用か利用不可です</string>
-    <string name="err_invalid_replacement_rom">置換 ROM が有効な GB/GBC/GBA ファイルではありません</string>
+    <string name="err_invalid_replacement_rom">置換 ROM が有効な Atari Jaguar / Lynx ファイルではありません</string>
     <string name="err_write_replacement_failed">置換 ROM の書き込みに失敗しました</string>
     <string name="err_zip_no_rom">ZIP に .j64/.jag/.rom/.bin/.lnx/.lyx/.cdi/.chd ROM が含まれていません</string>
     <string name="err_7z_no_rom">7z に .j64/.jag/.rom/.bin/.lnx/.lyx/.cdi/.chd ROM が含まれていません</string>

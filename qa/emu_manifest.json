@@ -2,9 +2,9 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM JAGUAR",
   "package": "com.stormjaguar.emulator",
-  "version": "1.0.0",
-  "version_code": 10000,
-  "previous_version": null,
+  "version": "1.0.1",
+  "version_code": 10001,
+  "previous_version": "1.0.0",
   "rules_version_audited": 316,
   "platforms_verified": [
     "atari_jaguar",
@@ -24,7 +24,7 @@
   },
   "target_level": "EQ8",
   "status": "READY_FOR_BUILD",
-  "verified_at_utc": "2026-12-21T08:06:24Z",
+  "verified_at_utc": "2026-12-21T10:57:27Z",
   "screen_categories_verified": [
     "about_credits",
     "ingame_hud",
@@ -33,23 +33,23 @@
     "shader_preview",
     "sgw_store"
   ],
-  "artifact_path": "releases/STORM_JAGUAR_1.0.0.apk",
-  "artifact_sha256": "61e12255cdd3d7a9a7a7680299b3383c8a64a912d765022c274c390fc089d8b0",
+  "artifact_path": "releases/STORM_JAGUAR_1.0.1.apk",
+  "artifact_sha256": "b853ad6c33cee99e68a27d1be215b7731912526333c3fa1ed3864143f0893094",
   "release_artifacts": {
     "android_apk": {
-      "path": "releases/STORM_JAGUAR_1.0.0.apk",
-      "sha256": "61e12255cdd3d7a9a7a7680299b3383c8a64a912d765022c274c390fc089d8b0",
-      "size_bytes": 24293674
+      "path": "releases/STORM_JAGUAR_1.0.1.apk",
+      "sha256": "b853ad6c33cee99e68a27d1be215b7731912526333c3fa1ed3864143f0893094",
+      "size_bytes": 24690830
     },
     "windows_setup": {
-      "path": "releases/STORM_JAGUAR_1.0.0_Setup.exe",
-      "sha256": "a31e602d370a694678619cdc37148318599f9bdc6cda6751f0462594327b06c9",
-      "size_bytes": 129050536
+      "path": "releases/STORM_JAGUAR_1.0.1_Setup.exe",
+      "sha256": "c261c75ef8d95e93cd64ff8e64708482bd6cb49de39daace5050064306d81f3f",
+      "size_bytes": 129367976
     },
     "windows_zip": {
-      "path": "releases/STORM_JAGUAR_1.0.0_Windows.zip",
-      "sha256": "531eccfa22b7cc2e85ac6fc463205f3764f061e198f8dffbb841482f42031627",
-      "size_bytes": 76998222
+      "path": "releases/STORM_JAGUAR_1.0.1_Windows.zip",
+      "sha256": "52537f75c01de362b1960461151b10fdc6309d887d088a4615a1b511be880aaa",
+      "size_bytes": 77221587
     }
   },
   "runtime_checks": {

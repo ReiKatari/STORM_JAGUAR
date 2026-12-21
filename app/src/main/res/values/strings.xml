@@ -80,7 +80,7 @@
     <string name="sec_covers">Cover Art Sources</string>
     <string name="sec_badges">Card Badges</string>
     <string name="toggle_libretro_covers">Libretro BoxArt Covers</string>
-    <string name="toggle_libretro_covers_sub">Official boxart from 9,132-title GB/GBC/GBA index (GitHub + jsDelivr)</string>
+    <string name="toggle_libretro_covers_sub">Official boxart from Atari Jaguar / Lynx index (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">RetroAchievements Badges</string>
     <string name="toggle_ra_covers_sub">Download official game badges from RetroAchievements by ROM hash</string>
     <string name="toggle_platform_badge">Platform Badge (GB / GBC / GBA / Mini)</string>
@@ -990,10 +990,10 @@
     <string name="err_download_failed">Download failed</string>
     <string name="err_no_writable_rom_dir">No writable ROM folder configured</string>
     <string name="err_cancelled">Cancelled by user</string>
-    <string name="err_invalid_rom">Downloaded file is not a valid GB/GBC/GBA ROM</string>
+    <string name="err_invalid_rom">Downloaded file is not a valid Atari Jaguar / Lynx ROM</string>
     <string name="err_write_rom_failed">Failed to write ROM file</string>
     <string name="err_rom_dir_readonly">ROM folder is read-only or unavailable</string>
-    <string name="err_invalid_replacement_rom">Replacement ROM is not a valid GB/GBC/GBA file</string>
+    <string name="err_invalid_replacement_rom">Replacement ROM is not a valid Atari Jaguar / Lynx file</string>
     <string name="err_write_replacement_failed">Failed to write replacement ROM</string>
     <string name="err_zip_no_rom">ZIP archive contains no .j64/.jag/.rom/.bin/.lnx/.lyx/.cdi/.chd ROM file</string>
     <string name="err_7z_no_rom">7z archive contains no .j64/.jag/.rom/.bin/.lnx/.lyx/.cdi/.chd ROM file</string>

@@ -25,7 +25,7 @@ import java.util.zip.ZipInputStream
 object RomFileReplacementManager {
     private const val TAG = "RomFileReplacement"
     private const val MIN_VALID_ROM_BYTES = 512L
-    private val romExtensions = setOf("gb", "gbc", "gba", "sgb", "min", "pocket")
+    private val romExtensions = setOf("j64", "jag", "rom", "abs", "cof", "bin", "prg", "chd", "cdi", "cue", "lnx", "lyx", "o")
 
     suspend fun downloadNewRom(
         context: Context,
@@ -164,7 +164,7 @@ object RomFileReplacementManager {
             val (romPayload, cleanTargetName) = prepareRomPayload(partFile, outcome.suggestedFileName, entry)
             extractedTempFile = if (romPayload.absolutePath != partFile.absolutePath) romPayload else null
 
-            // 3. Verify payload (>= 512 bytes, valid GB/GBC/GBA ROM, not HTML/JSON/archive)
+            // 3. Verify payload (>= 512 bytes, valid Atari Jaguar / Lynx ROM, not HTML/JSON/archive)
             verifyRomPayload(romPayload)
             val inspectedPayload = RomRepository.inspectUri(context, Uri.fromFile(romPayload), cleanTargetName)
                 ?: return@withContext SgwReplaceResult(
@@ -431,10 +431,10 @@ object RomFileReplacementManager {
     }
 
     private fun defaultExtFor(platform: SgwPlatform): String = when (platform) {
-        SgwPlatform.GB, SgwPlatform.SGB, SgwPlatform.ANALOGUE_POCKET -> "gb"
-        SgwPlatform.GBC -> "gbc"
-        SgwPlatform.GBA -> "gba"
-        SgwPlatform.POKEMON_MINI -> "min"
+        SgwPlatform.GB, SgwPlatform.ANALOGUE_POCKET, SgwPlatform.GBA -> "j64"
+        SgwPlatform.GBC -> "chd"
+        SgwPlatform.GBA -> "j64"
+        SgwPlatform.SGB, SgwPlatform.POKEMON_MINI -> "lnx"
     }
 
     private fun sanitizeArchiveRomEntryName(rawEntryName: String): String? {

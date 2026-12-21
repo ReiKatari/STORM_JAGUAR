@@ -14,7 +14,7 @@ using StormJaguar.UI.Common;
 namespace StormJaguar.UI.Views.Emulation;
 
 /// <summary>
-/// Animated 3D GB/GBC/GBA neon STORM boot splash overlay matching the STORM ecosystem style.
+/// Animated 3D Atari Jaguar / Lynx neon STORM boot splash overlay matching the STORM ecosystem style.
 /// </summary>
 public class Jaguar3DBootOverlay : Border
 {

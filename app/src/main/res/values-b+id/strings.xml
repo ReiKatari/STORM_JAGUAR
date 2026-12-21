@@ -80,7 +80,7 @@
     <string name="sec_covers">Sumber Sampul</string>
     <string name="sec_badges">Lencana Kartu</string>
     <string name="toggle_libretro_covers">Sampul BoxArt Libretro</string>
-    <string name="toggle_libretro_covers_sub">Official boxart from 9,132-title GB/GBC/GBA index (GitHub + jsDelivr)</string>
+    <string name="toggle_libretro_covers_sub">Official boxart from Atari Jaguar / Lynx index (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">Lencana RetroAchievements</string>
     <string name="toggle_ra_covers_sub">Unduh lencana game resmi dari RetroAchievements berdasarkan hash ROM</string>
     <string name="toggle_platform_badge">Lencana Platform (GB / GBC / GBA / Mini)</string>
@@ -986,10 +986,10 @@
     <string name="err_download_failed">Unduhan gagal</string>
     <string name="err_no_writable_rom_dir">Tidak ada folder ROM yang dapat ditulis</string>
     <string name="err_cancelled">Dibatalkan oleh pengguna</string>
-    <string name="err_invalid_rom">Downloaded file is not a valid GB/GBC/GBA ROM</string>
+    <string name="err_invalid_rom">Downloaded file is not a valid Atari Jaguar / Lynx ROM</string>
     <string name="err_write_rom_failed">Gagal menulis berkas ROM</string>
     <string name="err_rom_dir_readonly">Folder ROM hanya baca atau tidak tersedia</string>
-    <string name="err_invalid_replacement_rom">Replacement ROM is not a valid GB/GBC/GBA file</string>
+    <string name="err_invalid_replacement_rom">Replacement ROM is not a valid Atari Jaguar / Lynx file</string>
     <string name="err_write_replacement_failed">Gagal menulis ROM pengganti</string>
     <string name="err_zip_no_rom">Arsip ZIP tidak berisi berkas ROM .j64/.jag/.rom/.bin/.lnx/.lyx/.cdi/.chd</string>
     <string name="err_7z_no_rom">Arsip 7z tidak berisi berkas ROM .j64/.jag/.rom/.bin/.lnx/.lyx/.cdi/.chd</string>

@@ -35,7 +35,7 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Dual-source boxart repository (STORM JAGUAR parity):
- * 1. Libretro Thumbnails via bundled 9,132-title offline index (GB / GBC / GBA)
+ * 1. Libretro Thumbnails via Atari Jaguar / Jaguar CD / Lynx index
  *    with raw.githubusercontent.com primary + cdn.jsdelivr.net mirror fallback.
  * 2. RetroAchievements official boxart / title art via independent toggle.
  * 3. Custom user-selected cover image.
@@ -44,13 +44,13 @@ import java.util.concurrent.TimeUnit
  */
 object BoxArtRepository {
     private const val TAG = "BoxArtRepository"
-    private const val USER_AGENT = "STORM-JAGUAR/2.10.1 (Android)"
+    private const val USER_AGENT = "STORM-JAGUAR/1.0.1 (Android)"
     private const val FUZZY_MATCH_THRESHOLD = 0.58
 
-    private const val REPO_GB = "Nintendo_-_Game_Boy"
-    private const val REPO_GBC = "Nintendo_-_Game_Boy_Color"
-    private const val REPO_GBA = "Nintendo_-_Game_Boy_Advance"
-    private const val REPO_POKEMON_MINI = "Nintendo_-_Pokemon_Mini"
+    private const val REPO_GB = "Atari_-_Jaguar"
+    private const val REPO_GBC = "Atari_-_Jaguar_CD"
+    private const val REPO_GBA = "Atari_-_Jaguar"
+    private const val REPO_POKEMON_MINI = "Atari_-_Lynx"
 
     private data class IndexEntry(
         val fileName: String,
@@ -89,7 +89,7 @@ object BoxArtRepository {
     private val failedSgw = ConcurrentHashMap<String, Long>()
 
     private fun libretroCacheDir(context: Context): File =
-        File(context.filesDir, "boxart").apply { mkdirs() }
+        File(context.filesDir, "boxart_jaguar").apply { mkdirs() }
 
     private fun sgwCoverCacheDir(context: Context): File =
         File(context.cacheDir, "sgw_covers").apply { mkdirs() }
@@ -101,25 +101,25 @@ object BoxArtRepository {
         File(context.filesDir, "custom_covers").apply { mkdirs() }
 
     private fun downloadedIndexFile(context: Context, system: ConsoleSystem): File =
-        File(libretroCacheDir(context), "gh_index_${system.name.lowercase()}_v3.txt")
+        File(libretroCacheDir(context), "gh_index_jaguar_${system.name.lowercase()}_v4.txt")
 
     private fun coverKey(rom: RomEntry): String {
-        val base = rom.md5.ifBlank { rom.crc32.toString(16) }.ifBlank { rom.fileName.hashCode().toString() }
+        val base = rom.md5.ifBlank { if (rom.crc32 != 0L) rom.crc32.toString(16) else "" }.ifBlank { "${rom.fileName}_${rom.romSize}".hashCode().toUInt().toString(16) }
         return "${rom.consoleSystem.name.lowercase()}_${base.replace(Regex("[^a-zA-Z0-9_-]"), "_")}"
     }
 
     private fun repoNameFor(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> REPO_GB
+        ConsoleSystem.GB, ConsoleSystem.ANALOGUE_POCKET, ConsoleSystem.GBA -> REPO_GB
         ConsoleSystem.GBC -> REPO_GBC
         ConsoleSystem.GBA -> REPO_GBA
-        ConsoleSystem.POKEMON_MINI -> REPO_POKEMON_MINI
+        ConsoleSystem.SGB, ConsoleSystem.POKEMON_MINI -> REPO_POKEMON_MINI
     }
 
     private fun assetNameFor(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> "boxart_index/gb.txt"
-        ConsoleSystem.GBC -> "boxart_index/gbc.txt"
-        ConsoleSystem.GBA -> "boxart_index/gba.txt"
-        ConsoleSystem.POKEMON_MINI -> "boxart_index/pokemini.txt"
+        ConsoleSystem.GB, ConsoleSystem.ANALOGUE_POCKET, ConsoleSystem.GBA -> "boxart_index/jaguar.txt"
+        ConsoleSystem.GBC -> "boxart_index/jaguar_cd.txt"
+        ConsoleSystem.GBA -> "boxart_index/jaguar.txt"
+        ConsoleSystem.SGB, ConsoleSystem.POKEMON_MINI -> "boxart_index/lynx.txt"
     }
 
     private fun buildImageUrls(system: ConsoleSystem, fileName: String, folder: String = "Named_Boxarts"): List<String> {

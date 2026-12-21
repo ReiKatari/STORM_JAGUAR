@@ -8,12 +8,12 @@ enum class ConsoleSystem(
     val fullName: String,
     val linkedGroup: String,
 ) {
-    GB("Nintendo Game Boy", "Nintendo Game Boy", "gb_family"),
-    SGB("Super Game Boy", "Super Game Boy", "sgb"),
-    ANALOGUE_POCKET("Analogue Pocket", "Analogue Pocket", "gb_family"),
-    GBC("Nintendo Game Boy Color", "Nintendo Game Boy Color", "gbc"),
-    GBA("Nintendo Game Boy Advance", "Nintendo Game Boy Advance", "gba"),
-    POKEMON_MINI("Nintendo Pokemon Mini", "Nintendo Pokemon Mini", "pokemon_mini");
+    GB("Atari Jaguar", "Atari Jaguar", "jaguar_family"),
+    SGB("Atari Lynx", "Atari Lynx", "lynx"),
+    ANALOGUE_POCKET("Atari Jaguar Homebrew", "Atari Jaguar Homebrew", "jaguar_family"),
+    GBC("Atari Jaguar CD", "Atari Jaguar CD", "jaguar_cd"),
+    GBA("Atari Cojag", "Atari Cojag", "cojag"),
+    POKEMON_MINI("Atari Lynx II", "Atari Lynx II", "lynx");
 
     val isArcadeSystem: Boolean
         get() = false
@@ -268,7 +268,7 @@ data class SystemOverlayProfile(
     val stickStyle: String = "classic",
     val hotkeyStyle: String = "circle",
     val buttonIconOverrides: Map<String, String> = emptyMap(),
-    val uiThemeKey: String = "", // "" = follow app theme, or any Theme.preferenceValue per GB/GBC/GBA!
+    val uiThemeKey: String = "", // "" = follow app theme, or any Theme.preferenceValue per Atari Jaguar / Lynx!
     val shaderOverlay: Int = NativeCore.FILTER_NEAREST,
     val retroArchShaderPath: String = "",
     val bezelStyle: String = "none",

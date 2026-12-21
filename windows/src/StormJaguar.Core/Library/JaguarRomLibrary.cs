@@ -88,7 +88,7 @@ public sealed partial class JaguarRomLibrary
 
     public JaguarRomLibrary()
     {
-        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("STORM-JAGUAR/2.13.5 (Windows)");
+        _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd("STORM-JAGUAR/1.0.1 (Windows)");
         try
         {
             var initial = JaguarSettingsStore.Load();
@@ -153,7 +153,7 @@ public sealed partial class JaguarRomLibrary
     public static bool IsSupportedRomExtension(string filePath)
     {
         string ext = Path.GetExtension(filePath).ToLowerInvariant();
-        return ext is ".gb" or ".gbc" or ".gba" or ".sgb" or ".min" or ".pocket" or ".zip" or ".7z";
+        return ext is ".j64" or ".jag" or ".rom" or ".abs" or ".cof" or ".bin" or ".prg" or ".chd" or ".cdi" or ".cue" or ".lnx" or ".lyx" or ".o" or ".zip" or ".7z";
     }
 
     public async Task ScanDirectoriesAsync(IEnumerable<string>? userFolders, CancellationToken ct = default)
@@ -242,7 +242,7 @@ public sealed partial class JaguarRomLibrary
             foreach (var f in Directory.EnumerateFiles(tmp, "*.*", SearchOption.AllDirectories))
             {
                 string ext = Path.GetExtension(f).ToLowerInvariant();
-                if (ext is ".gba" or ".gbc" or ".gb" or ".sgb" or ".min" or ".pocket")
+                if (ext is ".j64" or ".jag" or ".rom" or ".abs" or ".cof" or ".bin" or ".prg" or ".chd" or ".cdi" or ".cue" or ".lnx" or ".lyx" or ".o")
                 {
                     romBytes = File.ReadAllBytes(f);
                     innerEntryName = Path.GetFileName(f);
@@ -271,7 +271,7 @@ public sealed partial class JaguarRomLibrary
             {
                 if (string.IsNullOrEmpty(entry.Name) || entry.Length <= 0 || entry.Length > maxRomBytes) continue;
                 string ext = Path.GetExtension(entry.Name).ToLowerInvariant();
-                if (ext is ".gba" or ".gbc" or ".gb" or ".sgb" or ".min" or ".pocket")
+                if (ext is ".j64" or ".jag" or ".rom" or ".abs" or ".cof" or ".bin" or ".prg" or ".chd" or ".cdi" or ".cue" or ".lnx" or ".lyx" or ".o")
                 {
                     match = entry;
                     break;
@@ -395,12 +395,9 @@ public sealed partial class JaguarRomLibrary
         string ext = Path.GetExtension(innerName).ToLowerInvariant();
         StormPlatform plat = ext switch
         {
-            ".gba" => StormPlatform.Cojag,
-            ".gbc" => StormPlatform.JaguarCd,
-            ".sgb" => StormPlatform.Lynx,
-            ".gb" => StormPlatform.Jaguar,
-            ".min" => StormPlatform.LynxII,
-            ".pocket" => (data.Length >= 0x150 && (data[0x143] & 0x80) != 0) ? StormPlatform.JaguarCd : StormPlatform.Jaguar,
+            ".chd" or ".cdi" or ".cue" => StormPlatform.JaguarCd,
+            ".lnx" or ".lyx" or ".o" => StormPlatform.Lynx,
+            ".j64" or ".jag" or ".rom" or ".abs" or ".cof" or ".bin" or ".prg" => StormPlatform.Jaguar,
             _ => StormPlatform.None,
         };
 
@@ -1116,10 +1113,10 @@ public sealed partial class JaguarRomLibrary
 
     private static string RepoNameForKey(string sysKey) => sysKey switch
     {
-        "gb" => "Nintendo_-_Game_Boy",
-        "gbc" => "Nintendo_-_Game_Boy_Color",
-        "pokemini" => "Nintendo_-_Pokemon_Mini",
-        _ => "Nintendo_-_Game_Boy_Advance",
+        "gb" => "Atari_-_Jaguar",
+        "gbc" => "Atari_-_Jaguar_CD",
+        "pokemini" => "Atari_-_Lynx",
+        _ => "Atari_-_Jaguar",
     };
 
     private static string[] BuildLibretroImageUrls(string sysKey, string fileName, string folder = "Named_Boxarts")

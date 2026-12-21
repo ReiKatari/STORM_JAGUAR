@@ -27,14 +27,13 @@ import java.security.MessageDigest
 import java.util.zip.ZipInputStream
 
 object RomRepository {
-    private val ROM_EXTENSIONS = setOf("gb", "gbc", "gba", "sgb", "min", "pocket")
+    private val ROM_EXTENSIONS = setOf("j64", "jag", "rom", "abs", "cof", "bin", "prg", "chd", "cdi", "cue", "lnx", "lyx", "o")
     private val ARCHIVE_EXTENSIONS = setOf("zip", "7z")
     private val AUTO_DISCOVERY_SUBDIRS = listOf(
-        "HANDHELDS/Nintendo Game Boy",
-        "HANDHELDS/Nintendo Super Game Boy",
-        "HANDHELDS/Nintendo Game Boy Color",
-        "HANDHELDS/Nintendo Game Boy Advance",
-        "HANDHELDS/Nintendo Pokemon Mini",
+        "CONSOLES/Atari Jaguar",
+        "CONSOLES/Atari Jaguar CD",
+        "ARCADES/Atari Cojag",
+        "HANDHELDS/Atari Lynx",
     )
     private const val SGW_STREAM_CACHE_MAX_BYTES = 128L * 1024L * 1024L
     private val VALID_PLATFORMS = setOf(
@@ -44,6 +43,26 @@ object RomRepository {
         NativeCore.PLATFORM_SGB,
         NativeCore.PLATFORM_POKEMON_MINI,
     )
+    private val GENERIC_DISC_BASENAMES = setOf("disc", "disk", "track", "track01", "game", "title", "image", "rom")
+
+    private fun resolveDisplayTitleFromParent(rawName: String, uri: Uri, infoTitle: String): String {
+        val stem = rawName.substringBeforeLast('.')
+        val normStem = stem.lowercase().replace(Regex("[^a-z0-9]"), "")
+        val isGeneric = rawName.lowercase() in setOf("disc.gdi", "disc.cue", "title.tmd", "disc.cdi") ||
+            normStem in GENERIC_DISC_BASENAMES
+        if (isGeneric) {
+            val parentSeg = runCatching {
+                val path = uri.path.orEmpty()
+                val decoded = Uri.decode(path).replace('\\', '/')
+                val parts = decoded.split('/').filter { it.isNotBlank() }
+                if (parts.size >= 2) parts[parts.size - 2] else null
+            }.getOrNull()
+            if (!parentSeg.isNullOrBlank() && parentSeg.lowercase() !in setOf("roms", "games", "downloads")) {
+                return parentSeg
+            }
+        }
+        return infoTitle.ifBlank { stem }
+    }
 
     fun getDefaultFallbackRomsDir(context: Context): File =
         File(context.getExternalFilesDir(null) ?: context.filesDir, "roms").apply { mkdirs() }
@@ -278,7 +297,7 @@ object RomRepository {
         return RomEntry(
             uriString = uri.toString(),
             fileName = name,
-            internalTitle = info.title.ifBlank { name.substringBeforeLast('.') },
+            internalTitle = resolveDisplayTitleFromParent(name, uri, info.title),
             platform = info.platform,
             gameCode = info.gameCode,
             region = resolveNormalizedRomRegion(info.region, name),
@@ -291,7 +310,7 @@ object RomRepository {
 
     fun resolveFileName(context: Context, uri: Uri): String {
         DocumentFile.fromSingleUri(context, uri)?.name?.let { return it }
-        return uri.lastPathSegment?.substringAfterLast('/') ?: "game.gba"
+        return uri.lastPathSegment?.substringAfterLast('/') ?: "game.j64"
     }
 
     suspend fun materializeRomToCache(context: Context, rom: RomEntry): File? = withContext(Dispatchers.IO) {
