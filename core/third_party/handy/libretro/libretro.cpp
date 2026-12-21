@@ -854,11 +854,12 @@ static void check_variables(void)
 
 void retro_init(void)
 {
-   struct retro_log_callback log;
+   struct retro_log_callback log = { NULL };
    uint64_t serialization_quirks = RETRO_SERIALIZATION_QUIRK_SINGLE_SESSION;
-   environ_cb(RETRO_ENVIRONMENT_GET_LOG_INTERFACE, &log);
-   if (log.log)
+   if (environ_cb && environ_cb(RETRO_ENVIRONMENT_GET_LOG_INTERFACE, &log) && log.log)
       log_cb = log.log;
+   else
+      log_cb = NULL;
 
    environ_cb(RETRO_ENVIRONMENT_SET_SERIALIZATION_QUIRKS,
          &serialization_quirks);
@@ -1202,19 +1203,38 @@ bool retro_load_game(const struct retro_game_info *info)
    }
    else
    {
-      /* No extended info - just pass content
-       * path to emulator */
+      /* No extended info - support in-memory retro_game_info buffers
+       * as well as file paths */
       const char *content_file = NULL;
 
-      if (!info || string_is_empty(info->path))
+      if (!info)
+      {
+         free(framebuffer);
+         framebuffer = NULL;
          return false;
+      }
 
-      content_path = info->path;
-      content_data = NULL;
-      content_size = 0;
+      if (info->data && (info->size > 0))
+      {
+         content_path = NULL;
+         content_data = (const UBYTE *)info->data;
+         content_size = info->size;
+      }
+      else if (!string_is_empty(info->path))
+      {
+         content_path = info->path;
+         content_data = NULL;
+         content_size = 0;
+      }
+      else
+      {
+         free(framebuffer);
+         framebuffer = NULL;
+         return false;
+      }
 
       /* Use content file name to build EEPROM path */
-      content_file = path_basename(content_path);
+      content_file = !string_is_empty(info->path) ? path_basename(info->path) : NULL;
       if (eeprom_dir && !string_is_empty(content_file))
       {
          char *content_name = strdup(content_file);

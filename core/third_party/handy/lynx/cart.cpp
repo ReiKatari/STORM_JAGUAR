@@ -63,13 +63,16 @@ CCart::CCart(const UBYTE *gamedata, ULONG gamesize)
    mHeaderLess=0;
    mEEPROMType=0;
    mCRC32=0;
-   mCRC32=crc32(mCRC32,gamedata,gamesize);
+   if(gamedata && gamesize)
+      mCRC32=crc32(mCRC32,gamedata,gamesize);
 
    // Open up the file
 
-   if(gamesize) {
+   memset(&header,0,sizeof(LYNX_HEADER));
+   if(gamedata && gamesize) {
       // Checkout the header bytes
-      memcpy(&header,gamedata,sizeof(LYNX_HEADER));
+      size_t hdr_copy = (gamesize < sizeof(LYNX_HEADER)) ? gamesize : sizeof(LYNX_HEADER);
+      memcpy(&header,gamedata,hdr_copy);
 
 #ifdef MSB_FIRST
       header.page_size_bank0 = ((header.page_size_bank0>>8) | (header.page_size_bank0<<8));
@@ -145,7 +148,9 @@ CCart::CCart(const UBYTE *gamedata, ULONG gamesize)
 
    // Set the filetypes
 
-   CTYPE banktype0,banktype1;
+   CTYPE banktype0 = UNUSED, banktype1 = UNUSED;
+   mMaskBank0 = 0; mShiftCount0 = 0; mCountMask0 = 0;
+   mMaskBank1 = 0; mShiftCount1 = 0; mCountMask1 = 0;
 
    switch(header.page_size_bank0) {
       case 0x000:
@@ -245,16 +250,18 @@ CCart::CCart(const UBYTE *gamedata, ULONG gamesize)
    if(bank0size==1) bank0size=0;// workaround ...
    if(bank1size==1) bank1size=0;// workaround ...
    
-   memcpy(
-         mCartBank0,
-         gamedata+(headersize),
-         bank0size);
+   if(gamedata && bank0size > 0)
+      memcpy(
+            mCartBank0,
+            gamedata+(headersize),
+            bank0size);
    cartsize = cartsize < bank0size ? 0 : cartsize - bank0size;
 
-   memcpy(
-         mCartBank1,
-         gamedata+(headersize + bank0size),
-         cartsize < bank1size ? cartsize : bank1size);
+   if(gamedata && bank1size > 0)
+      memcpy(
+            mCartBank1,
+            gamedata+(headersize + bank0size),
+            cartsize < bank1size ? cartsize : bank1size);
    cartsize = cartsize < bank1size ? 0 : cartsize - bank1size;
 
    if(mAudinFlag){// TODO clean up code

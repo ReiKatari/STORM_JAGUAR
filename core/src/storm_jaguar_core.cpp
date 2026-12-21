@@ -30,12 +30,32 @@ extern "C" {
 #include <windows.h>
 using DynLib = HMODULE;
 static DynLib storm_dlopen(const char* name) {
-    if (!name) return nullptr;
+    if (!name || !name[0]) return nullptr;
     int wlen = MultiByteToWideChar(CP_UTF8, 0, name, -1, nullptr, 0);
     if (wlen <= 0) return nullptr;
     std::wstring wp(static_cast<size_t>(wlen), L'\0');
     MultiByteToWideChar(CP_UTF8, 0, name, -1, &wp[0], wlen);
-    return LoadLibraryW(wp.c_str());
+    if (!wp.empty() && wp.back() == L'\0') wp.pop_back();
+    if (DynLib h = LoadLibraryW(wp.c_str())) return h;
+    HMODULE self = nullptr;
+    if (GetModuleHandleExA(
+            GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+            reinterpret_cast<LPCSTR>(&storm_dlopen),
+            &self) && self) {
+        wchar_t mod_path[MAX_PATH] = {};
+        DWORD n = GetModuleFileNameW(self, mod_path, MAX_PATH);
+        if (n > 0 && n < MAX_PATH) {
+            std::wstring full(mod_path, n);
+            size_t slash = full.find_last_of(L"\\/");
+            if (slash != std::wstring::npos) {
+                full.resize(slash + 1);
+                full += wp;
+                if (DynLib h = LoadLibraryExW(full.c_str(), nullptr, LOAD_WITH_ALTERED_SEARCH_PATH)) return h;
+                if (DynLib h = LoadLibraryW(full.c_str())) return h;
+            }
+        }
+    }
+    return nullptr;
 }
 static void* storm_dlsym(DynLib h, const char* sym) {
     return h ? reinterpret_cast<void*>(GetProcAddress(h, sym)) : nullptr;
@@ -113,11 +133,8 @@ struct LibretroApi {
     void close() {
         if (handle) {
             storm_dlclose(handle);
-            handle = nullptr;
         }
-        retro_init = nullptr;
-        retro_run = nullptr;
-        retro_load_game = nullptr;
+        *this = LibretroApi{};
     }
 };
 
@@ -273,6 +290,8 @@ struct StormJaguarContext {
 
 static thread_local StormJaguarContext* tls_ctx = nullptr;
 
+static void lr_log(enum retro_log_level, const char*, ...) {}
+
 static bool lr_env(unsigned cmd, void* data) {
     auto* ctx = tls_ctx;
     if (!ctx) return false;
@@ -288,6 +307,9 @@ static bool lr_env(unsigned cmd, void* data) {
             return false;
         case RETRO_ENVIRONMENT_GET_CAN_DUPE:
             if (data) { *static_cast<bool*>(data) = true; return true; }
+            return false;
+        case RETRO_ENVIRONMENT_GET_LOG_INTERFACE:
+            if (data) { static_cast<struct retro_log_callback*>(data)->log = lr_log; return true; }
             return false;
         case RETRO_ENVIRONMENT_SET_SUPPORT_NO_GAME:
             return true;
@@ -505,7 +527,11 @@ static int load_rom_common(StormJaguarContext* ctx, const uint8_t* data, size_t 
     info.data = ctx->rom_bytes.empty() ? nullptr : ctx->rom_bytes.data();
     info.size = ctx->rom_bytes.size();
     tls_ctx = ctx;
-    if (!ctx->api.retro_load_game(&info)) { ctx->api.close(); return -3; }
+    if (!ctx->api.retro_load_game(&info)) {
+        if (ctx->api.retro_deinit) { tls_ctx = ctx; ctx->api.retro_deinit(); }
+        ctx->api.close();
+        return -3;
+    }
     if (ctx->api.retro_get_system_av_info) {
         struct retro_system_av_info av{};
         ctx->api.retro_get_system_av_info(&av);

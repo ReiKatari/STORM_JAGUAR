@@ -13,7 +13,7 @@ public sealed record JaguarLanguageInfo(string Code, string NativeName, string E
 /// </summary>
 public static class JaguarLoc
 {
-    public const string AppVersion = "1.0.2";
+    public const string AppVersion = "1.0.3";
 
     public static event Action<string>? LanguageChanged;
 

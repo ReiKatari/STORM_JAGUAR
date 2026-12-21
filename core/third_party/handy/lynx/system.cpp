@@ -163,7 +163,9 @@ CSystem::CSystem(const char *gamefile,
    // Try to determine the game (cartridge) type
    if (game_memory && (game_memory_size > 0)) {
       char clip[11];
-      memcpy(clip,game_memory,11);
+      ULONG clip_len = (game_memory_size < sizeof(clip)) ? game_memory_size : (ULONG)sizeof(clip);
+      memset(clip, 0, sizeof(clip));
+      memcpy(clip, game_memory, clip_len);
       clip[4]=0;
       clip[10]=0;
 

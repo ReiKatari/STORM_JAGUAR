@@ -2,9 +2,9 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM JAGUAR",
   "package": "com.stormjaguar.emulator",
-  "version": "1.0.2",
-  "version_code": 10002,
-  "previous_version": "1.0.1",
+  "version": "1.0.3",
+  "version_code": 10003,
+  "previous_version": "1.0.2",
   "rules_version_audited": 317,
   "platforms_verified": [
     "atari_jaguar",
@@ -24,7 +24,7 @@
   },
   "target_level": "EQ8",
   "status": "READY_FOR_BUILD",
-  "verified_at_utc": "2026-12-21T11:44:37Z",
+  "verified_at_utc": "2026-12-21T19:41:40Z",
   "screen_categories_verified": [
     "about_credits",
     "ingame_hud",
@@ -33,25 +33,7 @@
     "shader_preview",
     "sgw_store"
   ],
-  "artifact_path": "releases/STORM_JAGUAR_1.0.2.apk",
-  "artifact_sha256": "88bcf1a77693529c4aa84265caa8a46ce0f874cf29d39fb9f2f8d8d84da18bab",
-  "release_artifacts": {
-    "android_apk": {
-      "path": "releases/STORM_JAGUAR_1.0.2.apk",
-      "sha256": "88bcf1a77693529c4aa84265caa8a46ce0f874cf29d39fb9f2f8d8d84da18bab",
-      "size_bytes": 24693510
-    },
-    "windows_setup": {
-      "path": "releases/STORM_JAGUAR_1.0.2_Setup.exe",
-      "sha256": "128711ef327b43477a1d246b9e056b83e1d096c962a15ec6af242a5001338c66",
-      "size_bytes": 129367976
-    },
-    "windows_zip": {
-      "path": "releases/STORM_JAGUAR_1.0.2_Windows.zip",
-      "sha256": "bfcf075e1a52fe53d7fa20d603a0739f127af9bac45789b3c48e76ad992c2aac",
-      "size_bytes": 77221615
-    }
-  },
+  "artifact_path": "releases/STORM_JAGUAR_1.0.3.apk",
   "runtime_checks": {
     "vulkan_and_gles_boot": true,
     "frame_pacing_60fps": true,
@@ -70,5 +52,23 @@
     "compiler_simd_wx_verified": true,
     "hotpath_zero_alloc_verified": true,
     "internal_storage_storm_root_verified": true
+  },
+  "artifact_sha256": "6395661a59738e4db1d3f16ceab24e0cfa2e1599d254c97b19249e97723f5f46",
+  "release_artifacts": {
+    "android_apk": {
+      "path": "releases/STORM_JAGUAR_1.0.3.apk",
+      "sha256": "6395661a59738e4db1d3f16ceab24e0cfa2e1599d254c97b19249e97723f5f46",
+      "size_bytes": 24693900
+    },
+    "windows_setup": {
+      "path": "releases/STORM_JAGUAR_1.0.3_Setup.exe",
+      "sha256": "977084bfbbf8439ab54f255244c5f268bbabdc7ed58706ffaa6127ee78092331",
+      "size_bytes": 129370536
+    },
+    "windows_zip": {
+      "path": "releases/STORM_JAGUAR_1.0.3_Windows.zip",
+      "sha256": "49e4a92ead272c7b5d8da096aa9f92f5adb70ff0a56578da14b78954f9274142",
+      "size_bytes": 77223863
+    }
   }
 }
