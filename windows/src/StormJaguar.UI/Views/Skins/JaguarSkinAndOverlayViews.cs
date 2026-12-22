@@ -52,12 +52,12 @@ public class JaguarSkinAndOverlayViews : Grid
         _tabsRow = new WrapPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         _tabsRow.Children.Add(BitmapHelper.CreateIconDropdown(
         [
-            new(0, StormPlatform.Jaguar.GetDisplayName(), "ic_plat_gb"),
-            new(4, StormPlatform.Lynx.GetDisplayName(), "ic_plat_sgb"),
-            new(5, StormPlatform.JaguarHomebrew.GetDisplayName(), "ic_plat_analogue_pocket"),
-            new(1, StormPlatform.JaguarCd.GetDisplayName(), "ic_plat_gbc"),
-            new(2, StormPlatform.Cojag.GetDisplayName(), "ic_plat_gba"),
-            new(3, StormPlatform.LynxII.GetDisplayName(), "ic_plat_pokemon_mini"),
+            new(0, StormPlatform.Jaguar.GetDisplayName(), "ic_plat_jaguar"),
+            new(4, StormPlatform.Lynx.GetDisplayName(), "ic_plat_lynx"),
+            new(5, StormPlatform.JaguarHomebrew.GetDisplayName(), "ic_plat_jaguar_proto"),
+            new(1, StormPlatform.JaguarCd.GetDisplayName(), "ic_plat_jaguar_cd"),
+            new(2, StormPlatform.Cojag.GetDisplayName(), "ic_plat_cojag"),
+            new(3, StormPlatform.LynxII.GetDisplayName(), "ic_plat_lynx2"),
         ], _selectedSystemTab, idx =>
         {
             _selectedSystemTab = idx;

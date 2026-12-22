@@ -1,43 +1,43 @@
-# STORM JAGUAR 1.0.3
+# STORM JAGUAR 1.0.4
 
 ## Русский (RU)
-- Исправлена очистка указателей функций в `LibretroApi::close()` после выгрузки библиотеки ядра (устранены сбои при повторной выгрузке и завершении сессии).
-- Добавлен резервный поиск дочерних DLL (`storm_jaguar_vj.dll`, `storm_jaguar_handy.dll`) в каталоге `storm_jaguar_core.dll` через `GetModuleHandleExA`.
-- Исправлен сбой доступа в ядре Handy (Atari Lynx) при загрузке `.lnx` из памяти без `lynxboot.img` (инициализация `retro_log_callback`, обработка `RETRO_ENVIRONMENT_GET_LOG_INTERFACE`, резервная поддержка `info->data`/`info->size` и защита границ заголовков/банков).
-- Расширен `core_smoke_test`: добавлены детерминированные тесты сохранений `VirtualJaguar` (`SSJV`, `2621440` байт, буфер и файл) и безопасной загрузки `Handy`, а также обновлён `README.md` в едином 8-секционном формате со стеком и информацией о бесплатности.
+- **Block 25 (E318-E322, 322 правила EQ8 Ultra):**
+  - Агрессивная двухтаповая стереопанорама без клиппинга (`StormAudioStereoPanorama.hpp` + Windows C#): вогнутая кривая `pow(t, 0.68)`, ширина `1.0x-3.80x`, моно-бас якорь `125 Гц`, буфер задержки `512` сэмплов, двухступенчатый all-pass (`0.65` / `-0.54`), двухтаповый Haas-декоррелятор (`0.72` / `-0.42`), побайтовый pass-through на уровне `0`.
+  - Проверенное окно обновлений без схлопывания вложенного скролла (`E318`) и безопасная фиксация флага запроса доступа к памяти строго по действию пользователя (`E320`, API>=30 и API<30).
+  - Добавлена ветка запроса прав памяти для API < 30 и авто-пересканирование при выдаче (`E320`), скорости ускорения/перемотки перенесены во вкладку «Управление» клиента Windows (`E322`).
 
 ## English (EN)
-- Cleared all function pointers in `LibretroApi::close()` after unloading a core library (prevents crashes on double unload or session teardown).
-- Added sibling-DLL fallback lookup (`storm_jaguar_vj.dll`, `storm_jaguar_handy.dll`) beside `storm_jaguar_core.dll` via `GetModuleHandleExA`.
-- Fixed an access violation in Handy (Atari Lynx) when loading `.lnx` from memory without `lynxboot.img` (initialized `retro_log_callback`, handled `RETRO_ENVIRONMENT_GET_LOG_INTERFACE`, added `info->data`/`info->size` fallback, and guarded header/bank bounds).
-- Expanded `core_smoke_test` with deterministic `VirtualJaguar` savestate round-trip checks (`SSJV`, `2621440` bytes, buffer and file) and safe `Handy` load checks, and updated `README.md` to the unified 8-section format.
+- **Block 25 (E318-E322, 322 rules EQ8 Ultra):**
+  - Aggressive clip-free dual-tap Haas Stereo Panorama DSP (`StormAudioStereoPanorama.hpp` + Windows C#): concave curve `pow(t, 0.68)`, width `1.0x-3.80x`, `125 Hz` mono-bass anchor, `512`-sample delay ring, 2-stage all-pass (`0.65` / `-0.54`), dual-tap decorrelator (`0.72` / `-0.42`), bit-exact level `0` pass-through.
+  - Bounded update dialog without nested outer scroll (`E318`) and safe first-launch storage permission dialog (`E320`, API>=30 and API<30, committed on user action).
+  - Added API < 30 storage permission branch with auto-rescan on grant (`E320`) and moved FF/Rewind speed controls into Windows Input tab (`E322`).
 
 ## Espanol (ES)
-- Se limpiaron todos los punteros en `LibretroApi::close()`, se agrego respaldo de busqueda de DLL vecinas (`GetModuleHandleExA`), se corrigio el fallo de acceso de Handy sin `lynxboot.img`, se ampliaron las pruebas deterministas de guardado y se unifico `README.md`.
+- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 reglas):** Panorama estereo dual-tap agresivo sin clipping (`pow(t, 0.68)`, `512` muestras), ventana de actualizacion acotada, dialogo seguro de permisos de almacenamiento y controles de velocidad unificados.
 
 ## Francais (FR)
-- Reinitialisation complete des pointeurs dans `LibretroApi::close()`, recherche de secours des DLL voisines (`GetModuleHandleExA`), correction du plantage Handy sans `lynxboot.img`, tests deterministes de sauvegarde ajoutes et `README.md` unifie.
+- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 regles) :** Panorama stereo dual-tap agressif sans ecretage (`pow(t, 0.68)`, `512` echantillons), fenetre de mise a jour bornee, dialogue d'autorisation de stockage sur et vitesses unifiees.
 
 ## Deutsch (DE)
-- Alle Funktionszeiger in `LibretroApi::close()` werden geloescht, Fallback-Suche nach Nachbar-DLLs (`GetModuleHandleExA`) hinzugefuegt, Zugriffsverletzung in Handy ohne `lynxboot.img` behoben, deterministische Savestate-Tests ergaenzt und `README.md` vereinheitlicht.
+- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 Regeln):** Aggressives verzerrungsfreies Dual-Tap-Haas-Stereopanorama (`pow(t, 0.68)`, `512` Samples), begrenzte Update-Dialoghoehe, sicherer Speicherberechtigungsdialog und bereinigte Geschwindigkeitseinstellungen.
 
 ## Italiano (IT)
-- Azzerati tutti i puntatori in `LibretroApi::close()`, aggiunto fallback per le DLL adiacenti (`GetModuleHandleExA`), corretta la violazione di accesso in Handy senza `lynxboot.img`, estesi i test deterministici di salvataggio e unificato `README.md`.
+- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 regole):** Panorama stereo dual-tap aggressivo senza clipping (`pow(t, 0.68)`, `512` campioni), finestra di aggiornamento limitata, dialogo permessi memoria sicuro e impostazioni velocita unificate.
 
 ## Portugues do Brasil (pt-BR)
-- Zerados todos os ponteiros em `LibretroApi::close()`, adicionado fallback de busca de DLLs vizinhas (`GetModuleHandleExA`), corrigida a violacao de acesso no Handy sem `lynxboot.img`, ampliados os testes deterministicos de savestate e unificado o `README.md`.
+- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 regras):** Panorama estereo dual-tap agressivo sem clipping (`pow(t, 0.68)`, `512` amostras), janela de atualizacao limitada, dialogo seguro de permissao de armazenamento e controles de velocidade unificados.
 
 ## Bahasa Indonesia (ID)
-- Semua pointer fungsi di `LibretroApi::close()` dibersihkan, fallback pencarian DLL berdampingan (`GetModuleHandleExA`) ditambahkan, pelanggaran akses Handy tanpa `lynxboot.img` diperbaiki, pengujian savestate deterministik diperluas, dan `README.md` disatukan.
+- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 aturan):** Panorama stereo dual-tap agresif tanpa kliping (`pow(t, 0.68)`, `512` sampel), dialog pembaruan terbatas, prompt izin penyimpanan aman, dan pengaturan kecepatan terpadu.
 
 ## 日本語 (JA)
-- `LibretroApi::close()`ですべての関数ポインタをクリアし、`GetModuleHandleExA`による隣接DLL検索フォールバックを追加しました。`lynxboot.img`なしのHandyアクセス違反を修正し、決定論的セーブステートテストを追加して`README.md`を統一しました。
+- **STORM JAGUAR 1.0.4 (Block 25、E318-E322、322ルール):** クリップレス・デュアルタップHaasステレオパノラマ（`pow(t, 0.68)`、`512`サンプル）、高さ制限付き更新ダイアログ、安全なストレージ権限ダイアログ、速度設定の重複排除に対応しました。
 
 ## 한국어 (KO)
-- `LibretroApi::close()`에서 모든 함수 포인터를 초기화하고 `GetModuleHandleExA` 인접 DLL 검색 폴백을 추가했습니다. `lynxboot.img` 없는 Handy 접근 위반을 수정하고 결정론적 세이브스테이트 테스트를 확장했으며 `README.md`를 통합했습니다.
+- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322규칙):** 클리핑 없는 듀얼탭 Haas 스테레오 파노라마(`pow(t, 0.68)`, `512`샘플), 높이 제한 업데이트 대화상자, 안전한 저장소 권한 안내 및 속도 설정 통합을 적용했습니다.
 
 ## 简体中文 (zh-Hans)
-- 在 `LibretroApi::close()` 中清零全部函数指针，新增 `GetModuleHandleExA` 同目录 DLL 查找回退，修复 Handy 在缺少 `lynxboot.img` 时的访问冲突，扩展确定性即时存档测试并统一 `README.md`。
+- **STORM JAGUAR 1.0.4（Block 25，E318-E322，322条规则）：** 升级无削波双抽头 Haas 立体声全景 DSP（`pow(t, 0.68)`，`512` 采样）、修复更新弹窗布局约束、完善首次启动存储权限弹窗并统一速度设置位置。
 
 ## हिन्दी (HI)
-- `LibretroApi::close()` में सभी फ़ंक्शन पॉइंटर शून्य किए गए, `GetModuleHandleExA` के माध्यम से पड़ोसी DLL फ़ॉलबैक जोड़ा गया, `lynxboot.img` के बिना Handy एक्सेस उल्लंघन ठीक किया गया, निर्धारक सेवस्टेट परीक्षण जोड़े गए और `README.md` को एकीकृत किया गया।
+- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 नियम):** क्लिप-रहित डुअल-टैप Haas स्टीरियो पैनोरमा (`pow(t, 0.68)`, `512` सैंपल), सीमित अपडेट संवाद, सुरक्षित स्टोरेज अनुमति प्रॉम्प्ट और एकीकृत गति सेटिंग्स।

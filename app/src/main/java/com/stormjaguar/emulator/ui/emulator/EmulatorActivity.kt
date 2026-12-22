@@ -1649,6 +1649,9 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
         val effRewindEnabled = if (hc) false else cfg.rewindEnabled
         val effOverclockPct = if (hc) 100 else cfg.cpuOverclockPct
 
+        val defaultBiosDir = com.stormjaguar.emulator.data.StormUserStorage.resolveSubdir(this, "bios").absolutePath
+        val effectiveLynxBios = cfg.biosMinPath?.takeIf { it.isNotBlank() }
+            ?: java.io.File(defaultBiosDir, "lynxboot.img").absolutePath
         NativeCore.nativeSetConfig(
             h,
             unifiedCore, unifiedCore, unifiedCore,
@@ -1660,7 +1663,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
             cfg.biosGbPath, cfg.biosGbcPath, cfg.biosGbaPath, cfg.biosSgbPath,
             cfg.skipBiosIntro, cfg.dynamicRateControl, cfg.drcMaxSkew,
         )
-        NativeCore.nativeSetPokemonMiniConfig(h, cfg.biosMinPath, cfg.pokeminiPaletteIndex)
+        NativeCore.nativeSetPokemonMiniConfig(h, effectiveLynxBios, cfg.pokeminiPaletteIndex)
         NativeCore.nativeSetUpscale(h, effResScale, effUpscaleMode)
         NativeCore.nativeSetPerformance(h, effOverclockPct, cfg.frameSkip)
         NativeCore.nativeSetOptimizationProfile(h, JaguarPrefs.getEffectiveOptimizationProfile())

@@ -327,12 +327,12 @@ public class BentoWorkspaceView : Grid
         var items = new List<BitmapHelper.IconDropdownItem>
         {
             new((int)WorkspaceFilterKind.All, JaguarLoc.T("FilterAllPlatforms"), "ic_plat_all"),
-            new((int)WorkspaceFilterKind.Gb, StormPlatform.Jaguar.GetDisplayName(), "ic_plat_gb"),
-            new((int)WorkspaceFilterKind.Sgb, StormPlatform.Lynx.GetDisplayName(), "ic_plat_sgb"),
-            new((int)WorkspaceFilterKind.AnaloguePocket, StormPlatform.JaguarHomebrew.GetDisplayName(), "ic_plat_analogue_pocket"),
-            new((int)WorkspaceFilterKind.Gbc, StormPlatform.JaguarCd.GetDisplayName(), "ic_plat_gbc"),
-            new((int)WorkspaceFilterKind.Gba, StormPlatform.Cojag.GetDisplayName(), "ic_plat_gba"),
-            new((int)WorkspaceFilterKind.Mini, StormPlatform.LynxII.GetDisplayName(), "ic_plat_pokemon_mini"),
+            new((int)WorkspaceFilterKind.Gb, StormPlatform.Jaguar.GetDisplayName(), "ic_plat_jaguar"),
+            new((int)WorkspaceFilterKind.Sgb, StormPlatform.Lynx.GetDisplayName(), "ic_plat_lynx"),
+            new((int)WorkspaceFilterKind.AnaloguePocket, StormPlatform.JaguarHomebrew.GetDisplayName(), "ic_plat_jaguar_proto"),
+            new((int)WorkspaceFilterKind.Gbc, StormPlatform.JaguarCd.GetDisplayName(), "ic_plat_jaguar_cd"),
+            new((int)WorkspaceFilterKind.Gba, StormPlatform.Cojag.GetDisplayName(), "ic_plat_cojag"),
+            new((int)WorkspaceFilterKind.Mini, StormPlatform.LynxII.GetDisplayName(), "ic_plat_lynx2"),
         };
         int curKey = _activeWorkspaceFilter is WorkspaceFilterKind.Gb or WorkspaceFilterKind.Sgb or WorkspaceFilterKind.AnaloguePocket or WorkspaceFilterKind.Gbc or WorkspaceFilterKind.Gba or WorkspaceFilterKind.Mini
             ? (int)_activeWorkspaceFilter

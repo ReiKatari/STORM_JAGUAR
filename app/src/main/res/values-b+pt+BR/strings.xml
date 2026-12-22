@@ -83,7 +83,7 @@
     <string name="toggle_libretro_covers_sub">Capas oficiais de 9.132 títulos Atari Jaguar / Lynx (GitHub + jsDelivr)</string>
     <string name="toggle_ra_covers">Insígnias do RetroAchievements</string>
     <string name="toggle_ra_covers_sub">Baixar insígnias oficiais de jogos do RetroAchievements por hash da ROM</string>
-    <string name="toggle_platform_badge">Emblema de plataforma (GB / GBC / GBA / Mini)</string>
+    <string name="toggle_platform_badge">Selo de plataforma (Jaguar / CD / Cojag / Lynx)</string>
     <string name="toggle_region_badge">Emblema de região (USA / EUR / JPN / RUS)</string>
     <string name="toggle_hw_badges">Emblemas de hardware (RTC / SOLAR / RUMBLE / GYRO)</string>
     <string name="toggle_ra_badge">Emblema troféu RetroAchievements</string>
@@ -529,7 +529,7 @@
     <string name="retry">Tentar novamente</string>
     <string name="no_roms_found">Não foram encontradas ROMs</string>
     <string name="sgw_store_title">STORM GAMES WORLD</string>
-    <string name="sgw_store_subtitle">Catálogo GB, GBC e GBA e traduções</string>
+    <string name="sgw_store_subtitle">Catálogo Atari Jaguar, Jaguar CD e Lynx e traduções</string>
     <string name="sgw_tab_translations">Traduções</string>
     <string name="sgw_tab_updates">Atualizações (%1$d)</string>
     <string name="sgw_downloading_status">Baixando ROM</string>

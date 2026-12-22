@@ -2,6 +2,7 @@ package com.stormjaguar.emulator.ui.library
 
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.KeyEvent
 import android.view.MotionEvent
@@ -118,6 +119,7 @@ class MainActivity : AppCompatActivity() {
     private val activeProgressVersionState = mutableStateOf<String?>(null)
     private val updateInfoDialogState = mutableStateOf<Pair<StormUpdateInfoMode, String?>?>(null)
     private val showRaAccountDialogState = mutableStateOf(false)
+    private val showStoragePermissionDialogState = mutableStateOf(false)
     private val raGameDialogRomState = mutableStateOf<RomEntry?>(null)
     private val raGameSessionState = mutableStateOf<RaGameSession?>(null)
     private val raGameLoadingState = mutableStateOf(false)
@@ -197,6 +199,18 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private var hadStoragePermissionOnResume: Boolean = false
+
+    private fun hasFullStorageAccess(): Boolean =
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            android.os.Environment.isExternalStorageManager()
+        } else {
+            androidx.core.content.ContextCompat.checkSelfPermission(
+                this,
+                android.Manifest.permission.WRITE_EXTERNAL_STORAGE,
+            ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         AppThemeManager.init(this)
         setTheme(AppThemeManager.themeState.value.getThemeResId())
@@ -204,6 +218,7 @@ class MainActivity : AppCompatActivity() {
         supportActionBar?.hide()
         AppThemeManager.applyEdgeToEdgeTheme(this)
 
+        hadStoragePermissionOnResume = hasFullStorageAccess()
         checkAndRequestStoragePermission()
         lifecycleScope.launch(Dispatchers.IO) {
             ShaderRepository.ensureExtracted(this@MainActivity)
@@ -493,6 +508,20 @@ class MainActivity : AppCompatActivity() {
                     MultiplayerHubOverlay(onDismiss = { showMultiplayerHub = false })
                 }
 
+                if (showStoragePermissionDialogState.value) {
+                    StoragePermissionPromptDialog(
+                        onLater = {
+                            showStoragePermissionDialogState.value = false
+                            markStorageAllFilesPrompted()
+                        },
+                        onGrant = {
+                            showStoragePermissionDialogState.value = false
+                            markStorageAllFilesPrompted()
+                            launchStoragePermissionSettingsOrRequest()
+                        },
+                    )
+                }
+
                 pendingDeleteRomState.value?.let { targetRom ->
                     val colors = watermelon
                     val title = targetRom.formattedTitle(JaguarPrefs.coreConfigState.value.romDisplayNameMode == 1)
@@ -640,10 +669,13 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         supportActionBar?.hide()
         AppThemeManager.applyImmersiveFullscreen(this)
+        val nowHasStorage = hasFullStorageAccess()
+        val storageNewlyGranted = !hadStoragePermissionOnResume && nowHasStorage
+        hadStoragePermissionOnResume = nowHasStorage
         StormUserStorage.ensureAndMigrateAsync(this, force = true)
         StormUpdateSession.retryPendingInstallIfPermitted(this)
         installedMetaByUriState.value = JaguarPrefs.getSgwInstalledMeta()
-        if (JaguarPrefs.consumeRomFoldersDirty()) {
+        if (storageNewlyGranted || JaguarPrefs.consumeRomFoldersDirty()) {
             if (!RomRepository.hasAnyScanSource(this)) {
                 JaguarPrefs.saveCachedRoms(emptyList())
                 JaguarPrefs.saveSgwInstalledMetaMap(emptyMap())
@@ -687,57 +719,50 @@ class MainActivity : AppCompatActivity() {
     }
 
 
+    private fun markStorageAllFilesPrompted() {
+        getSharedPreferences("storm_storage_prefs", MODE_PRIVATE)
+            .edit()
+            .putBoolean("storage_all_files_prompted", true)
+            .commit()
+    }
+
+    private fun launchStoragePermissionSettingsOrRequest() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val intent = Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
+                data = Uri.parse("package:$packageName")
+                addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
+            }
+            val launched = runCatching { startActivity(intent) }.isSuccess
+            if (!launched) {
+                runCatching {
+                    startActivity(
+                        Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
+                        }
+                    )
+                }
+            }
+        } else if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            androidx.core.app.ActivityCompat.requestPermissions(
+                this,
+                arrayOf(
+                    android.Manifest.permission.READ_EXTERNAL_STORAGE,
+                    android.Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                ),
+                1001,
+            )
+        }
+    }
+
     private fun checkAndRequestStoragePermission() {
-        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R) return
-        if (android.os.Environment.isExternalStorageManager()) return
         val prefs = getSharedPreferences("storm_storage_prefs", MODE_PRIVATE)
+        if (hasFullStorageAccess()) return
         if (prefs.getBoolean("storage_all_files_prompted", false)) return
         window?.decorView?.post {
             if (isFinishing || isDestroyed) return@post
-            if (android.os.Environment.isExternalStorageManager()) return@post
+            if (hasFullStorageAccess()) return@post
             if (prefs.getBoolean("storage_all_files_prompted", false)) return@post
-            val markPrompted = {
-                prefs.edit().putBoolean("storage_all_files_prompted", true).commit()
-            }
-            android.app.AlertDialog.Builder(this, R.style.StormDarkAlertDialog)
-                .setTitle(R.string.storage_all_files_dialog_title)
-                .setMessage(R.string.storage_all_files_dialog_message)
-                .setCancelable(true)
-                .setNegativeButton(R.string.storage_all_files_dialog_later) { d, _ ->
-                    markPrompted()
-                    d.dismiss()
-                }
-                .setPositiveButton(R.string.storage_all_files_dialog_grant) { d, _ ->
-                    markPrompted()
-                    d.dismiss()
-                    val intent = Intent(android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
-                        data = Uri.parse("package:$packageName")
-                        addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
-                    }
-                    try {
-                        startActivity(intent)
-                    } catch (_: android.content.ActivityNotFoundException) {
-                        runCatching {
-                            startActivity(
-                                Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION).apply {
-                                    addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
-                                }
-                            )
-                        }
-                    } catch (_: Exception) {
-                        runCatching {
-                            startActivity(
-                                Intent(android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION).apply {
-                                    addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
-                                }
-                            )
-                        }
-                    }
-                }
-                .setOnCancelListener {
-                    markPrompted()
-                }
-                .show()
+            showStoragePermissionDialogState.value = true
         }
     }
 

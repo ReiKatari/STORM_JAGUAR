@@ -2,15 +2,23 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM JAGUAR",
   "package": "com.stormjaguar.emulator",
-  "version": "1.0.3",
-  "version_code": 10003,
-  "previous_version": "1.0.2",
-  "rules_version_audited": 317,
+  "version": "1.0.4",
+  "version_code": 10004,
+  "previous_version": "1.0.3",
+  "rules_version_audited": 329,
   "platforms_verified": [
-    "atari_jaguar",
-    "atari_jaguar_cd",
-    "atari_cojag",
-    "atari_lynx"
+    {
+      "platform": "jaguar",
+      "boot": "PASS",
+      "rom": "Alien vs Predator (World).zip",
+      "device": "SM-S938B"
+    },
+    {
+      "platform": "jaguar_karts",
+      "boot": "PASS",
+      "rom": "Atari Karts (World).zip",
+      "device": "SM-S938B"
+    }
   ],
   "sgw_platform_ids": {
     "atari_jaguar": 45,
@@ -24,7 +32,7 @@
   },
   "target_level": "EQ8",
   "status": "READY_FOR_BUILD",
-  "verified_at_utc": "2026-12-21T19:41:40Z",
+  "verified_at_utc": "2026-12-22T12:49:43Z",
   "screen_categories_verified": [
     "about_credits",
     "ingame_hud",
@@ -33,7 +41,7 @@
     "shader_preview",
     "sgw_store"
   ],
-  "artifact_path": "releases/STORM_JAGUAR_1.0.3.apk",
+  "artifact_path": "releases/STORM_JAGUAR_1.0.4.apk",
   "runtime_checks": {
     "vulkan_and_gles_boot": true,
     "frame_pacing_60fps": true,
@@ -51,24 +59,25 @@
     "zero_hscroll_and_overlap_verified": true,
     "compiler_simd_wx_verified": true,
     "hotpath_zero_alloc_verified": true,
-    "internal_storage_storm_root_verified": true
+    "internal_storage_storm_root_verified": true,
+    "live_game_boot_verified": true
   },
-  "artifact_sha256": "6395661a59738e4db1d3f16ceab24e0cfa2e1599d254c97b19249e97723f5f46",
+  "artifact_sha256": "c5c58a9bbf262315a576806b69589359e68a88d611072ed10c8c79fb32af1c28",
   "release_artifacts": {
     "android_apk": {
-      "path": "releases/STORM_JAGUAR_1.0.3.apk",
-      "sha256": "6395661a59738e4db1d3f16ceab24e0cfa2e1599d254c97b19249e97723f5f46",
-      "size_bytes": 24693900
+      "path": "releases/STORM_JAGUAR_1.0.4.apk",
+      "sha256": "c5c58a9bbf262315a576806b69589359e68a88d611072ed10c8c79fb32af1c28",
+      "size_bytes": 24662650
     },
     "windows_setup": {
-      "path": "releases/STORM_JAGUAR_1.0.3_Setup.exe",
-      "sha256": "977084bfbbf8439ab54f255244c5f268bbabdc7ed58706ffaa6127ee78092331",
-      "size_bytes": 129370536
+      "path": "releases/STORM_JAGUAR_1.0.4_Setup.exe",
+      "sha256": "54e9c26a2a589068794f41b6c7788761a557d61a31a01dd669aa236de6a36b44",
+      "size_bytes": 129311144
     },
     "windows_zip": {
-      "path": "releases/STORM_JAGUAR_1.0.3_Windows.zip",
-      "sha256": "49e4a92ead272c7b5d8da096aa9f92f5adb70ff0a56578da14b78954f9274142",
-      "size_bytes": 77223863
+      "path": "releases/STORM_JAGUAR_1.0.4_Windows.zip",
+      "sha256": "d1019114e1bcd441a8f353c9432a0490dcd4be95cc7d94580895a755ce2eec99",
+      "size_bytes": 77164413
     }
   }
 }

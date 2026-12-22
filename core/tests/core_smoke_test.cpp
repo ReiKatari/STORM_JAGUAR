@@ -44,7 +44,7 @@ static void test_storm_compiler_parity() {
     cache.reset_counters();
     assert(cache.hits() == 0 && cache.misses() == 0);
 
-    // 4. Stereo Panorama coefficient caching & level-0 bit-exact pass-through
+    // 4. Stereo Panorama coefficient caching, level-0 bit-exact pass-through & E319 monotonicity
     int16_t pcm[8] = {1000, -1000, 2000, -2000, 3000, -3000, 4000, -4000};
     int16_t orig[8];
     std::memcpy(orig, pcm, sizeof(pcm));
@@ -54,6 +54,12 @@ static void test_storm_compiler_parity() {
     storm::audio::storm_apply_stereo_panorama_s16(pcm, 4, 6, pan_state, 48000.0f, true);
     assert(pan_state.cached_sr_hz == 48000.0f);
     assert(pan_state.cached_alpha_bass > 0.0f && pan_state.cached_alpha_mid_hp > 0.0f);
+    assert(pan_state.cached_delay_samples >= 8 && pan_state.cached_delay_long_samples >= 16);
+    assert(storm::audio::storm_stereo_panorama_width(1) < storm::audio::storm_stereo_panorama_width(3));
+    assert(storm::audio::storm_stereo_panorama_width(3) < storm::audio::storm_stereo_panorama_width(6));
+    assert(storm::audio::storm_stereo_panorama_width(6) < storm::audio::storm_stereo_panorama_width(12));
+    assert(storm::audio::storm_stereo_panorama_pseudo_gain(1) < storm::audio::storm_stereo_panorama_pseudo_gain(6));
+    assert(storm::audio::storm_stereo_panorama_pseudo_gain(6) < storm::audio::storm_stereo_panorama_pseudo_gain(12));
     std::printf("[PARITY] storm_compiler_parity PASS\n");
 }
 
@@ -174,7 +180,7 @@ static void test_handy_lynx_load_and_savestate() {
 
 int main() {
     std::printf("[SMOKE] STORM JAGUAR %s\n", storm_jaguar_version());
-    assert(std::strcmp(storm_jaguar_version(), "1.0.3") == 0);
+    assert(std::strcmp(storm_jaguar_version(), "1.0.4") == 0);
     StormJaguarContext* ctx = storm_jaguar_create();
     assert(ctx != nullptr);
     storm_jaguar_set_audio_stereo_panorama(ctx, 6);

@@ -543,12 +543,12 @@ public sealed class CatalogView : Grid
         var items = new List<BitmapHelper.IconDropdownItem>
         {
             new((int)CatalogFilterKind.All, JaguarLoc.T("FilterAllPlatforms"), "ic_plat_all"),
-            new((int)CatalogFilterKind.Gb, StormPlatform.Jaguar.GetDisplayName(), "ic_plat_gb"),
-            new((int)CatalogFilterKind.Sgb, StormPlatform.Lynx.GetDisplayName(), "ic_plat_sgb"),
-            new((int)CatalogFilterKind.AnaloguePocket, StormPlatform.JaguarHomebrew.GetDisplayName(), "ic_plat_analogue_pocket"),
-            new((int)CatalogFilterKind.Gbc, StormPlatform.JaguarCd.GetDisplayName(), "ic_plat_gbc"),
-            new((int)CatalogFilterKind.Gba, StormPlatform.Cojag.GetDisplayName(), "ic_plat_gba"),
-            new((int)CatalogFilterKind.PokemonMini, StormPlatform.LynxII.GetDisplayName(), "ic_plat_pokemon_mini"),
+            new((int)CatalogFilterKind.Gb, StormPlatform.Jaguar.GetDisplayName(), "ic_plat_jaguar"),
+            new((int)CatalogFilterKind.Sgb, StormPlatform.Lynx.GetDisplayName(), "ic_plat_lynx"),
+            new((int)CatalogFilterKind.AnaloguePocket, StormPlatform.JaguarHomebrew.GetDisplayName(), "ic_plat_jaguar_proto"),
+            new((int)CatalogFilterKind.Gbc, StormPlatform.JaguarCd.GetDisplayName(), "ic_plat_jaguar_cd"),
+            new((int)CatalogFilterKind.Gba, StormPlatform.Cojag.GetDisplayName(), "ic_plat_cojag"),
+            new((int)CatalogFilterKind.PokemonMini, StormPlatform.LynxII.GetDisplayName(), "ic_plat_lynx2"),
         };
         int curKey = _activeFilter is CatalogFilterKind.Gb or CatalogFilterKind.Sgb or CatalogFilterKind.AnaloguePocket or CatalogFilterKind.Gbc or CatalogFilterKind.Gba or CatalogFilterKind.PokemonMini
             ? (int)_activeFilter

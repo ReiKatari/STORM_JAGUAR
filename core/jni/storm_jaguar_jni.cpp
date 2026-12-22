@@ -658,8 +658,15 @@ Java_ru_stormgames_jaguar_NativeCore_nativeGlesRender(
         }
     }
     int w = 0, h = 0;
+    int info_w = 0, info_h = 0;
+    storm_jaguar_get_video_info(ctx, &info_w, &info_h, nullptr);
+    size_t need_px = 1024u * 768u;
+    if (info_w > 0 && info_h > 0) {
+        const size_t wh = static_cast<size_t>(info_w) * static_cast<size_t>(info_h);
+        if (wh > need_px) need_px = wh;
+    }
     static thread_local std::vector<uint32_t> raw_buf;
-    if (raw_buf.size() < 256u * 256u) raw_buf.resize(256u * 256u);
+    if (raw_buf.size() < need_px) raw_buf.resize(need_px);
     if (storm_jaguar_copy_raw_frame_rgba(ctx, raw_buf.data(), static_cast<int>(raw_buf.size()), &w, &h) != 0) {
         storm::gles_render(nullptr, 0, 0, vpX, vpY, vpW, vpH, displayMode, ghosting, ccStrength, isGrayscale == JNI_TRUE, integerScaling == JNI_TRUE);
         return;
@@ -917,8 +924,15 @@ Java_ru_stormgames_jaguar_NativeCore_nativeVkRender(
         }
     }
     int w = 0, h = 0;
+    int info_w = 0, info_h = 0;
+    storm_jaguar_get_video_info(ctx, &info_w, &info_h, nullptr);
+    size_t need_px = 1024u * 768u;
+    if (info_w > 0 && info_h > 0) {
+        const size_t wh = static_cast<size_t>(info_w) * static_cast<size_t>(info_h);
+        if (wh > need_px) need_px = wh;
+    }
     static thread_local std::vector<uint32_t> vk_raw_buf;
-    if (vk_raw_buf.size() < 256u * 256u) vk_raw_buf.resize(256u * 256u);
+    if (vk_raw_buf.size() < need_px) vk_raw_buf.resize(need_px);
     if (storm_jaguar_copy_raw_frame_rgba(ctx, vk_raw_buf.data(), static_cast<int>(vk_raw_buf.size()), &w, &h) == 0) {
         return storm::vk_render(vk_raw_buf.data(), w, h, vpX, vpY, vpW, vpH,
                                 displayMode, rotDeg, ghosting, ccStrength, g_gray, g_int)

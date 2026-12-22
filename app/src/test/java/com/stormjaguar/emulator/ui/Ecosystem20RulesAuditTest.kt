@@ -72,8 +72,8 @@ class Ecosystem20RulesAuditTest {
         assertFalse(manifest.contains("Bezel Project", ignoreCase = true))
 
         val icons = listOf(
-            "ic_plat_all.png", "ic_plat_gb.png", "ic_plat_sgb.png",
-            "ic_plat_analogue_pocket.png", "ic_plat_gbc.png", "ic_plat_gba.png", "ic_plat_pokemon_mini.png",
+            "ic_plat_all.png", "ic_plat_jaguar.png", "ic_plat_cojag.png",
+            "ic_plat_jaguar_proto.png", "ic_plat_jaguar_cd.png", "ic_plat_lynx.png", "ic_plat_lynx2.png",
             "ic_cat_all_games.png", "ic_cat_favorites.png", "ic_cat_recent.png",
             "ic_cat_unplayed.png", "ic_cat_saves.png", "ic_cat_translations.png", "ic_cat_achievements.png",
         )

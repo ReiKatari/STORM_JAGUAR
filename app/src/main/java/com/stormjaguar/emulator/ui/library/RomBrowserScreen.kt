@@ -1362,32 +1362,32 @@ private fun LibraryPlatformDropdown(
             com.stormjaguar.emulator.ui.common.StormDropdownItem(
                 value = RomFilter.GB,
                 label = com.stormjaguar.emulator.model.ConsoleSystem.GB.label,
-                iconRes = R.drawable.ic_plat_gb,
+                iconRes = R.drawable.ic_plat_jaguar,
             ),
             com.stormjaguar.emulator.ui.common.StormDropdownItem(
                 value = RomFilter.SGB,
                 label = com.stormjaguar.emulator.model.ConsoleSystem.SGB.label,
-                iconRes = R.drawable.ic_plat_sgb,
+                iconRes = R.drawable.ic_plat_cojag,
             ),
             com.stormjaguar.emulator.ui.common.StormDropdownItem(
                 value = RomFilter.ANALOGUE_POCKET,
                 label = com.stormjaguar.emulator.model.ConsoleSystem.ANALOGUE_POCKET.label,
-                iconRes = R.drawable.ic_plat_analogue_pocket,
+                iconRes = R.drawable.ic_plat_jaguar_proto,
             ),
             com.stormjaguar.emulator.ui.common.StormDropdownItem(
                 value = RomFilter.GBC,
                 label = com.stormjaguar.emulator.model.ConsoleSystem.GBC.label,
-                iconRes = R.drawable.ic_plat_gbc,
+                iconRes = R.drawable.ic_plat_jaguar_cd,
             ),
             com.stormjaguar.emulator.ui.common.StormDropdownItem(
                 value = RomFilter.GBA,
                 label = com.stormjaguar.emulator.model.ConsoleSystem.GBA.label,
-                iconRes = R.drawable.ic_plat_gba,
+                iconRes = R.drawable.ic_plat_lynx,
             ),
             com.stormjaguar.emulator.ui.common.StormDropdownItem(
                 value = RomFilter.POKEMON_MINI,
                 label = com.stormjaguar.emulator.model.ConsoleSystem.POKEMON_MINI.label,
-                iconRes = R.drawable.ic_plat_pokemon_mini,
+                iconRes = R.drawable.ic_plat_lynx2,
             ),
         )
     }

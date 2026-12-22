@@ -555,25 +555,25 @@ fun StormGamesWorldScreen(
                     com.stormjaguar.emulator.ui.common.StormDropdownItem(
                         value = SgwStoreTab.GB,
                         label = gbLabel,
-                        iconRes = R.drawable.ic_plat_gb,
+                        iconRes = R.drawable.ic_plat_jaguar,
                         badge = "${snapshot.gbGames.size}",
                     ),
                     com.stormjaguar.emulator.ui.common.StormDropdownItem(
                         value = SgwStoreTab.GBC,
                         label = gbcLabel,
-                        iconRes = R.drawable.ic_plat_gbc,
+                        iconRes = R.drawable.ic_plat_jaguar_cd,
                         badge = "${snapshot.gbcGames.size}",
                     ),
                     com.stormjaguar.emulator.ui.common.StormDropdownItem(
                         value = SgwStoreTab.GBA,
                         label = gbaLabel,
-                        iconRes = R.drawable.ic_plat_gba,
+                        iconRes = R.drawable.ic_plat_lynx,
                         badge = "${snapshot.gbaGames.size}",
                     ),
                     com.stormjaguar.emulator.ui.common.StormDropdownItem(
                         value = SgwStoreTab.POKEMON_MINI,
                         label = pmLabel,
-                        iconRes = R.drawable.ic_plat_pokemon_mini,
+                        iconRes = R.drawable.ic_plat_lynx2,
                         badge = "${snapshot.pokemonMiniGames.size}",
                     ),
                 )
@@ -583,54 +583,18 @@ fun StormGamesWorldScreen(
             } else {
                 SgwStoreTab.ALL
             }
-            val sectionTabs = listOf(
-                SgwStoreTab.TRANSLATIONS to "${stringResource(R.string.sgw_tab_translations)} (${snapshot.translations.size})",
-                SgwStoreTab.UPDATES to stringResource(R.string.sgw_tab_updates, snapshot.updates.size),
-            )
-            Row(
+            com.stormjaguar.emulator.ui.common.StormIconDropdown(
+                items = platformDropdownItems,
+                selectedValue = dropdownSelectedTab,
+                onSelect = { tab ->
+                    selectedItemKey = null
+                    onSelectTab(tab)
+                },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                com.stormjaguar.emulator.ui.common.StormIconDropdown(
-                    items = platformDropdownItems,
-                    selectedValue = dropdownSelectedTab,
-                    onSelect = { tab ->
-                        selectedItemKey = null
-                        onSelectTab(tab)
-                    },
-                    modifier = Modifier.weight(1f),
-                    compact = true,
-                )
-                sectionTabs.forEach { (tab, label) ->
-                    val selected = selectedTab == tab
-                    Box(
-                        modifier = Modifier
-                            .height(34.dp)
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(if (selected) colors.red else colors.surface)
-                            .border(1.dp, if (selected) colors.green else colors.line, RoundedCornerShape(10.dp))
-                            .clickable {
-                                selectedItemKey = null
-                                onSelectTab(tab)
-                            }
-                            .padding(horizontal = 10.dp),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Text(
-                            text = label,
-                            color = if (selected) Color.White else colors.text2,
-                            fontFamily = Manrope,
-                            fontSize = 11.sp,
-                            fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
-                            maxLines = 1,
-                            softWrap = false,
-                        )
-                    }
-                }
-            }
+                compact = true,
+            )
 
             // SGW Source/Team Dropdown + Region Dropdown with Bespoke Nano Banana 3 Icons
             val srcAllLabel = stringResource(R.string.sgw_filter_all)

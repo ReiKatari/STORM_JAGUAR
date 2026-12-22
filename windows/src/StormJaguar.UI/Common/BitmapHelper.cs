@@ -135,12 +135,12 @@ public static class BitmapHelper
 
     public static string GetPlatformIconName(StormJaguar.Core.Native.StormPlatform plat) => plat switch
     {
-        StormJaguar.Core.Native.StormPlatform.Jaguar => "ic_plat_gb",
-        StormJaguar.Core.Native.StormPlatform.Lynx => "ic_plat_sgb",
-        StormJaguar.Core.Native.StormPlatform.JaguarHomebrew => "ic_plat_analogue_pocket",
-        StormJaguar.Core.Native.StormPlatform.JaguarCd => "ic_plat_gbc",
-        StormJaguar.Core.Native.StormPlatform.Cojag => "ic_plat_gba",
-        StormJaguar.Core.Native.StormPlatform.LynxII => "ic_plat_pokemon_mini",
+        StormJaguar.Core.Native.StormPlatform.Jaguar => "ic_plat_jaguar",
+        StormJaguar.Core.Native.StormPlatform.Lynx => "ic_plat_lynx",
+        StormJaguar.Core.Native.StormPlatform.JaguarHomebrew => "ic_plat_jaguar_proto",
+        StormJaguar.Core.Native.StormPlatform.JaguarCd => "ic_plat_jaguar_cd",
+        StormJaguar.Core.Native.StormPlatform.Cojag => "ic_plat_cojag",
+        StormJaguar.Core.Native.StormPlatform.LynxII => "ic_plat_lynx2",
         _ => "ic_plat_all",
     };
 

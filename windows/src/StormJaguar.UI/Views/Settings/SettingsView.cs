@@ -596,17 +596,6 @@ public class SettingsView : Grid
         }
         p.Children.Add(rwCheck);
         p.Children.Add(CreateSlider(JaguarLoc.T("SetRewindBufLabel"), 8, 64, s.RewindBufferMb, JaguarLoc.T("UnitMb"), v => s.RewindBufferMb = (int)v));
-        float[] rwSpeedOpts = [0.5f, 1.0f, 2.0f, 3.0f, 4.0f];
-        string[] rwSpeedLabels = ["0.5x", "1x", "2x", "3x", "4x"];
-        int rwSpeedIdx = Array.FindIndex(rwSpeedOpts, v => Math.Abs(v - s.RewindSpeedMultiplier) < 0.2f);
-        if (rwSpeedIdx < 0) rwSpeedIdx = 1;
-        p.Children.Add(CreateCombo(JaguarLoc.T("RewindSpeedLabel"), rwSpeedLabels, rwSpeedIdx, idx =>
-        {
-            s.RewindSpeedMultiplier = rwSpeedOpts[Math.Clamp(idx, 0, rwSpeedOpts.Length - 1)];
-            StormJaguarUiState.Instance.Emulator.SetRewindSpeedMultiplier(s.RewindSpeedMultiplier);
-        }));
-        p.Children.Add(CreateSlider(JaguarLoc.T("SetFastForwardLabel"), 1, 8, s.FastForwardMultiplier, "x", v => s.FastForwardMultiplier = (float)v));
-        p.Children.Add(CreateCombo(JaguarLoc.T("SetFfModeLabel"), [JaguarLoc.T("FfModeToggle"), JaguarLoc.T("FfModeHold")], string.Equals(s.FastForwardMode, "hold", StringComparison.OrdinalIgnoreCase) ? 1 : 0, i => s.FastForwardMode = i == 1 ? "hold" : "toggle"));
         p.Children.Add(CreateCheck(JaguarLoc.T("SetShowTouchTitle"), s.ShowTouchControls, v => { s.ShowTouchControls = v; StormJaguarUiState.Instance.NotifySkinOrOverlayChanged(); }));
         p.Children.Add(CreateCheck(JaguarLoc.T("SetHideTouchGamepadTitle"), s.HideTouchOnGamepad, v => { s.HideTouchOnGamepad = v; StormJaguarUiState.Instance.NotifySkinOrOverlayChanged(); }));
         p.Children.Add(CreateCheck(JaguarLoc.T("KeyLockScreenView"), s.ScreenViewLocked, v => { s.ScreenViewLocked = v; StormJaguarUiState.Instance.NotifySkinOrOverlayChanged(); }));
@@ -1844,6 +1833,18 @@ public class SettingsView : Grid
     private void BuildInputTab(StackPanel p)
     {
         var s = StormJaguarUiState.Instance.Settings;
+        // E322: Keep FF/Rewind speeds solely inside Controls & Gamepads tab
+        float[] rwSpeedOpts = [0.5f, 1.0f, 2.0f, 3.0f, 4.0f];
+        string[] rwSpeedLabels = ["0.5x", "1x", "2x", "3x", "4x"];
+        int rwSpeedIdx = Array.FindIndex(rwSpeedOpts, v => Math.Abs(v - s.RewindSpeedMultiplier) < 0.2f);
+        if (rwSpeedIdx < 0) rwSpeedIdx = 1;
+        p.Children.Add(CreateCombo(JaguarLoc.T("RewindSpeedLabel"), rwSpeedLabels, rwSpeedIdx, idx =>
+        {
+            s.RewindSpeedMultiplier = rwSpeedOpts[Math.Clamp(idx, 0, rwSpeedOpts.Length - 1)];
+            StormJaguarUiState.Instance.Emulator.SetRewindSpeedMultiplier(s.RewindSpeedMultiplier);
+        }));
+        p.Children.Add(CreateSlider(JaguarLoc.T("SetFastForwardLabel"), 1, 8, s.FastForwardMultiplier, "x", v => s.FastForwardMultiplier = (float)v));
+        p.Children.Add(CreateCombo(JaguarLoc.T("SetFfModeLabel"), [JaguarLoc.T("FfModeToggle"), JaguarLoc.T("FfModeHold")], string.Equals(s.FastForwardMode, "hold", StringComparison.OrdinalIgnoreCase) ? 1 : 0, i => s.FastForwardMode = i == 1 ? "hold" : "toggle"));
         p.Children.Add(CreateSectionTitle(JaguarLoc.T("SetSecKeyboard")));
 
         var playerSwitchRow = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 2, 0, 6) };
