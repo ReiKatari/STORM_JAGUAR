@@ -1,43 +1,37 @@
-# STORM JAGUAR 1.0.4
+# STORM JAGUAR 1.0.5
 
-## Русский (RU)
-- **Block 25 (E318-E322, 322 правила EQ8 Ultra):**
-  - Агрессивная двухтаповая стереопанорама без клиппинга (`StormAudioStereoPanorama.hpp` + Windows C#): вогнутая кривая `pow(t, 0.68)`, ширина `1.0x-3.80x`, моно-бас якорь `125 Гц`, буфер задержки `512` сэмплов, двухступенчатый all-pass (`0.65` / `-0.54`), двухтаповый Haas-декоррелятор (`0.72` / `-0.42`), побайтовый pass-through на уровне `0`.
-  - Проверенное окно обновлений без схлопывания вложенного скролла (`E318`) и безопасная фиксация флага запроса доступа к памяти строго по действию пользователя (`E320`, API>=30 и API<30).
-  - Добавлена ветка запроса прав памяти для API < 30 и авто-пересканирование при выдаче (`E320`), скорости ускорения/перемотки перенесены во вкладку «Управление» клиента Windows (`E322`).
+## Русский
+- **STORM JAGUAR 1.0.5 (блок 26-27, E323-E332, 332 правила):** Исправлен полный цвет рендеринга Atari Jaguar (GLES3/Vulkan, val isGray = false), подключены порты геймпада retro_set_controller_port_device и многострочные читы в ядре. Единый экран STORM GAMES WORLD (верхний список «Все платформы» со счетчиком справа, 3 выпадающих списка), единое меню паузы без лишнего баннера фильтра, многострочный ввод чит-кодов с кнопкой «Добавить к коду».
 
-## English (EN)
-- **Block 25 (E318-E322, 322 rules EQ8 Ultra):**
-  - Aggressive clip-free dual-tap Haas Stereo Panorama DSP (`StormAudioStereoPanorama.hpp` + Windows C#): concave curve `pow(t, 0.68)`, width `1.0x-3.80x`, `125 Hz` mono-bass anchor, `512`-sample delay ring, 2-stage all-pass (`0.65` / `-0.54`), dual-tap decorrelator (`0.72` / `-0.42`), bit-exact level `0` pass-through.
-  - Bounded update dialog without nested outer scroll (`E318`) and safe first-launch storage permission dialog (`E320`, API>=30 and API<30, committed on user action).
-  - Added API < 30 storage permission branch with auto-rescan on grant (`E320`) and moved FF/Rewind speed controls into Windows Input tab (`E322`).
+## English
+- **STORM JAGUAR 1.0.5 (Block 26-27, E323-E332, 332 rules):** Fixed full-color Atari Jaguar rendering (GLES3/Vulkan, val isGray = false), attached retro_set_controller_port_device joypads, and added multi-line cheat splitting in native core. Unified STORM GAMES WORLD screen (top "All platforms" dropdown with count badge on the right, 3 dropdowns total), unified Pause Menu without the filter banner, and multi-line cheat code input with "Add to code".
 
-## Espanol (ES)
-- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 reglas):** Panorama estereo dual-tap agresivo sin clipping (`pow(t, 0.68)`, `512` muestras), ventana de actualizacion acotada, dialogo seguro de permisos de almacenamiento y controles de velocidad unificados.
+## Español
+- **STORM JAGUAR 1.0.5 (bloques 26-27, E323-E332, 332 reglas):** Pantalla STORM GAMES WORLD unificada ("Todas las plataformas", 3 listas), menu de pausa unificado sin banner de filtro y editor de trucos multilinea con "Añadir al código".
 
-## Francais (FR)
-- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 regles) :** Panorama stereo dual-tap agressif sans ecretage (`pow(t, 0.68)`, `512` echantillons), fenetre de mise a jour bornee, dialogue d'autorisation de stockage sur et vitesses unifiees.
+## Français
+- **STORM JAGUAR 1.0.5 (blocs 26-27, E323-E332, 332 règles) :** Écran STORM GAMES WORLD unifié ("Toutes les plateformes", 3 listes), menu pause unifié sans bannière de filtre et saisie de codes de triche multiligne avec "Ajouter au code".
 
-## Deutsch (DE)
-- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 Regeln):** Aggressives verzerrungsfreies Dual-Tap-Haas-Stereopanorama (`pow(t, 0.68)`, `512` Samples), begrenzte Update-Dialoghoehe, sicherer Speicherberechtigungsdialog und bereinigte Geschwindigkeitseinstellungen.
+## Deutsch
+- **STORM JAGUAR 1.0.5 (Block 26-27, E323-E332, 332 Regeln):** Vereinheitlichter STORM GAMES WORLD-Bildschirm ("Alle Plattformen", 3 Listen), einheitliches Pausenmenü ohne Filterbanner und mehrzeilige Cheat-Eingabe mit "Zum Code hinzufügen".
 
-## Italiano (IT)
-- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 regole):** Panorama stereo dual-tap aggressivo senza clipping (`pow(t, 0.68)`, `512` campioni), finestra di aggiornamento limitata, dialogo permessi memoria sicuro e impostazioni velocita unificate.
+## Italiano
+- **STORM JAGUAR 1.0.5 (blocchi 26-27, E323-E332, 332 regole):** Schermata STORM GAMES WORLD unificata ("Tutte le piattaforme", 3 menu), menu pausa unificato senza banner filtro e codici trucco multilinea con "Aggiungi al codice".
 
-## Portugues do Brasil (pt-BR)
-- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 regras):** Panorama estereo dual-tap agressivo sem clipping (`pow(t, 0.68)`, `512` amostras), janela de atualizacao limitada, dialogo seguro de permissao de armazenamento e controles de velocidade unificados.
+## Português (Brasil)
+- **STORM JAGUAR 1.0.5 (blocos 26-27, E323-E332, 332 regras):** Tela STORM GAMES WORLD unificada ("Todas as plataformas", 3 listas), menu de pausa unificado sem banner de filtro e entrada multilinha de cheats com "Adicionar ao código".
 
-## Bahasa Indonesia (ID)
-- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 aturan):** Panorama stereo dual-tap agresif tanpa kliping (`pow(t, 0.68)`, `512` sampel), dialog pembaruan terbatas, prompt izin penyimpanan aman, dan pengaturan kecepatan terpadu.
+## Bahasa Indonesia
+- **STORM JAGUAR 1.0.5 (blok 26-27, E323-E332, 332 aturan):** Layar STORM GAMES WORLD terpadu ("Semua platform", 3 dropdown), menu jeda terpadu tanpa banner filter, dan input cheat multibaris dengan "Tambah ke kode".
 
-## 日本語 (JA)
-- **STORM JAGUAR 1.0.4 (Block 25、E318-E322、322ルール):** クリップレス・デュアルタップHaasステレオパノラマ（`pow(t, 0.68)`、`512`サンプル）、高さ制限付き更新ダイアログ、安全なストレージ権限ダイアログ、速度設定の重複排除に対応しました。
+## 日本語
+- **STORM JAGUAR 1.0.5 (ブロック26-27、E323-E332、332ルール):** STORM GAMES WORLD画面（「すべてのプラットフォーム」、3つのドロップダウン）、フィルターバナーなしの統一ポーズメニュー、「コードに追加」付き複数行チート入力に対応しました。
 
-## 한국어 (KO)
-- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322규칙):** 클리핑 없는 듀얼탭 Haas 스테레오 파노라마(`pow(t, 0.68)`, `512`샘플), 높이 제한 업데이트 대화상자, 안전한 저장소 권한 안내 및 속도 설정 통합을 적용했습니다.
+## 한국어
+- **STORM JAGUAR 1.0.5 (블록 26-27, E323-E332, 332규칙):** STORM GAMES WORLD 통합 화면("모든 플랫폼", 3개 드롭다운), 필터 배너 없는 통합 일시정지 메뉴 및 "코드에 추가" 다중 행 치트 입력을 지원합니다.
 
-## 简体中文 (zh-Hans)
-- **STORM JAGUAR 1.0.4（Block 25，E318-E322，322条规则）：** 升级无削波双抽头 Haas 立体声全景 DSP（`pow(t, 0.68)`，`512` 采样）、修复更新弹窗布局约束、完善首次启动存储权限弹窗并统一速度设置位置。
+## 简体中文
+- **STORM JAGUAR 1.0.5 (第26-27批，E323-E332，332条规则)：** 统一 STORM GAMES WORLD 界面（顶部“所有平台”下拉框与右侧计数、共3个下拉框）、移除暂停菜单中的滤镜横幅，并支持带“添加到代码”按钮的多行金手指输入。
 
-## हिन्दी (HI)
-- **STORM JAGUAR 1.0.4 (Block 25, E318-E322, 322 नियम):** क्लिप-रहित डुअल-टैप Haas स्टीरियो पैनोरमा (`pow(t, 0.68)`, `512` सैंपल), सीमित अपडेट संवाद, सुरक्षित स्टोरेज अनुमति प्रॉम्प्ट और एकीकृत गति सेटिंग्स।
+## हिन्दी
+- **STORM JAGUAR 1.0.5 (ब्लॉक 26-27, E323-E332, 332 नियम):** एकीकृत STORM GAMES WORLD स्क्रीन ("सभी प्लेटफ़ॉर्म", 3 ड्रॉपडाउन), फ़िल्टर बैनर रहित एकीकृत पॉज़ मेनू और "कोड में जोड़ें" के साथ मल्टी-लाइन चीट इनपुट।

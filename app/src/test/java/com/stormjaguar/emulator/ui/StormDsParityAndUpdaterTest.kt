@@ -661,11 +661,11 @@ class StormDsParityAndUpdaterTest {
         val repoRoot = resolveRepoRoot()
 
         val gradle = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradle.contains("versionCode = 10004"))
-        assertTrue(gradle.contains("versionName = \"1.0.4\""))
+        assertTrue(gradle.contains("versionCode = 10005"))
+        assertTrue(gradle.contains("versionName = \"1.0.5\""))
 
         val coreHeader = File(repoRoot, "core/include/storm_jaguar_core.h").readText(Charsets.UTF_8)
-        assertTrue(coreHeader.contains("#define STORM_JAGUAR_VERSION_STRING \"1.0.4\""))
+        assertTrue(coreHeader.contains("#define STORM_JAGUAR_VERSION_STRING \"1.0.5\""))
 
         val installerPs1 = File(repoRoot, "windows/Build_Installer.ps1").readText(Charsets.UTF_8)
         assertTrue(Regex("\\\$appVersion\\s*=\\s*\"\\d+\\.\\d+\\.\\d+\"").containsMatchIn(installerPs1))
@@ -873,11 +873,11 @@ class StormDsParityAndUpdaterTest {
     fun storm_jaguar_single_core_arm64_wx_jit_and_vulkan_portability_contracts_hold() {
         val repoRoot = resolveRepoRoot()
         val gradleText = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradleText.contains("versionName = \"1.0.4\""))
+        assertTrue(gradleText.contains("versionName = \"1.0.5\""))
         assertTrue(gradleText.contains("targets(\"storm_jaguar_core\", \"storm_jaguar_vj\", \"storm_jaguar_handy\")"))
 
         val headerText = File(repoRoot, "core/include/storm_jaguar_core.h").readText(Charsets.UTF_8)
-        assertTrue(headerText.contains("STORM_JAGUAR_VERSION_STRING \"1.0.4\""))
+        assertTrue(headerText.contains("STORM_JAGUAR_VERSION_STRING \"1.0.5\""))
 
         val compilerHpp = File(repoRoot, "core/src/storm_compiler.hpp").readText(Charsets.UTF_8)
         assertTrue(compilerHpp.contains("FASTMEM_SLOT_COUNT = 16"))

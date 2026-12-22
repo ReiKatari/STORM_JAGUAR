@@ -180,7 +180,7 @@ static void test_handy_lynx_load_and_savestate() {
 
 int main() {
     std::printf("[SMOKE] STORM JAGUAR %s\n", storm_jaguar_version());
-    assert(std::strcmp(storm_jaguar_version(), "1.0.4") == 0);
+    assert(std::strcmp(storm_jaguar_version(), "1.0.5") == 0);
     StormJaguarContext* ctx = storm_jaguar_create();
     assert(ctx != nullptr);
     storm_jaguar_set_audio_stereo_panorama(ctx, 6);

@@ -1,6 +1,8 @@
 package com.stormjaguar.emulator.ui.emulator
 import com.stormjaguar.emulator.ui.common.stormGamepadTextField
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -149,7 +151,6 @@ import com.stormjaguar.emulator.ui.ra.GameAchievementsDialog
 import com.stormjaguar.emulator.ui.ra.RaMeasuredProgress
 import com.stormjaguar.emulator.ui.settings.InterlockInlineHint
 import com.stormjaguar.emulator.ui.settings.VideoInterlockBanner
-import com.stormjaguar.emulator.ui.settings.VideoInterlockCompactLine
 import com.stormjaguar.emulator.ui.settings.applyBalancedProfile
 import com.stormjaguar.emulator.ui.settings.computeVideoInterlockState
 import com.stormjaguar.emulator.ui.settings.readDisplayRefreshHz
@@ -630,12 +631,6 @@ PauseTileItem("sensors", stringResource(R.string.pause_sensors), Icons.Filled.Se
                             }
                         }
 
-                        VideoInterlockCompactLine(
-                            state = pauseVideoInterlock,
-                            modifier = Modifier.padding(vertical = 2.dp),
-                            onClick = { subDialog = PauseSubDialog.VIDEO },
-                        )
-
                         // Quick Speed Bars (FF & Rewind - removes duplicates from action grid)
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
@@ -1003,11 +998,6 @@ PauseTileItem("sensors", stringResource(R.string.pause_sensors), Icons.Filled.Se
                 displayRefreshHz = pauseRefreshHz,
                 fsrQualityMode = cfg.fsrQualityMode,
                 fsrSharpness = cfg.fsrSharpness,
-            )
-            VideoInterlockCompactLine(
-                state = pauseVideoInterlock,
-                modifier = Modifier.padding(horizontal = horizontalEdge, vertical = 2.dp),
-                onClick = { subDialog = PauseSubDialog.VIDEO },
             )
 
             // 3. STORM JAGUAR Compact Customizable Icon Tile Grid (Zero Section Headers!)
@@ -2432,7 +2422,7 @@ private fun CheatsDialog(
     var newName by remember { mutableStateOf("") }
     val nameFocus = remember { FocusRequester() }
     val codeFocus = remember { FocusRequester() }
-    var newCode by remember { mutableStateOf("") }
+    var newCode by remember { mutableStateOf(TextFieldValue("")) }
 
     StormDsDialogScaffold(
         onDismiss = onDismiss,
@@ -2452,28 +2442,60 @@ private fun CheatsDialog(
                 unfocusedLabelColor = colors.text2,
             )
             OutlinedTextField(value = newName, onValueChange = { newName = it }, label = { Text(stringResource(R.string.cheat_name_hint)) }, singleLine = true, colors = tfColors, modifier = Modifier.fillMaxWidth().stormGamepadTextField(nameFocus, singleLine = true))
-            OutlinedTextField(value = newCode, onValueChange = { newCode = it }, label = { Text(stringResource(R.string.cheat_code_hint)) }, colors = tfColors, modifier = Modifier.fillMaxWidth().stormGamepadTextField(codeFocus, singleLine = false))
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(colors.green)
-                    .clickable {
-                        if (newCode.isNotBlank()) {
-                            val next = cheats + CheatItem(UUID.randomUUID().toString(), newName.ifBlank { context.getString(R.string.cheat_default_name_fmt, cheats.size + 1) }, newCode.trim(), true)
-                            cheats = next
-                            JaguarPrefs.saveCheatsForRom(key, next)
-                            onCheatsUpdated(next)
-                            newName = ""; newCode = ""
-                        }
-                    }
-                    .padding(vertical = 10.dp),
-                contentAlignment = Alignment.Center,
+            OutlinedTextField(
+                value = newCode,
+                onValueChange = { newCode = it },
+                label = { Text(stringResource(R.string.cheat_code_hint)) },
+                singleLine = false,
+                minLines = 2,
+                maxLines = 8,
+                textStyle = androidx.compose.ui.text.TextStyle(fontFamily = WatermelonMono, color = colors.text, fontSize = 13.sp),
+                colors = tfColors,
+                modifier = Modifier.fillMaxWidth().stormGamepadTextField(codeFocus, singleLine = false),
+            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Filled.Add, contentDescription = null, tint = Color(0xFF05060A), modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.action_add), color = Color(0xFF05060A), fontWeight = FontWeight.Bold, fontSize = 12.5.sp)
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(colors.surface2)
+                        .border(1.dp, colors.line, RoundedCornerShape(10.dp))
+                        .clickable {
+                            val cur = newCode.text
+                            val nextText = if (cur.isEmpty() || cur.endsWith("\n")) cur + (if (cur.isEmpty()) "" else "") else cur + "\n"
+                            newCode = TextFieldValue(nextText, selection = TextRange(nextText.length))
+                            codeFocus.requestFocus()
+                        }
+                        .padding(vertical = 10.dp, horizontal = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(stringResource(R.string.cheat_add_to_code), color = colors.text, fontWeight = FontWeight.SemiBold, fontSize = 12.5.sp, maxLines = 1)
+                }
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(10.dp))
+                        .background(colors.green)
+                        .clickable {
+                            if (newCode.text.isNotBlank()) {
+                                val next = cheats + CheatItem(UUID.randomUUID().toString(), newName.ifBlank { context.getString(R.string.cheat_default_name_fmt, cheats.size + 1) }, newCode.text.trim(), true)
+                                cheats = next
+                                JaguarPrefs.saveCheatsForRom(key, next)
+                                onCheatsUpdated(next)
+                                newName = ""; newCode = TextFieldValue("")
+                            }
+                        }
+                        .padding(vertical = 10.dp, horizontal = 8.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Filled.Add, contentDescription = null, tint = Color(0xFF05060A), modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(stringResource(R.string.action_add), color = Color(0xFF05060A), fontWeight = FontWeight.Bold, fontSize = 12.5.sp, maxLines = 1)
+                    }
                 }
             }
             cheats.forEach { item ->

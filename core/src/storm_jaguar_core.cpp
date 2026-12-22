@@ -99,6 +99,7 @@ struct LibretroApi {
     void (*retro_set_audio_sample_batch)(retro_audio_sample_batch_t) = nullptr;
     void (*retro_set_input_poll)(retro_input_poll_t) = nullptr;
     void (*retro_set_input_state)(retro_input_state_t) = nullptr;
+    void (*retro_set_controller_port_device)(unsigned, unsigned) = nullptr;
     void (*retro_cheat_reset)(void) = nullptr;
     void (*retro_cheat_set)(unsigned, bool, const char*) = nullptr;
 
@@ -124,6 +125,7 @@ struct LibretroApi {
         retro_set_audio_sample_batch = reinterpret_cast<decltype(retro_set_audio_sample_batch)>(storm_dlsym(handle, "retro_set_audio_sample_batch"));
         retro_set_input_poll = reinterpret_cast<decltype(retro_set_input_poll)>(storm_dlsym(handle, "retro_set_input_poll"));
         retro_set_input_state = reinterpret_cast<decltype(retro_set_input_state)>(storm_dlsym(handle, "retro_set_input_state"));
+        retro_set_controller_port_device = reinterpret_cast<decltype(retro_set_controller_port_device)>(storm_dlsym(handle, "retro_set_controller_port_device"));
         retro_cheat_reset = reinterpret_cast<decltype(retro_cheat_reset)>(storm_dlsym(handle, "retro_cheat_reset"));
         retro_cheat_set = reinterpret_cast<decltype(retro_cheat_set)>(storm_dlsym(handle, "retro_cheat_set"));
         return retro_init && retro_run && retro_load_game && retro_set_environment &&
@@ -417,6 +419,10 @@ static bool init_backend_for_platform(StormJaguarContext* ctx, int backend) {
     ctx->api.retro_set_input_poll(lr_input_poll);
     ctx->api.retro_set_input_state(lr_input_state);
     ctx->api.retro_init();
+    if (ctx->api.retro_set_controller_port_device) {
+        ctx->api.retro_set_controller_port_device(0, RETRO_DEVICE_JOYPAD);
+        ctx->api.retro_set_controller_port_device(1, RETRO_DEVICE_JOYPAD);
+    }
     ctx->backend = backend;
     return true;
 }
@@ -541,6 +547,10 @@ static int load_rom_common(StormJaguarContext* ctx, const uint8_t* data, size_t 
         if (av.timing.sample_rate > 1000.0) ctx->sample_rate = av.timing.sample_rate;
     }
     ctx->frame_rgba.assign(static_cast<size_t>(ctx->video_w) * ctx->video_h, 0xFF000000u);
+    if (ctx->api.retro_set_controller_port_device) {
+        ctx->api.retro_set_controller_port_device(0, RETRO_DEVICE_JOYPAD);
+        ctx->api.retro_set_controller_port_device(1, RETRO_DEVICE_JOYPAD);
+    }
     ctx->loaded = true;
     return 0;
 }
@@ -796,8 +806,23 @@ void storm_jaguar_cheats_clear(StormJaguarContext* ctx) {
 int storm_jaguar_cheat_add(StormJaguarContext* ctx, const char*, const char* code, int enabled) {
     if (!ctx || !code || !ctx->loaded || !ctx->api.retro_cheat_set) return -1;
     if (ctx->hardcore) return STORM_ERR_HARDCORE_BLOCKED;
-    ctx->api.retro_cheat_set(ctx->cheat_idx++, enabled != 0, code);
-    return 0;
+    std::string raw(code);
+    size_t pos = 0;
+    bool added = false;
+    while (pos <= raw.size()) {
+        size_t nl = raw.find('\n', pos);
+        std::string line = (nl == std::string::npos) ? raw.substr(pos) : raw.substr(pos, nl - pos);
+        while (!line.empty() && (line.back() == '\r' || line.back() == ' ' || line.back() == '\t')) line.pop_back();
+        size_t start = 0;
+        while (start < line.size() && (line[start] == ' ' || line[start] == '\t')) ++start;
+        if (start < line.size()) {
+            ctx->api.retro_cheat_set(ctx->cheat_idx++, enabled != 0, line.c_str() + start);
+            added = true;
+        }
+        if (nl == std::string::npos) break;
+        pos = nl + 1;
+    }
+    return added ? 0 : -1;
 }
 
 size_t storm_jaguar_read_memory(const StormJaguarContext* ctx, int region, uint32_t addr, uint8_t* dst, size_t len) {

@@ -9,13 +9,13 @@
 
 > 100% бесплатный открытый эмулятор **Atari Jaguar**, **Atari Jaguar CD** и **Atari Lynx** для Android и Windows x64 на базе изолированных ядер VirtualJaguar и Handy с детерминированными быстрыми сохранениями, перемоткой времени назад, Vulkan 1.1 / OpenGL ES 3.2, шейдерами RetroArch librashader и RetroAchievements.
 
-**Версия:** `1.0.4` | **GitHub:** [ReiKatari/STORM_JAGUAR](https://github.com/ReiKatari/STORM_JAGUAR) | **Релизы:** [1.0.4](https://github.com/ReiKatari/STORM_JAGUAR/releases/tag/1.0.4) | **STORM GAMES WORLD:** [Страница проекта](https://stormgamesworld.ru/programs?repo=STORM_JAGUAR) | **Конфиденциальность:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | **Лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
+**Версия:** `1.0.5` | **GitHub:** [ReiKatari/STORM_JAGUAR](https://github.com/ReiKatari/STORM_JAGUAR) | **Релизы:** [1.0.5](https://github.com/ReiKatari/STORM_JAGUAR/releases/tag/1.0.5) | **STORM GAMES WORLD:** [Страница проекта](https://stormgamesworld.ru/programs?repo=STORM_JAGUAR) | **Конфиденциальность:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | **Лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 
 ## О проекте
 
 **STORM JAGUAR** - кроссплатформенный эмулятор домашних и портативных консолей **Atari Jaguar**, **Atari Jaguar CD** и **Atari Lynx** для **Android 8.0+ (API 26+)** и **Windows 10/11 (x64)**. Проект построен в единой дизайн-системе **Watermelon** (Android) и **AuroraFluid** (Windows), запускается в полноэкранном режиме без системных панелей и объединяет нативные бэкенды **VirtualJaguar** и **Handy** с фирменным ускорением **STORM COMPILER**.
 
-В версии **1.0.4** устранено удержание висячих указателей функций в `LibretroApi::close()` после выгрузки библиотеки ядра, добавлен резервный поиск дочерних DLL по каталогу `storm_jaguar_core.dll` через `GetModuleHandleExA`, исправлен сбой доступа в `Handy` при загрузке `.lnx` из памяти без `lynxboot.img`, а также подтверждена побайтовая детерминированность быстрых сохранений (`SSJV`, `2621440` байт) и файлового цикла сохранения/загрузки в нативных тестах `core_smoke_test`.
+В версии **1.0.5** устранено удержание висячих указателей функций в `LibretroApi::close()` после выгрузки библиотеки ядра, добавлен резервный поиск дочерних DLL по каталогу `storm_jaguar_core.dll` через `GetModuleHandleExA`, исправлен сбой доступа в `Handy` при загрузке `.lnx` из памяти без `lynxboot.img`, а также подтверждена побайтовая детерминированность быстрых сохранений (`SSJV`, `2621440` байт) и файлового цикла сохранения/загрузки в нативных тестах `core_smoke_test`.
 
 ## Технологический стек
 
