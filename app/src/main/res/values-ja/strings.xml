@@ -237,7 +237,7 @@
     <string name="update_latest">最新バージョン %s です</string>
     <string name="update_available_fmt">アップデート可能: %s</string>
     <string name="update_dialog_title">アップデート利用可能</string>
-    <string name="update_dialog_size_mb_fmt">サイズ %.1f MB</string>
+    <string name="update_dialog_size_mb_fmt">サイズ %1$.1f MB</string>
     <string name="update_now">更新</string>
     <string name="update_skip">スキップ</string>
     <string name="update_install">アップデートをインストール</string>
@@ -1028,7 +1028,7 @@
     <string name="aud_latency_ms_fmt">%d ミリ秒</string>
     <string name="aud_latency_title">音声遅延</string>
     <string name="aud_mute_ff">早送り時にミュート</string>
-    <string name="bios_min_label">BIOS Atari Lynx</string>
+    <string name="bios_min_label">Atari Lynx BIOS</string>
     <string name="bios_min_optional">任意（未選択時は内蔵 FreeBIOS が自動的に使用されます）</string>
     <string name="btn_style_gbs_studio_cyan">GBS スタジオシアン</string>
     <string name="btn_style_pm_chikorita_leaf">PM チコリータリーフ</string>
@@ -1045,7 +1045,7 @@
     <string name="fps_pos_top_right">右上</string>
     <string name="fps_position_title">FPS カウンターの位置</string>
     <string name="general_extended_pause_sub">ポーズメニューにすべてのクイック操作と高度なツールを表示</string>
-    <string name="input_group_pokemini">Atari Lynx (OPT1, OPT2, Pause)</string>
+    <string name="input_group_pokemini">Atari Lynx (OPT1, OPT2, ポーズ)</string>
     <string name="key_c">ボタン C</string>
     <string name="key_power">電源</string>
     <string name="key_shake">シェイク</string>
