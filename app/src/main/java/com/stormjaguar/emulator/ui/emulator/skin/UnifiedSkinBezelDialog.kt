@@ -86,16 +86,16 @@ fun UnifiedSkinBezelDialog(
     var activeSection by remember { mutableIntStateOf(initialSection.coerceIn(0, 1)) }
 
     val selectedKey = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> JaguarPrefs.gbSkinState.value
-        ConsoleSystem.GBC -> JaguarPrefs.gbcSkinState.value
-        ConsoleSystem.GBA -> JaguarPrefs.gbaSkinState.value
-        ConsoleSystem.POKEMON_MINI -> JaguarPrefs.pmSkinState.value
+        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> JaguarPrefs.gbSkinState.value
+        ConsoleSystem.JAGUAR_CD -> JaguarPrefs.gbcSkinState.value
+        ConsoleSystem.COJAG -> JaguarPrefs.gbaSkinState.value
+        ConsoleSystem.LYNX_II -> JaguarPrefs.pmSkinState.value
     }
     val dimming = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> JaguarPrefs.gbSkinDimmingState.intValue
-        ConsoleSystem.GBC -> JaguarPrefs.gbcSkinDimmingState.intValue
-        ConsoleSystem.GBA -> JaguarPrefs.gbaSkinDimmingState.intValue
-        ConsoleSystem.POKEMON_MINI -> JaguarPrefs.pmSkinDimmingState.intValue
+        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> JaguarPrefs.gbSkinDimmingState.intValue
+        ConsoleSystem.JAGUAR_CD -> JaguarPrefs.gbcSkinDimmingState.intValue
+        ConsoleSystem.COJAG -> JaguarPrefs.gbaSkinDimmingState.intValue
+        ConsoleSystem.LYNX_II -> JaguarPrefs.pmSkinDimmingState.intValue
     }
     val skinEnabled = JaguarPrefs.coreConfigState.value.consoleSkinEnabled
     val autoSkinBezel = JaguarPrefs.autoSkinBezelOrientationState.value

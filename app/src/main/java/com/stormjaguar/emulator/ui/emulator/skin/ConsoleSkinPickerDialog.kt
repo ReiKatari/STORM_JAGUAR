@@ -74,16 +74,16 @@ fun ConsoleSkinPickerDialog(
     var activeTab by remember { mutableStateOf(initialSystem) }
 
     val selectedKey = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> JaguarPrefs.gbSkinState.value
-        ConsoleSystem.GBC -> JaguarPrefs.gbcSkinState.value
-        ConsoleSystem.GBA -> JaguarPrefs.gbaSkinState.value
-        ConsoleSystem.POKEMON_MINI -> JaguarPrefs.pmSkinState.value
+        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> JaguarPrefs.gbSkinState.value
+        ConsoleSystem.JAGUAR_CD -> JaguarPrefs.gbcSkinState.value
+        ConsoleSystem.COJAG -> JaguarPrefs.gbaSkinState.value
+        ConsoleSystem.LYNX_II -> JaguarPrefs.pmSkinState.value
     }
     val dimming = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> JaguarPrefs.gbSkinDimmingState.intValue
-        ConsoleSystem.GBC -> JaguarPrefs.gbcSkinDimmingState.intValue
-        ConsoleSystem.GBA -> JaguarPrefs.gbaSkinDimmingState.intValue
-        ConsoleSystem.POKEMON_MINI -> JaguarPrefs.pmSkinDimmingState.intValue
+        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> JaguarPrefs.gbSkinDimmingState.intValue
+        ConsoleSystem.JAGUAR_CD -> JaguarPrefs.gbcSkinDimmingState.intValue
+        ConsoleSystem.COJAG -> JaguarPrefs.gbaSkinDimmingState.intValue
+        ConsoleSystem.LYNX_II -> JaguarPrefs.pmSkinDimmingState.intValue
     }
     val skinEnabled = JaguarPrefs.coreConfigState.value.consoleSkinEnabled
     val skins = remember(activeTab) { JaguarSkinId.forSystem(activeTab) }
@@ -355,13 +355,13 @@ internal fun SkinMiniPreview(
         val wPx = with(density) { maxWidth.toPx() }.toInt().coerceAtLeast(1)
         val hPx = with(density) { maxHeight.toPx() }.toInt().coerceAtLeast(1)
         val natW = when (system) {
-            ConsoleSystem.GBA -> 240
-            ConsoleSystem.POKEMON_MINI -> 96
+            ConsoleSystem.COJAG -> 240
+            ConsoleSystem.LYNX_II -> 96
             else -> 160
         }
         val natH = when (system) {
-            ConsoleSystem.GBA -> 160
-            ConsoleSystem.POKEMON_MINI -> 64
+            ConsoleSystem.COJAG -> 160
+            ConsoleSystem.LYNX_II -> 64
             else -> 144
         }
         val rect = remember(wPx, hPx, system, skinId) {

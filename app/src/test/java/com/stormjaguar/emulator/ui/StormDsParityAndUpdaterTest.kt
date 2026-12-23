@@ -661,11 +661,11 @@ class StormDsParityAndUpdaterTest {
         val repoRoot = resolveRepoRoot()
 
         val gradle = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradle.contains("versionCode = 10005"))
-        assertTrue(gradle.contains("versionName = \"1.0.5\""))
+        assertTrue(gradle.contains("versionCode = 10006"))
+        assertTrue(gradle.contains("versionName = \"1.0.6\""))
 
         val coreHeader = File(repoRoot, "core/include/storm_jaguar_core.h").readText(Charsets.UTF_8)
-        assertTrue(coreHeader.contains("#define STORM_JAGUAR_VERSION_STRING \"1.0.5\""))
+        assertTrue(coreHeader.contains("#define STORM_JAGUAR_VERSION_STRING \"1.0.6\""))
 
         val installerPs1 = File(repoRoot, "windows/Build_Installer.ps1").readText(Charsets.UTF_8)
         assertTrue(Regex("\\\$appVersion\\s*=\\s*\"\\d+\\.\\d+\\.\\d+\"").containsMatchIn(installerPs1))
@@ -698,7 +698,7 @@ class StormDsParityAndUpdaterTest {
 
         val winSkin = File(repoRoot, "windows/src/StormJaguar.UI/Views/Emulation/JaguarConsoleSkinRenderer.cs").readText(Charsets.UTF_8)
         assertFalse(winSkin.contains("STORM Aurora"))
-        assertTrue(winSkin.contains("STORM AURORA GBA"))
+        assertTrue(winSkin.contains("STORM AURORA PRO"))
 
         val winOverlay = File(repoRoot, "windows/src/StormJaguar.UI/Views/Emulation/JaguarOverlayRenderer.cs").readText(Charsets.UTF_8)
         assertFalse(winOverlay.contains("STORM Neon"))
@@ -758,7 +758,7 @@ class StormDsParityAndUpdaterTest {
         listOf("GB Studio").forEach { removed ->
             assertFalse("Windows CatalogView must not contain '$removed'", winCatalog.contains(removed))
         }
-        assertFalse("Windows CatalogView must not auto-hide PokemonMini chip", winCatalog.contains("CatalogFilterKind.PokemonMini => hasPm"))
+        assertFalse("Windows CatalogView must not auto-hide PokemonMini chip", winCatalog.contains("CatalogFilterKind.LynxII => hasPm"))
 
         val watermelonKt = File(repoRoot, "app/src/main/java/com/stormjaguar/emulator/ui/common/WatermelonComponents.kt").readText(Charsets.UTF_8)
         assertTrue(watermelonKt.contains("fun StormDsCompactConfirmDialog("))
@@ -835,7 +835,7 @@ class StormDsParityAndUpdaterTest {
         val landscapeVp = com.stormjaguar.emulator.ui.emulator.skin.computeGameViewportRect(
             containerW = 2400,
             containerH = 1080,
-            system = com.stormjaguar.emulator.model.ConsoleSystem.GBA,
+            system = com.stormjaguar.emulator.model.ConsoleSystem.COJAG,
             skinId = com.stormjaguar.emulator.ui.emulator.skin.JaguarSkinId.NONE,
             aspectMode = 0,
             nativeW = 240,
@@ -848,7 +848,7 @@ class StormDsParityAndUpdaterTest {
         val portraitVp = com.stormjaguar.emulator.ui.emulator.skin.computeGameViewportRect(
             containerW = 1080,
             containerH = 2400,
-            system = com.stormjaguar.emulator.model.ConsoleSystem.GBA,
+            system = com.stormjaguar.emulator.model.ConsoleSystem.COJAG,
             skinId = com.stormjaguar.emulator.ui.emulator.skin.JaguarSkinId.NONE,
             aspectMode = 0,
             nativeW = 240,
@@ -873,11 +873,11 @@ class StormDsParityAndUpdaterTest {
     fun storm_jaguar_single_core_arm64_wx_jit_and_vulkan_portability_contracts_hold() {
         val repoRoot = resolveRepoRoot()
         val gradleText = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradleText.contains("versionName = \"1.0.5\""))
+        assertTrue(gradleText.contains("versionName = \"1.0.6\""))
         assertTrue(gradleText.contains("targets(\"storm_jaguar_core\", \"storm_jaguar_vj\", \"storm_jaguar_handy\")"))
 
         val headerText = File(repoRoot, "core/include/storm_jaguar_core.h").readText(Charsets.UTF_8)
-        assertTrue(headerText.contains("STORM_JAGUAR_VERSION_STRING \"1.0.5\""))
+        assertTrue(headerText.contains("STORM_JAGUAR_VERSION_STRING \"1.0.6\""))
 
         val compilerHpp = File(repoRoot, "core/src/storm_compiler.hpp").readText(Charsets.UTF_8)
         assertTrue(compilerHpp.contains("FASTMEM_SLOT_COUNT = 16"))

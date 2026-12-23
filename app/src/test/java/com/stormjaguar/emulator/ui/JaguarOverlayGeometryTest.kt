@@ -37,15 +37,15 @@ class JaguarOverlayGeometryTest {
     @Test
     fun jaguarAndLynxOverlayControlsHaveZeroOverlapAcrossCanonicalViewports() {
         val systems = listOf(
-            ConsoleSystem.GB,
-            ConsoleSystem.GBC,
-            ConsoleSystem.GBA,
-            ConsoleSystem.SGB,
-            ConsoleSystem.POKEMON_MINI,
+            ConsoleSystem.JAGUAR,
+            ConsoleSystem.JAGUAR_CD,
+            ConsoleSystem.COJAG,
+            ConsoleSystem.LYNX,
+            ConsoleSystem.LYNX_II,
         )
         for (system in systems) {
             val profile = JaguarPrefs.defaultOverlayFor(system)
-            val isLynx = system == ConsoleSystem.SGB || system == ConsoleSystem.POKEMON_MINI
+            val isLynx = system == ConsoleSystem.LYNX || system == ConsoleSystem.LYNX_II
             for (vp in canonicalViewports) {
                 val wPx = vp.wDp * vp.density
                 val hPx = vp.hDp * vp.density
@@ -108,8 +108,8 @@ class JaguarOverlayGeometryTest {
         ).readText(Charsets.UTF_8)
         assertTrue(overlay.contains("keypad_12key"))
         assertTrue(overlay.contains("JaguarKeypad"))
-        assertTrue(overlay.contains("OPT1"))
-        assertTrue(overlay.contains("OPT2"))
+        assertTrue(overlay.contains("OPT 1"))
+        assertTrue(overlay.contains("OPT 2"))
 
         val bezel = File(
             root,

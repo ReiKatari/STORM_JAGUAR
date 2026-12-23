@@ -51,11 +51,11 @@ class SkinsAndOverlayLayoutAuditTest {
     )
 
     private val allPlatforms = listOf(
-        PlatformSpec("GB", NativeCore.PLATFORM_GB, ConsoleSystem.GB, 160, 144),
-        PlatformSpec("SGB", NativeCore.PLATFORM_SGB, ConsoleSystem.GB, 256, 224),
-        PlatformSpec("GBC", NativeCore.PLATFORM_GBC, ConsoleSystem.GBC, 160, 144),
-        PlatformSpec("GBA", NativeCore.PLATFORM_GBA, ConsoleSystem.GBA, 240, 160),
-        PlatformSpec("POKEMON_MINI", NativeCore.PLATFORM_POKEMON_MINI, ConsoleSystem.POKEMON_MINI, 96, 64),
+        PlatformSpec("GB", NativeCore.PLATFORM_GB, ConsoleSystem.JAGUAR, 160, 144),
+        PlatformSpec("SGB", NativeCore.PLATFORM_SGB, ConsoleSystem.JAGUAR, 256, 224),
+        PlatformSpec("GBC", NativeCore.PLATFORM_GBC, ConsoleSystem.JAGUAR_CD, 160, 144),
+        PlatformSpec("GBA", NativeCore.PLATFORM_GBA, ConsoleSystem.COJAG, 240, 160),
+        PlatformSpec("POKEMON_MINI", NativeCore.PLATFORM_POKEMON_MINI, ConsoleSystem.LYNX_II, 96, 64),
     )
 
     private fun collectActiveControlBoxes(
@@ -63,7 +63,7 @@ class SkinsAndOverlayLayoutAuditTest {
         profile: SystemOverlayProfile,
         r: ResolvedControlRects,
     ): List<Pair<String, Rect>> {
-        val isPm = system == ConsoleSystem.POKEMON_MINI
+        val isPm = system == ConsoleSystem.LYNX_II
         val showShoulders = !isPm && profile.showShoulders
         val out = mutableListOf<Pair<String, Rect>>()
 
@@ -117,10 +117,10 @@ class SkinsAndOverlayLayoutAuditTest {
 
     @Test
     fun everyPlatformHasAtLeastTenUniqueConsoleSkinsOnAndroidAndWindows() {
-        val gbSkins = JaguarSkinId.forSystem(ConsoleSystem.GB).filter { it != JaguarSkinId.NONE }
-        val gbcSkins = JaguarSkinId.forSystem(ConsoleSystem.GBC).filter { it != JaguarSkinId.NONE }
-        val gbaSkins = JaguarSkinId.forSystem(ConsoleSystem.GBA).filter { it != JaguarSkinId.NONE }
-        val pmSkins = JaguarSkinId.forSystem(ConsoleSystem.POKEMON_MINI).filter { it != JaguarSkinId.NONE }
+        val gbSkins = JaguarSkinId.forSystem(ConsoleSystem.JAGUAR).filter { it != JaguarSkinId.NONE }
+        val gbcSkins = JaguarSkinId.forSystem(ConsoleSystem.JAGUAR_CD).filter { it != JaguarSkinId.NONE }
+        val gbaSkins = JaguarSkinId.forSystem(ConsoleSystem.COJAG).filter { it != JaguarSkinId.NONE }
+        val pmSkins = JaguarSkinId.forSystem(ConsoleSystem.LYNX_II).filter { it != JaguarSkinId.NONE }
 
         assertTrue("GB skins must be >= 12 (found ${gbSkins.size})", gbSkins.size >= 12)
         assertTrue("GBC skins must be >= 12 (found ${gbcSkins.size})", gbcSkins.size >= 12)

@@ -62,7 +62,7 @@ public class Jaguar3DBootOverlay : Border
         });
         _platformText = new TextBlock
         {
-            Text = "GAME BOY ADVANCE",
+            Text = "ATARI JAGUAR / LYNX",
             FontSize = 14,
             FontWeight = FontWeight.Bold,
             HorizontalAlignment = HorizontalAlignment.Center
@@ -112,12 +112,12 @@ public class Jaguar3DBootOverlay : Border
         _platformText.Foreground = new SolidColorBrush(c);
         _platformText.Text = platform switch
         {
-            StormPlatform.Jaguar => "NINTENDO GAME BOY",
-            StormPlatform.JaguarCd => "NINTENDO GAME BOY COLOR",
-            StormPlatform.Lynx => "SUPER GAME BOY",
-            StormPlatform.JaguarHomebrew => "ANALOGUE POCKET",
-            StormPlatform.LynxII => "NINTENDO POKEMON MINI",
-            _ => "NINTENDO GAME BOY ADVANCE",
+            StormPlatform.Jaguar => "ATARI JAGUAR",
+            StormPlatform.JaguarCd => "ATARI JAGUAR CD",
+            StormPlatform.Lynx => "ATARI LYNX",
+            StormPlatform.JaguarHomebrew => "ATARI JAGUAR HOMEBREW",
+            StormPlatform.LynxII => "ATARI LYNX II",
+            _ => "ATARI COJAG",
         };
         _subText.Text = JaguarLoc.Format("BootCoreSkipHintFmt", coreName);
         _bar.Foreground = new SolidColorBrush(c);

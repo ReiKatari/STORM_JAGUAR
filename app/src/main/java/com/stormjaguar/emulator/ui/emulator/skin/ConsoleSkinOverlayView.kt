@@ -59,64 +59,64 @@ enum class JaguarSkinId(
 ) {
     NONE("none", null, R.string.skin_none),
 
-    // ==================== GAME BOY (12 authentic models) ====================
-    DMG_CLASSIC("dmg_classic", ConsoleSystem.GB, R.string.skin_dmg_classic),
-    DMG_BLACK("dmg_black", ConsoleSystem.GB, R.string.skin_dmg_black),
-    DMG_RED("dmg_red", ConsoleSystem.GB, R.string.skin_dmg_red),
-    DMG_YELLOW("dmg_yellow", ConsoleSystem.GB, R.string.skin_dmg_yellow),
-    DMG_GREEN("dmg_green", ConsoleSystem.GB, R.string.skin_dmg_green),
-    DMG_CLEAR("dmg_clear", ConsoleSystem.GB, R.string.skin_dmg_clear),
-    GBP_SILVER("gbp_silver", ConsoleSystem.GB, R.string.skin_gbp_silver),
-    GBP_ICE_BLUE("gbp_ice_blue", ConsoleSystem.GB, R.string.skin_gbp_ice_blue),
-    GBP_EXTREME_GREEN("gbp_extreme_green", ConsoleSystem.GB, R.string.skin_gbp_extreme_green),
-    GBL_GOLD("gbl_gold", ConsoleSystem.GB, R.string.skin_gbl_gold),
-    SGB_FRAME("sgb_frame", ConsoleSystem.GB, R.string.skin_sgb_frame),
-    GB_STORM_AURORA("gb_storm_aurora", ConsoleSystem.GB, R.string.skin_gb_storm_aurora),
+    // ==================== ATARI JAGUAR (12 models) ====================
+    DMG_CLASSIC("dmg_classic", ConsoleSystem.JAGUAR, R.string.skin_dmg_classic),
+    DMG_BLACK("dmg_black", ConsoleSystem.JAGUAR, R.string.skin_dmg_black),
+    DMG_RED("dmg_red", ConsoleSystem.JAGUAR, R.string.skin_dmg_red),
+    DMG_YELLOW("dmg_yellow", ConsoleSystem.JAGUAR, R.string.skin_dmg_yellow),
+    DMG_GREEN("dmg_green", ConsoleSystem.JAGUAR, R.string.skin_dmg_green),
+    DMG_CLEAR("dmg_clear", ConsoleSystem.JAGUAR, R.string.skin_dmg_clear),
+    GBP_SILVER("gbp_silver", ConsoleSystem.JAGUAR, R.string.skin_gbp_silver),
+    GBP_ICE_BLUE("gbp_ice_blue", ConsoleSystem.JAGUAR, R.string.skin_gbp_ice_blue),
+    GBP_EXTREME_GREEN("gbp_extreme_green", ConsoleSystem.JAGUAR, R.string.skin_gbp_extreme_green),
+    GBL_GOLD("gbl_gold", ConsoleSystem.JAGUAR, R.string.skin_gbl_gold),
+    SGB_FRAME("sgb_frame", ConsoleSystem.JAGUAR, R.string.skin_sgb_frame),
+    GB_STORM_AURORA("gb_storm_aurora", ConsoleSystem.JAGUAR, R.string.skin_gb_storm_aurora),
 
-    // ==================== GAME BOY COLOR (12 authentic models) ====================
-    GBC_ATOMIC_PURPLE("gbc_atomic_purple", ConsoleSystem.GBC, R.string.skin_gbc_atomic_purple),
-    GBC_BERRY("gbc_berry", ConsoleSystem.GBC, R.string.skin_gbc_berry),
-    GBC_TEAL("gbc_teal", ConsoleSystem.GBC, R.string.skin_gbc_teal),
-    GBC_KIWI("gbc_kiwi", ConsoleSystem.GBC, R.string.skin_gbc_kiwi),
-    GBC_DANDELION("gbc_dandelion", ConsoleSystem.GBC, R.string.skin_gbc_dandelion),
-    GBC_GRAPE("gbc_grape", ConsoleSystem.GBC, R.string.skin_gbc_grape),
-    GBC_MIDNIGHT_BLUE("gbc_midnight_blue", ConsoleSystem.GBC, R.string.skin_gbc_midnight_blue),
-    GBC_CLEAR_ICE("gbc_clear_ice", ConsoleSystem.GBC, R.string.skin_gbc_clear_ice),
-    GBC_CLEAR_GREEN("gbc_clear_green", ConsoleSystem.GBC, R.string.skin_gbc_clear_green),
-    GBC_PIKACHU("gbc_pikachu", ConsoleSystem.GBC, R.string.skin_gbc_pikachu),
-    GBC_GOLD_SILVER("gbc_gold_silver", ConsoleSystem.GBC, R.string.skin_gbc_gold_silver),
-    GBC_STORM_AURORA("gbc_storm_aurora", ConsoleSystem.GBC, R.string.skin_gbc_storm_aurora),
+    // ==================== ATARI JAGUAR CD (12 models) ====================
+    GBC_ATOMIC_PURPLE("gbc_atomic_purple", ConsoleSystem.JAGUAR_CD, R.string.skin_gbc_atomic_purple),
+    GBC_BERRY("gbc_berry", ConsoleSystem.JAGUAR_CD, R.string.skin_gbc_berry),
+    GBC_TEAL("gbc_teal", ConsoleSystem.JAGUAR_CD, R.string.skin_gbc_teal),
+    GBC_KIWI("gbc_kiwi", ConsoleSystem.JAGUAR_CD, R.string.skin_gbc_kiwi),
+    GBC_DANDELION("gbc_dandelion", ConsoleSystem.JAGUAR_CD, R.string.skin_gbc_dandelion),
+    GBC_GRAPE("gbc_grape", ConsoleSystem.JAGUAR_CD, R.string.skin_gbc_grape),
+    GBC_MIDNIGHT_BLUE("gbc_midnight_blue", ConsoleSystem.JAGUAR_CD, R.string.skin_gbc_midnight_blue),
+    GBC_CLEAR_ICE("gbc_clear_ice", ConsoleSystem.JAGUAR_CD, R.string.skin_gbc_clear_ice),
+    GBC_CLEAR_GREEN("gbc_clear_green", ConsoleSystem.JAGUAR_CD, R.string.skin_gbc_clear_green),
+    GBC_PIKACHU("gbc_pikachu", ConsoleSystem.JAGUAR_CD, R.string.skin_gbc_pikachu),
+    GBC_GOLD_SILVER("gbc_gold_silver", ConsoleSystem.JAGUAR_CD, R.string.skin_gbc_gold_silver),
+    GBC_STORM_AURORA("gbc_storm_aurora", ConsoleSystem.JAGUAR_CD, R.string.skin_gbc_storm_aurora),
 
-    // ==================== GAME BOY ADVANCE (16 authentic models: AGB + SP + Micro) ====================
-    GBA_INDIGO("gba_indigo", ConsoleSystem.GBA, R.string.skin_gba_indigo),
-    GBA_GLACIER("gba_glacier", ConsoleSystem.GBA, R.string.skin_gba_glacier),
-    GBA_ARCTIC_WHITE("gba_arctic_white", ConsoleSystem.GBA, R.string.skin_gba_arctic_white),
-    GBA_SPICE_ORANGE("gba_spice_orange", ConsoleSystem.GBA, R.string.skin_gba_spice_orange),
-    GBA_FUCHSIA("gba_fuchsia", ConsoleSystem.GBA, R.string.skin_gba_fuchsia),
-    GBA_MIDNIGHT_BLUE("gba_midnight_blue", ConsoleSystem.GBA, R.string.skin_gba_midnight_blue),
-    GBASP_COBALT("gbasp_cobalt", ConsoleSystem.GBA, R.string.skin_gbasp_cobalt),
-    GBASP_ONYX("gbasp_onyx", ConsoleSystem.GBA, R.string.skin_gbasp_onyx),
-    GBASP_PLATINUM("gbasp_platinum", ConsoleSystem.GBA, R.string.skin_gbasp_platinum),
-    GBASP_FLAME_RED("gbasp_flame_red", ConsoleSystem.GBA, R.string.skin_gbasp_flame_red),
-    GBASP_PEARL_BLUE("gbasp_pearl_blue", ConsoleSystem.GBA, R.string.skin_gbasp_pearl_blue),
-    GBASP_NES_CLASSIC("gbasp_nes_classic", ConsoleSystem.GBA, R.string.skin_gbasp_nes_classic),
-    GBASP_ZELDA_GOLD("gbasp_zelda_gold", ConsoleSystem.GBA, R.string.skin_gbasp_zelda_gold),
-    GBM_FAMICOM("gbm_famicom", ConsoleSystem.GBA, R.string.skin_gbm_famicom),
-    GBM_SILVER("gbm_silver", ConsoleSystem.GBA, R.string.skin_gbm_silver),
-    GBA_STORM_AURORA("gba_storm_aurora", ConsoleSystem.GBA, R.string.skin_gba_storm_aurora),
+    // ==================== ATARI COJAG (16 models) ====================
+    GBA_INDIGO("gba_indigo", ConsoleSystem.COJAG, R.string.skin_gba_indigo),
+    GBA_GLACIER("gba_glacier", ConsoleSystem.COJAG, R.string.skin_gba_glacier),
+    GBA_ARCTIC_WHITE("gba_arctic_white", ConsoleSystem.COJAG, R.string.skin_gba_arctic_white),
+    GBA_SPICE_ORANGE("gba_spice_orange", ConsoleSystem.COJAG, R.string.skin_gba_spice_orange),
+    GBA_FUCHSIA("gba_fuchsia", ConsoleSystem.COJAG, R.string.skin_gba_fuchsia),
+    GBA_MIDNIGHT_BLUE("gba_midnight_blue", ConsoleSystem.COJAG, R.string.skin_gba_midnight_blue),
+    GBASP_COBALT("gbasp_cobalt", ConsoleSystem.COJAG, R.string.skin_gbasp_cobalt),
+    GBASP_ONYX("gbasp_onyx", ConsoleSystem.COJAG, R.string.skin_gbasp_onyx),
+    GBASP_PLATINUM("gbasp_platinum", ConsoleSystem.COJAG, R.string.skin_gbasp_platinum),
+    GBASP_FLAME_RED("gbasp_flame_red", ConsoleSystem.COJAG, R.string.skin_gbasp_flame_red),
+    GBASP_PEARL_BLUE("gbasp_pearl_blue", ConsoleSystem.COJAG, R.string.skin_gbasp_pearl_blue),
+    GBASP_NES_CLASSIC("gbasp_nes_classic", ConsoleSystem.COJAG, R.string.skin_gbasp_nes_classic),
+    GBASP_ZELDA_GOLD("gbasp_zelda_gold", ConsoleSystem.COJAG, R.string.skin_gbasp_zelda_gold),
+    GBM_FAMICOM("gbm_famicom", ConsoleSystem.COJAG, R.string.skin_gbm_famicom),
+    GBM_SILVER("gbm_silver", ConsoleSystem.COJAG, R.string.skin_gbm_silver),
+    GBA_STORM_AURORA("gba_storm_aurora", ConsoleSystem.COJAG, R.string.skin_gba_storm_aurora),
 
-    // ==================== POKEMON MINI (11 authentic & STORM editions) ====================
-    PM_WOOPER_BLUE("pm_wooper_blue", ConsoleSystem.POKEMON_MINI, R.string.skin_pm_wooper_blue),
-    PM_CHIKORITA_GREEN("pm_chikorita_green", ConsoleSystem.POKEMON_MINI, R.string.skin_pm_chikorita_green),
-    PM_SMOOCHUM_PURPLE("pm_smoochum_purple", ConsoleSystem.POKEMON_MINI, R.string.skin_pm_smoochum_purple),
-    PM_SMOOCHUM_PINK("pm_smoochum_pink", ConsoleSystem.POKEMON_MINI, R.string.skin_pm_smoochum_pink),
-    PM_PICHU_GOLD("pm_pichu_gold", ConsoleSystem.POKEMON_MINI, R.string.skin_pm_pichu_gold),
-    PM_TOGEPI_PEARL("pm_togepi_pearl", ConsoleSystem.POKEMON_MINI, R.string.skin_pm_togepi_pearl),
-    PM_CLEAR_INDIGO("pm_clear_indigo", ConsoleSystem.POKEMON_MINI, R.string.skin_pm_clear_indigo),
-    PM_MIDNIGHT_CARBON("pm_midnight_carbon", ConsoleSystem.POKEMON_MINI, R.string.skin_pm_midnight_carbon),
-    PM_STORM_AURORA("pm_storm_aurora", ConsoleSystem.POKEMON_MINI, R.string.skin_pm_storm_aurora),
-    PM_STORM_CYBER_NEON("pm_storm_cyber_neon", ConsoleSystem.POKEMON_MINI, R.string.skin_pm_storm_cyber_neon),
-    PM_STORM_OBSIDIAN_GOLD("pm_storm_obsidian_gold", ConsoleSystem.POKEMON_MINI, R.string.skin_pm_storm_obsidian_gold);
+    // ==================== ATARI COJAG COMPACT (11 models) ====================
+    PM_WOOPER_BLUE("pm_wooper_blue", ConsoleSystem.LYNX_II, R.string.skin_pm_wooper_blue),
+    PM_CHIKORITA_GREEN("pm_chikorita_green", ConsoleSystem.LYNX_II, R.string.skin_pm_chikorita_green),
+    PM_SMOOCHUM_PURPLE("pm_smoochum_purple", ConsoleSystem.LYNX_II, R.string.skin_pm_smoochum_purple),
+    PM_SMOOCHUM_PINK("pm_smoochum_pink", ConsoleSystem.LYNX_II, R.string.skin_pm_smoochum_pink),
+    PM_PICHU_GOLD("pm_pichu_gold", ConsoleSystem.LYNX_II, R.string.skin_pm_pichu_gold),
+    PM_TOGEPI_PEARL("pm_togepi_pearl", ConsoleSystem.LYNX_II, R.string.skin_pm_togepi_pearl),
+    PM_CLEAR_INDIGO("pm_clear_indigo", ConsoleSystem.LYNX_II, R.string.skin_pm_clear_indigo),
+    PM_MIDNIGHT_CARBON("pm_midnight_carbon", ConsoleSystem.LYNX_II, R.string.skin_pm_midnight_carbon),
+    PM_STORM_AURORA("pm_storm_aurora", ConsoleSystem.LYNX_II, R.string.skin_pm_storm_aurora),
+    PM_STORM_CYBER_NEON("pm_storm_cyber_neon", ConsoleSystem.LYNX_II, R.string.skin_pm_storm_cyber_neon),
+    PM_STORM_OBSIDIAN_GOLD("pm_storm_obsidian_gold", ConsoleSystem.LYNX_II, R.string.skin_pm_storm_obsidian_gold);
 
     fun localizedLabel(@Suppress("UNUSED_PARAMETER") context: Context): String =
         StormJaguarApplication.appString(labelRes)
@@ -127,7 +127,7 @@ enum class JaguarSkinId(
     companion object {
         fun forSystem(system: ConsoleSystem): List<JaguarSkinId> {
             val base = when (system) {
-                ConsoleSystem.SGB -> ConsoleSystem.GB
+                ConsoleSystem.LYNX -> ConsoleSystem.JAGUAR
                 else -> system
             }
             return entries.filter {
@@ -138,14 +138,14 @@ enum class JaguarSkinId(
         fun fromKey(key: String?, system: ConsoleSystem): JaguarSkinId {
             val found = entries.firstOrNull { it.key.equals(key, ignoreCase = true) }
             if (found == NONE) return NONE
-            val base = if (system == ConsoleSystem.SGB) ConsoleSystem.GB else system
+            val base = if (system == ConsoleSystem.LYNX) ConsoleSystem.JAGUAR else system
             if (found != null && (found.system == system || found.system == base)) return found
             return when (system) {
-                ConsoleSystem.SGB -> SGB_FRAME
-                ConsoleSystem.GB, ConsoleSystem.ANALOGUE_POCKET -> DMG_CLASSIC
-                ConsoleSystem.GBC -> GBC_ATOMIC_PURPLE
-                ConsoleSystem.GBA -> GBA_INDIGO
-                ConsoleSystem.POKEMON_MINI -> PM_WOOPER_BLUE
+                ConsoleSystem.LYNX -> SGB_FRAME
+                ConsoleSystem.JAGUAR, ConsoleSystem.JAGUAR_HOMEBREW -> DMG_CLASSIC
+                ConsoleSystem.JAGUAR_CD -> GBC_ATOMIC_PURPLE
+                ConsoleSystem.COJAG -> GBA_INDIGO
+                ConsoleSystem.LYNX_II -> PM_WOOPER_BLUE
             }
         }
     }
@@ -182,40 +182,40 @@ private data class SkinColors(
 
 private fun resolvePalette(id: JaguarSkinId): SkinColors = when (id) {
     // GB
-    JaguarSkinId.DMG_CLASSIC -> SkinColors(Color(0xFFDAD6CA), Color(0xFFB5B0A1), Color(0xFF6B6F7B), Color(0xFF4C505C), Color(0xFF8C1D4F), Color(0xFF23327A), Color(0xFFDCE2EC), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "GAME BOY", false)
-    JaguarSkinId.DMG_BLACK -> SkinColors(Color(0xFF23262F), Color(0xFF101218), Color(0xFF3E4352), Color(0xFF1C1F27), Color(0xFFE11D48), Color(0xFF2563EB), Color(0xFFE2E8F0), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "GAME BOY", true)
-    JaguarSkinId.DMG_RED -> SkinColors(Color(0xFFDC2626), Color(0xFF991B1B), Color(0xFF3D3F4A), Color(0xFF23252E), Color(0xFFFCA5A5), Color(0xFF1E3A8A), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "GAME BOY", true)
-    JaguarSkinId.DMG_YELLOW -> SkinColors(Color(0xFFFACC15), Color(0xFFCA8A04), Color(0xFF3D3F4A), Color(0xFF22242C), Color(0xFF991B1B), Color(0xFF1E3A8A), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "GAME BOY", false)
-    JaguarSkinId.DMG_GREEN -> SkinColors(Color(0xFF16A34A), Color(0xFF14532D), Color(0xFF3B3E49), Color(0xFF21242D), Color(0xFF86EFAC), Color(0xFF1E3A8A), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "GAME BOY", true)
-    JaguarSkinId.DMG_CLEAR -> SkinColors(Color(0xFFC5D0DE), Color(0xFF8D9CB0), Color(0xFF5A6577), Color(0xFF252D3B), Color(0xFF8C1D4F), Color(0xFF1E40AF), Color(0xFFE2E8F0), Color(0xFFFF2442), HardwareShellForm.DMG, true, false, "GAME BOY", false)
-    JaguarSkinId.GBP_SILVER -> SkinColors(Color(0xFFE5E9F0), Color(0xFF9EA8B8), Color(0xFFCBD5E1), Color(0xFF475569), Color(0xFFF8FAFC), Color(0xFF334155), Color(0xFFF8FAFC), Color(0xFFEF4444), HardwareShellForm.POCKET, false, true, "GAME BOY pocket", false)
-    JaguarSkinId.GBP_ICE_BLUE -> SkinColors(Color(0xFF67D4F5), Color(0xFF0284C7), Color(0xFF334155), Color(0xFF141B29), Color(0xFF7DD3FC), Color(0xFF0369A1), Color(0xFFF0F9FF), Color(0xFFEF4444), HardwareShellForm.POCKET, true, false, "GAME BOY pocket", true)
-    JaguarSkinId.GBP_EXTREME_GREEN -> SkinColors(Color(0xFF4ADE80), Color(0xFF15803D), Color(0xFF27342B), Color(0xFF111A14), Color(0xFF86EFAC), Color(0xFF166534), Color(0xFFECFDF5), Color(0xFFEF4444), HardwareShellForm.POCKET, true, false, "GAME BOY pocket", true)
-    JaguarSkinId.GBL_GOLD -> SkinColors(Color(0xFFF6D365), Color(0xFFB48119), Color(0xFFC4A045), Color(0xFF231D0F), Color(0xFF2DD4BF), Color(0xFF0D9488), Color(0xFFCCFBF1), Color(0xFF2DD4BF), HardwareShellForm.LIGHT, false, true, "GAME BOY LIGHT", false)
-    JaguarSkinId.SGB_FRAME -> SkinColors(Color(0xFFC4C2CC), Color(0xFF8B8899), Color(0xFF6D28D9), Color(0xFF231936), Color(0xFFA78BFA), Color(0xFF4C1D95), Color(0xFFEDE9FE), Color(0xFF22C55E), HardwareShellForm.SGB, false, false, "SUPER GAME BOY", false)
-    JaguarSkinId.GB_STORM_AURORA -> SkinColors(Color(0xFF0E1526), Color(0xFF050810), Color(0xFF00E5FF), Color(0xFF070A12), Color(0xFF00E5FF), Color(0xFF22C55E), Color(0xFFE0F2FE), Color(0xFF00E5FF), HardwareShellForm.AURORA, false, false, "STORM GB AURORA", true)
+    JaguarSkinId.DMG_CLASSIC -> SkinColors(Color(0xFFDAD6CA), Color(0xFFB5B0A1), Color(0xFF6B6F7B), Color(0xFF4C505C), Color(0xFF8C1D4F), Color(0xFF23327A), Color(0xFFDCE2EC), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "ATARI JAGUAR", false)
+    JaguarSkinId.DMG_BLACK -> SkinColors(Color(0xFF23262F), Color(0xFF101218), Color(0xFF3E4352), Color(0xFF1C1F27), Color(0xFFE11D48), Color(0xFF2563EB), Color(0xFFE2E8F0), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "ATARI JAGUAR", true)
+    JaguarSkinId.DMG_RED -> SkinColors(Color(0xFFDC2626), Color(0xFF991B1B), Color(0xFF3D3F4A), Color(0xFF23252E), Color(0xFFFCA5A5), Color(0xFF1E3A8A), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "ATARI JAGUAR", true)
+    JaguarSkinId.DMG_YELLOW -> SkinColors(Color(0xFFFACC15), Color(0xFFCA8A04), Color(0xFF3D3F4A), Color(0xFF22242C), Color(0xFF991B1B), Color(0xFF1E3A8A), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "ATARI JAGUAR", false)
+    JaguarSkinId.DMG_GREEN -> SkinColors(Color(0xFF16A34A), Color(0xFF14532D), Color(0xFF3B3E49), Color(0xFF21242D), Color(0xFF86EFAC), Color(0xFF1E3A8A), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.DMG, false, false, "ATARI JAGUAR", true)
+    JaguarSkinId.DMG_CLEAR -> SkinColors(Color(0xFFC5D0DE), Color(0xFF8D9CB0), Color(0xFF5A6577), Color(0xFF252D3B), Color(0xFF8C1D4F), Color(0xFF1E40AF), Color(0xFFE2E8F0), Color(0xFFFF2442), HardwareShellForm.DMG, true, false, "ATARI JAGUAR", false)
+    JaguarSkinId.GBP_SILVER -> SkinColors(Color(0xFFE5E9F0), Color(0xFF9EA8B8), Color(0xFFCBD5E1), Color(0xFF475569), Color(0xFFF8FAFC), Color(0xFF334155), Color(0xFFF8FAFC), Color(0xFFEF4444), HardwareShellForm.POCKET, false, true, "ATARI LYNX", false)
+    JaguarSkinId.GBP_ICE_BLUE -> SkinColors(Color(0xFF67D4F5), Color(0xFF0284C7), Color(0xFF334155), Color(0xFF141B29), Color(0xFF7DD3FC), Color(0xFF0369A1), Color(0xFFF0F9FF), Color(0xFFEF4444), HardwareShellForm.POCKET, true, false, "ATARI LYNX", true)
+    JaguarSkinId.GBP_EXTREME_GREEN -> SkinColors(Color(0xFF4ADE80), Color(0xFF15803D), Color(0xFF27342B), Color(0xFF111A14), Color(0xFF86EFAC), Color(0xFF166534), Color(0xFFECFDF5), Color(0xFFEF4444), HardwareShellForm.POCKET, true, false, "ATARI LYNX", true)
+    JaguarSkinId.GBL_GOLD -> SkinColors(Color(0xFFF6D365), Color(0xFFB48119), Color(0xFFC4A045), Color(0xFF231D0F), Color(0xFF2DD4BF), Color(0xFF0D9488), Color(0xFFCCFBF1), Color(0xFF2DD4BF), HardwareShellForm.LIGHT, false, true, "ATARI LYNX", false)
+    JaguarSkinId.SGB_FRAME -> SkinColors(Color(0xFFC4C2CC), Color(0xFF8B8899), Color(0xFF6D28D9), Color(0xFF231936), Color(0xFFA78BFA), Color(0xFF4C1D95), Color(0xFFEDE9FE), Color(0xFF22C55E), HardwareShellForm.SGB, false, false, "ATARI LYNX", false)
+    JaguarSkinId.GB_STORM_AURORA -> SkinColors(Color(0xFF0E1526), Color(0xFF050810), Color(0xFF00E5FF), Color(0xFF070A12), Color(0xFF00E5FF), Color(0xFF22C55E), Color(0xFFE0F2FE), Color(0xFF00E5FF), HardwareShellForm.AURORA, false, false, "STORM AURORA", true)
 
     // GBC
-    JaguarSkinId.GBC_ATOMIC_PURPLE -> SkinColors(Color(0xFF8E63F8), Color(0xFF4A1D96), Color(0xFF282438), Color(0xFF111118), Color(0xFFC4B5FD), Color(0xFF3B0764), Color(0xFFF1F5F9), Color(0xFFFF2442), HardwareShellForm.GBC, true, false, "GAME BOY", true)
-    JaguarSkinId.GBC_BERRY -> SkinColors(Color(0xFFE11D6C), Color(0xFF9D174D), Color(0xFF2B222C), Color(0xFF111116), Color(0xFFF472B6), Color(0xFF831843), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "GAME BOY", true)
-    JaguarSkinId.GBC_TEAL -> SkinColors(Color(0xFF0EA5A4), Color(0xFF0F766E), Color(0xFF1F2B2E), Color(0xFF101317), Color(0xFF5EEAD4), Color(0xFF115E59), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "GAME BOY", true)
-    JaguarSkinId.GBC_KIWI -> SkinColors(Color(0xFF84CC16), Color(0xFF4D7C0F), Color(0xFF23291E), Color(0xFF111312), Color(0xFFBEF264), Color(0xFF3F6212), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "GAME BOY", false)
-    JaguarSkinId.GBC_DANDELION -> SkinColors(Color(0xFFFACC15), Color(0xFFD97706), Color(0xFF2A2618), Color(0xFF111114), Color(0xFFFEF08A), Color(0xFFB45309), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "GAME BOY", false)
-    JaguarSkinId.GBC_GRAPE -> SkinColors(Color(0xFF6D28D9), Color(0xFF3B0764), Color(0xFF241D33), Color(0xFF111118), Color(0xFFA78BFA), Color(0xFF2E1065), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "GAME BOY", true)
-    JaguarSkinId.GBC_MIDNIGHT_BLUE -> SkinColors(Color(0xFF1D4ED8), Color(0xFF172554), Color(0xFF1E263D), Color(0xFF0E111B), Color(0xFF60A5FA), Color(0xFF1E3A8A), Color(0xFFEFF6FF), Color(0xFFFF2442), HardwareShellForm.GBC, true, false, "GAME BOY", true)
-    JaguarSkinId.GBC_CLEAR_ICE -> SkinColors(Color(0xFFD8E4F0), Color(0xFF9AB0C7), Color(0xFF3B4354), Color(0xFF14171F), Color(0xFFBAE6FD), Color(0xFF64748B), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, true, false, "GAME BOY", false)
-    JaguarSkinId.GBC_CLEAR_GREEN -> SkinColors(Color(0xFF22C55E), Color(0xFF14532D), Color(0xFF1B2B22), Color(0xFF0F1412), Color(0xFF86EFAC), Color(0xFF166534), Color(0xFFF0FDF4), Color(0xFFFF2442), HardwareShellForm.GBC, true, false, "GAME BOY", true)
-    JaguarSkinId.GBC_PIKACHU -> SkinColors(Color(0xFFFDE047), Color(0xFFEAB308), Color(0xFF2563EB), Color(0xFF141824), Color(0xFFEF4444), Color(0xFF1D4ED8), Color(0xFFFEF08A), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "GAME BOY", false)
-    JaguarSkinId.GBC_GOLD_SILVER -> SkinColors(Color(0xFFE8D5A7), Color(0xFFA69062), Color(0xFF524B3B), Color(0xFF171512), Color(0xFFFDE68A), Color(0xFF78716C), Color(0xFFFFFBEB), Color(0xFFFF2442), HardwareShellForm.GBC, false, true, "GAME BOY", false)
-    JaguarSkinId.GBC_STORM_AURORA -> SkinColors(Color(0xFF130B29), Color(0xFF070414), Color(0xFFA855F7), Color(0xFF090612), Color(0xFFA855F7), Color(0xFF00E5FF), Color(0xFFF3E8FF), Color(0xFFA855F7), HardwareShellForm.AURORA, false, false, "STORM GBC AURORA", true)
+    JaguarSkinId.GBC_ATOMIC_PURPLE -> SkinColors(Color(0xFF8E63F8), Color(0xFF4A1D96), Color(0xFF282438), Color(0xFF111118), Color(0xFFC4B5FD), Color(0xFF3B0764), Color(0xFFF1F5F9), Color(0xFFFF2442), HardwareShellForm.GBC, true, false, "ATARI JAGUAR", true)
+    JaguarSkinId.GBC_BERRY -> SkinColors(Color(0xFFE11D6C), Color(0xFF9D174D), Color(0xFF2B222C), Color(0xFF111116), Color(0xFFF472B6), Color(0xFF831843), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "ATARI JAGUAR", true)
+    JaguarSkinId.GBC_TEAL -> SkinColors(Color(0xFF0EA5A4), Color(0xFF0F766E), Color(0xFF1F2B2E), Color(0xFF101317), Color(0xFF5EEAD4), Color(0xFF115E59), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "ATARI JAGUAR", true)
+    JaguarSkinId.GBC_KIWI -> SkinColors(Color(0xFF84CC16), Color(0xFF4D7C0F), Color(0xFF23291E), Color(0xFF111312), Color(0xFFBEF264), Color(0xFF3F6212), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "ATARI JAGUAR", false)
+    JaguarSkinId.GBC_DANDELION -> SkinColors(Color(0xFFFACC15), Color(0xFFD97706), Color(0xFF2A2618), Color(0xFF111114), Color(0xFFFEF08A), Color(0xFFB45309), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "ATARI JAGUAR", false)
+    JaguarSkinId.GBC_GRAPE -> SkinColors(Color(0xFF6D28D9), Color(0xFF3B0764), Color(0xFF241D33), Color(0xFF111118), Color(0xFFA78BFA), Color(0xFF2E1065), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "ATARI JAGUAR", true)
+    JaguarSkinId.GBC_MIDNIGHT_BLUE -> SkinColors(Color(0xFF1D4ED8), Color(0xFF172554), Color(0xFF1E263D), Color(0xFF0E111B), Color(0xFF60A5FA), Color(0xFF1E3A8A), Color(0xFFEFF6FF), Color(0xFFFF2442), HardwareShellForm.GBC, true, false, "ATARI JAGUAR", true)
+    JaguarSkinId.GBC_CLEAR_ICE -> SkinColors(Color(0xFFD8E4F0), Color(0xFF9AB0C7), Color(0xFF3B4354), Color(0xFF14171F), Color(0xFFBAE6FD), Color(0xFF64748B), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.GBC, true, false, "ATARI JAGUAR", false)
+    JaguarSkinId.GBC_CLEAR_GREEN -> SkinColors(Color(0xFF22C55E), Color(0xFF14532D), Color(0xFF1B2B22), Color(0xFF0F1412), Color(0xFF86EFAC), Color(0xFF166534), Color(0xFFF0FDF4), Color(0xFFFF2442), HardwareShellForm.GBC, true, false, "ATARI JAGUAR", true)
+    JaguarSkinId.GBC_PIKACHU -> SkinColors(Color(0xFFFDE047), Color(0xFFEAB308), Color(0xFF2563EB), Color(0xFF141824), Color(0xFFEF4444), Color(0xFF1D4ED8), Color(0xFFFEF08A), Color(0xFFFF2442), HardwareShellForm.GBC, false, false, "ATARI JAGUAR", false)
+    JaguarSkinId.GBC_GOLD_SILVER -> SkinColors(Color(0xFFE8D5A7), Color(0xFFA69062), Color(0xFF524B3B), Color(0xFF171512), Color(0xFFFDE68A), Color(0xFF78716C), Color(0xFFFFFBEB), Color(0xFFFF2442), HardwareShellForm.GBC, false, true, "ATARI JAGUAR", false)
+    JaguarSkinId.GBC_STORM_AURORA -> SkinColors(Color(0xFF130B29), Color(0xFF070414), Color(0xFFA855F7), Color(0xFF090612), Color(0xFFA855F7), Color(0xFF00E5FF), Color(0xFFF3E8FF), Color(0xFFA855F7), HardwareShellForm.AURORA, false, false, "STORM AURORA PRO", true)
 
     // GBA AGB-001
-    JaguarSkinId.GBA_INDIGO -> SkinColors(Color(0xFF5A52C8), Color(0xFF342E8A), Color(0xFFCBD5E1), Color(0xFF1A1D26), Color(0xFF94A3B8), Color(0xFFCBD5E1), Color(0xFFE2E8F0), Color(0xFF22C55E), HardwareShellForm.AGB, false, false, "GAME BOY ADVANCE", true)
-    JaguarSkinId.GBA_GLACIER -> SkinColors(Color(0xFFB5D2E3), Color(0xFF749AB2), Color(0xFFE2E8F0), Color(0xFF1E2430), Color(0xFFE0F2FE), Color(0xFFCBD5E1), Color(0xFFF8FAFC), Color(0xFF22C55E), HardwareShellForm.AGB, true, false, "GAME BOY ADVANCE", false)
-    JaguarSkinId.GBA_ARCTIC_WHITE -> SkinColors(Color(0xFFF4F7FA), Color(0xFFD1DAE5), Color(0xFFCBD5E1), Color(0xFF242833), Color(0xFF94A3B8), Color(0xFFE2E8F0), Color(0xFFF8FAFC), Color(0xFF22C55E), HardwareShellForm.AGB, false, false, "GAME BOY ADVANCE", false)
-    JaguarSkinId.GBA_SPICE_ORANGE -> SkinColors(Color(0xFFFB7A1A), Color(0xFFC2410C), Color(0xFFE5E7EB), Color(0xFF1C1D24), Color(0xFFFED7AA), Color(0xFFCBD5E1), Color(0xFFFFF7ED), Color(0xFF22C55E), HardwareShellForm.AGB, false, false, "GAME BOY ADVANCE", false)
-    JaguarSkinId.GBA_FUCHSIA -> SkinColors(Color(0xFFEC4899), Color(0xFF9D174D), Color(0xFFE2E8F0), Color(0xFF1F1926), Color(0xFFFBCFE8), Color(0xFFE2E8F0), Color(0xFFFDF2F8), Color(0xFF22C55E), HardwareShellForm.AGB, true, false, "GAME BOY ADVANCE", true)
-    JaguarSkinId.GBA_MIDNIGHT_BLUE -> SkinColors(Color(0xFF1E40AF), Color(0xFF172554), Color(0xFF94A3B8), Color(0xFF101524), Color(0xFF60A5FA), Color(0xFF64748B), Color(0xFFDBEAFE), Color(0xFF22C55E), HardwareShellForm.AGB, true, false, "GAME BOY ADVANCE", true)
+    JaguarSkinId.GBA_INDIGO -> SkinColors(Color(0xFF5A52C8), Color(0xFF342E8A), Color(0xFFCBD5E1), Color(0xFF1A1D26), Color(0xFF94A3B8), Color(0xFFCBD5E1), Color(0xFFE2E8F0), Color(0xFF22C55E), HardwareShellForm.AGB, false, false, "ATARI JAGUAR", true)
+    JaguarSkinId.GBA_GLACIER -> SkinColors(Color(0xFFB5D2E3), Color(0xFF749AB2), Color(0xFFE2E8F0), Color(0xFF1E2430), Color(0xFFE0F2FE), Color(0xFFCBD5E1), Color(0xFFF8FAFC), Color(0xFF22C55E), HardwareShellForm.AGB, true, false, "ATARI JAGUAR", false)
+    JaguarSkinId.GBA_ARCTIC_WHITE -> SkinColors(Color(0xFFF4F7FA), Color(0xFFD1DAE5), Color(0xFFCBD5E1), Color(0xFF242833), Color(0xFF94A3B8), Color(0xFFE2E8F0), Color(0xFFF8FAFC), Color(0xFF22C55E), HardwareShellForm.AGB, false, false, "ATARI JAGUAR", false)
+    JaguarSkinId.GBA_SPICE_ORANGE -> SkinColors(Color(0xFFFB7A1A), Color(0xFFC2410C), Color(0xFFE5E7EB), Color(0xFF1C1D24), Color(0xFFFED7AA), Color(0xFFCBD5E1), Color(0xFFFFF7ED), Color(0xFF22C55E), HardwareShellForm.AGB, false, false, "ATARI JAGUAR", false)
+    JaguarSkinId.GBA_FUCHSIA -> SkinColors(Color(0xFFEC4899), Color(0xFF9D174D), Color(0xFFE2E8F0), Color(0xFF1F1926), Color(0xFFFBCFE8), Color(0xFFE2E8F0), Color(0xFFFDF2F8), Color(0xFF22C55E), HardwareShellForm.AGB, true, false, "ATARI JAGUAR", true)
+    JaguarSkinId.GBA_MIDNIGHT_BLUE -> SkinColors(Color(0xFF1E40AF), Color(0xFF172554), Color(0xFF94A3B8), Color(0xFF101524), Color(0xFF60A5FA), Color(0xFF64748B), Color(0xFFDBEAFE), Color(0xFF22C55E), HardwareShellForm.AGB, true, false, "ATARI JAGUAR", true)
 
     // GBA SP (AGS-001 / Lynx LCD)
     JaguarSkinId.GBASP_COBALT -> SkinColors(Color(0xFF2563EB), Color(0xFF162C75), Color(0xFF1E293B), Color(0xFF111520), Color(0xFF60A5FA), Color(0xFF0F172A), Color(0xFFDBEAFE), Color(0xFF22C55E), HardwareShellForm.GBA_SP, false, true, "GAME BOY ADVANCE SP", true)
@@ -231,7 +231,7 @@ private fun resolvePalette(id: JaguarSkinId): SkinColors = when (id) {
     JaguarSkinId.GBM_SILVER -> SkinColors(Color(0xFFD4D8DF), Color(0xFF8C94A2), Color(0xFF27272A), Color(0xFF0D0E12), Color(0xFFF8FAFC), Color(0xFF18181B), Color(0xFFF8FAFC), Color(0xFF38BDF8), HardwareShellForm.GB_MICRO, false, true, "GAME BOY micro", false)
 
     // STORM Aurora GBA
-    JaguarSkinId.GBA_STORM_AURORA, JaguarSkinId.NONE -> SkinColors(Color(0xFF0D1429), Color(0xFF050814), Color(0xFF00E5FF), Color(0xFF070B16), Color(0xFF00E5FF), Color(0xFF7C3AED), Color(0xFFE0F2FE), Color(0xFF00E5FF), HardwareShellForm.AURORA, false, false, "STORM GBA AURORA", true)
+    JaguarSkinId.GBA_STORM_AURORA, JaguarSkinId.NONE -> SkinColors(Color(0xFF0D1429), Color(0xFF050814), Color(0xFF00E5FF), Color(0xFF070B16), Color(0xFF00E5FF), Color(0xFF7C3AED), Color(0xFFE0F2FE), Color(0xFF00E5FF), HardwareShellForm.AURORA, false, false, "STORM AURORA ULTRA", true)
 
     // Pokemon Mini (11 editions)
     JaguarSkinId.PM_WOOPER_BLUE -> SkinColors(Color(0xFF4BB3F7), Color(0xFF1D7EC2), Color(0xFF334155), Color(0xFF141D2E), Color(0xFFFDE047), Color(0xFF0284C7), Color(0xFFF8FAFC), Color(0xFFFF2442), HardwareShellForm.POKEMON_MINI, false, false, "POKEMON mini", true)
@@ -455,18 +455,12 @@ object Skin3DRepository {
     }
 
     fun resolvePlatformDir(system: ConsoleSystem?, skinKey: String? = null): String {
-        val keyLow = skinKey?.lowercase().orEmpty()
         return when (system) {
-            ConsoleSystem.SGB -> "atari_lynx"
-            ConsoleSystem.ANALOGUE_POCKET -> "atari_jaguar"
-            ConsoleSystem.GBC -> "atari_jaguar_cd"
-            ConsoleSystem.GBA -> "atari_cojag"
-            ConsoleSystem.POKEMON_MINI -> "atari_lynx"
-            else -> when {
-                keyLow.startsWith("gbp_") || keyLow.startsWith("atari_jaguar") -> "atari_jaguar"
-                keyLow.startsWith("sgb_") -> "atari_lynx"
-                else -> "atari_jaguar"
-            }
+            ConsoleSystem.LYNX -> "atari_lynx"
+            ConsoleSystem.LYNX_II -> "atari_lynx_ii"
+            ConsoleSystem.JAGUAR_CD -> "atari_jaguar_cd"
+            ConsoleSystem.COJAG -> "atari_cojag"
+            else -> "atari_jaguar"
         }
     }
 
@@ -477,28 +471,40 @@ object Skin3DRepository {
         return JaguarSkinId.fromKey(skinKey, system).localizedLabel(context)
     }
 
+    private fun parseCutoutObj(it: org.json.JSONObject): Skin3DCutout = Skin3DCutout(
+        left = it.optDouble("left", 0.06).toFloat(),
+        top = it.optDouble("top", 0.11).toFloat(),
+        right = it.optDouble("right", 0.94).toFloat(),
+        bottom = it.optDouble("bottom", 0.41).toFloat(),
+    )
+
+    private fun parseScreenRectArr(arr: org.json.JSONArray?): Skin3DCutout? {
+        if (arr == null || arr.length() < 4) return null
+        val x = arr.optDouble(0, 0.06).toFloat()
+        val y = arr.optDouble(1, 0.11).toFloat()
+        val w = arr.optDouble(2, 0.88).toFloat()
+        val h = arr.optDouble(3, 0.30).toFloat()
+        return Skin3DCutout(left = x, top = y, right = x + w, bottom = y + h)
+    }
+
     private fun ensureManifest(context: Context): Map<String, Skin3DManifestEntry> {
         manifestCache?.let { return it }
         val parsed = runCatching {
             val raw = context.assets.open("skins3d/skins3d_manifest.json").bufferedReader().use { it.readText() }
             val root = org.json.JSONObject(raw)
-            val arr = root.optJSONArray("skins") ?: org.json.JSONArray()
-            val map = LinkedHashMap<String, Skin3DManifestEntry>(arr.length())
-            for (i in 0 until arr.length()) {
-                val obj = arr.optJSONObject(i) ?: continue
-                val plat = obj.optString("platform").trim()
-                val style = obj.optString("style").trim()
-                val asset = obj.optString("assetFile").trim()
-                if (plat.isEmpty() || style.isEmpty() || asset.isEmpty()) continue
-                val cArr = obj.optJSONArray("cutouts")
-                val c0 = cArr?.optJSONObject(0)?.let {
-                    Skin3DCutout(
-                        left = it.optDouble("left", 0.06).toFloat(),
-                        top = it.optDouble("top", 0.11).toFloat(),
-                        right = it.optDouble("right", 0.94).toFloat(),
-                        bottom = it.optDouble("bottom", 0.41).toFloat(),
-                    )
-                }
+            val map = LinkedHashMap<String, Skin3DManifestEntry>()
+
+            fun registerEntry(obj: org.json.JSONObject, defaultPlat: String = "") {
+                val plat = obj.optString("platform", defaultPlat).trim()
+                val rawStyle = obj.optString("style", "").trim()
+                val style = rawStyle.ifEmpty { obj.optString("id", "").trim() }
+                val rawAsset = obj.optString("assetFile", "").trim()
+                    .ifEmpty { obj.optString("file", "").trim() }
+                val asset = rawAsset.removePrefix("skins3d/")
+                if (plat.isEmpty() || style.isEmpty() || asset.isEmpty()) return
+                val c0 = obj.optJSONArray("cutouts")?.optJSONObject(0)?.let(::parseCutoutObj)
+                    ?: obj.optJSONObject("cutout")?.let(::parseCutoutObj)
+                    ?: parseScreenRectArr(obj.optJSONArray("screen_rect"))
                 val entry = Skin3DManifestEntry(
                     id = obj.optString("id", "${plat}__${style}"),
                     platform = plat,
@@ -508,6 +514,26 @@ object Skin3DRepository {
                     cutout = c0,
                 )
                 map["$plat/$style"] = entry
+                val normStyle = extractStyle(style)
+                map.putIfAbsent("$plat/$normStyle", entry)
+            }
+
+            val arr = root.optJSONArray("skins") ?: root.optJSONArray("bezels")
+            if (arr != null) {
+                for (i in 0 until arr.length()) {
+                    arr.optJSONObject(i)?.let { registerEntry(it) }
+                }
+            }
+            val platObj = root.optJSONObject("platforms")
+            if (platObj != null) {
+                val keys = platObj.keys()
+                while (keys.hasNext()) {
+                    val platKey = keys.next()
+                    val platArr = platObj.optJSONArray(platKey) ?: continue
+                    for (i in 0 until platArr.length()) {
+                        platArr.optJSONObject(i)?.let { registerEntry(it, platKey) }
+                    }
+                }
             }
             map
         }.getOrElse { emptyMap() }
@@ -521,15 +547,37 @@ object Skin3DRepository {
         val cacheKey = "$platformDir/$style"
         bitmapCache.get(cacheKey)?.let { return it }
         val manifest = ensureManifest(context)
-        val candidatePath = manifest[cacheKey]?.assetFile ?: "$platformDir/$style.webp"
-        val bmp = runCatching {
-            context.assets.open("skins3d/$candidatePath").use { stream ->
-                android.graphics.BitmapFactory.decodeStream(stream)?.asImageBitmap()
+        val entry = manifest[cacheKey]
+        val candidates = buildList {
+            entry?.assetFile?.let { add(it) }
+            add("$platformDir/$style.webp")
+            add("$platformDir/${platformDir}_$style.webp")
+            add("$platformDir/${platformDir}_${style.removeSuffix("_3d")}.webp")
+        }.distinct()
+        for (candidatePath in candidates) {
+            val bmp = runCatching {
+                context.assets.open("skins3d/$candidatePath").use { stream ->
+                    val bytes = stream.readBytes()
+                    val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+                    var sample = 1
+                    while ((bounds.outWidth / sample) > 1600 || (bounds.outHeight / sample) > 1600) {
+                        sample *= 2
+                    }
+                    val opts = android.graphics.BitmapFactory.Options().apply {
+                        inSampleSize = sample
+                        inPreferredConfig = android.graphics.Bitmap.Config.ARGB_8888
+                    }
+                    android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)?.asImageBitmap()
+                }
+            }.getOrNull()
+            if (bmp != null) {
+                bmp.prepareToDraw()
+                bitmapCache.put(cacheKey, bmp)
+                return bmp
             }
-        }.getOrNull() ?: return null
-        bmp.prepareToDraw()
-        bitmapCache.put(cacheKey, bmp)
-        return bmp
+        }
+        return null
     }
 }
 
@@ -951,7 +999,7 @@ private fun DrawScope.drawGbcBodySculpting(w: Float, h: Float, bezelRect: Rect, 
         size = Size(irW, 11f),
         cornerRadius = CornerRadius(4f, 4f),
     )
-    // Pikachu Edition royal blue side accents
+    // Accent edition side trim
     if (skinId == JaguarSkinId.GBC_PIKACHU) {
         val sideW = (w * 0.055f).coerceIn(12f, 28f)
         drawRect(Color(0xFF2563EB).copy(alpha = 0.88f * dim), Offset(0f, 0f), Size(sideW, h))
@@ -1262,8 +1310,8 @@ private fun DrawScope.drawLensAuthenticDetails(
         }
 
         if (p.form == HardwareShellForm.GBC) {
-            // Draw "GAME BOY " + authentic 5-color painted C-O-L-O-R letters!
-            val gbStr = "GAME BOY "
+            // Draw console branding
+            val gbStr = "ATARI JAGUAR "
             val colorLetters = listOf(
                 "C" to Color(0xFFEF4444),
                 "O" to Color(0xFFA855F7),

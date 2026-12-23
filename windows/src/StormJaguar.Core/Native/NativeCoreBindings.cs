@@ -61,6 +61,23 @@ public static class StormPlatformExtensions
 
     public static bool MatchesLinkedGroup(this StormPlatform filter, StormPlatform candidate) =>
         filter == candidate || filter.GetLinkedGroup() == candidate.GetLinkedGroup();
+
+    public static StormPlatform FromString(string? raw)
+    {
+        var k = raw?.Trim().ToUpperInvariant() ?? string.Empty;
+        if (int.TryParse(k, out int num) && Enum.IsDefined(typeof(StormPlatform), num))
+            return (StormPlatform)num;
+        return k switch
+        {
+            "JAGUAR" or "ATARI_JAGUAR" or "GB" => StormPlatform.Jaguar,
+            "LYNX" or "ATARI_LYNX" or "SGB" => StormPlatform.Lynx,
+            "JAGUAR_HOMEBREW" or "JAGUARHOMEBREW" or "ANALOGUE_POCKET" or "ANALOGUEPOCKET" => StormPlatform.JaguarHomebrew,
+            "JAGUAR_CD" or "JAGUARCD" or "ATARI_JAGUAR_CD" or "GBC" => StormPlatform.JaguarCd,
+            "COJAG" or "ATARI_COJAG" or "GBA" => StormPlatform.Cojag,
+            "LYNX_II" or "LYNXII" or "POKEMON_MINI" or "POKEMONMINI" => StormPlatform.LynxII,
+            _ => StormPlatform.None,
+        };
+    }
 }
 
 public enum StormCoreBackend : int

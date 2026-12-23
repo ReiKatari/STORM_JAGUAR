@@ -220,7 +220,8 @@ fun computeOverlayControlRects(
     val w = width.coerceAtLeast(1f)
     val h = height.coerceAtLeast(1f)
     val isLandscape = w > h
-    val isPokemonMini = system == ConsoleSystem.POKEMON_MINI
+    val isLynx = system == ConsoleSystem.LYNX || system == ConsoleSystem.LYNX_II
+    val isPokemonMini = false
     val preset = OverlayLayoutPreset.fromKey(profile.layoutPreset)
     val baseScale = (profile.scalePercent.coerceIn(70, 140) / 100f)
     val activeControls = if (isLandscape) profile.landscapeControls else profile.portraitControls
@@ -397,7 +398,7 @@ fun computeOverlayControlRects(
         cPos.x.coerceIn(safeLeftPx + btnCR + 8f, (w - safeRightPx - btnCR - 8f).coerceAtLeast(safeLeftPx + btnCR + 8f)),
         cPos.y.coerceIn(safeTopPx + btnCR + 8f, (h - safeBottomPx - btnCR - 8f).coerceAtLeast(safeTopPx + btnCR + 8f)),
     )
-    val finalC = if (isPokemonMini && profile.showTurboButtons && !isLandscape) {
+    val finalC = if (profile.showTurboButtons && !isLandscape) {
         val minYAllowed = minOf(turboA.y - turboAR, turboB.y - turboBR) - btnCR - 10f
         if (clampedC.y + btnCR > turboA.y - turboAR - 4f && clampedC.x + btnCR > turboB.x - turboBR - 4f) {
             clampedC.copy(y = minYAllowed.coerceAtLeast(safeTopPx + btnCR + 8f))
@@ -561,7 +562,7 @@ internal fun computeJaguarPortraitControlsTopPx(
     profile: SystemOverlayProfile,
     rects: ResolvedControlRects,
 ): Float {
-    val isPm = system == ConsoleSystem.POKEMON_MINI
+    val isPm = system == ConsoleSystem.LYNX || system == ConsoleSystem.LYNX_II
     val showShoulders = !isPm && profile.showShoulders
     return listOfNotNull(
         if (profile.showDpad) rects.dpadCenter.y - rects.dpadRadius else null,
@@ -647,8 +648,9 @@ fun VirtualGamepadOverlay(
     val alpha = (profile.opacityPercent.coerceIn(20, 100) / 100f)
     val baseScale = (profile.scalePercent.coerceIn(70, 140) / 100f)
     val preset = OverlayLayoutPreset.fromKey(profile.layoutPreset)
-    val isPokemonMini = system == ConsoleSystem.POKEMON_MINI
-    val showShoulders = !isPokemonMini && profile.showShoulders
+    val isLynx = system == ConsoleSystem.LYNX || system == ConsoleSystem.LYNX_II
+    val isPokemonMini = false
+    val showShoulders = false
     val rightStickMapping = remember(profile.rightStickMapping) { RightStickMapping.fromKey(profile.rightStickMapping) }
 
     var activeTouchMask by remember { mutableIntStateOf(0) }
@@ -892,22 +894,23 @@ fun VirtualGamepadOverlay(
             fun insideRect(c: Offset, rw: Float, rh: Float): Boolean {
                 return abs(pt.x - c.x) <= rw * 0.60f && abs(pt.y - c.y) <= rh * 0.85f
             }
-            if (isPokemonMini) {
-                if (profile.showABButtons) {
-                    val cHitR2 = (rects.btnCRadius * 1.18f) * (rects.btnCRadius * 1.18f)
-                    if (distSqTo(rects.btnCCenter) <= cHitR2) return NativeCore.KEY_C
-                }
+            if (isLynx) {
                 if (profile.showStartSelect) {
-                    if (insideRect(rects.powerCenter, rects.powerW, rects.powerH)) return NativeCore.KEY_POWER
-                    if (insideRect(rects.shakeCenter, rects.shakeW, rects.shakeH)) return NativeCore.KEY_SHAKE
+                    if (insideRect(rects.selectCenter, rects.selectW, rects.selectH)) return NativeCore.KEY_L
+                    if (insideRect(rects.startCenter, rects.startW, rects.startH)) return NativeCore.KEY_R
+                    val midPauseCenter = Offset((rects.selectCenter.x + rects.startCenter.x) * 0.5f, rects.selectCenter.y)
+                    if (insideRect(midPauseCenter, rects.selectW, rects.selectH)) return NativeCore.KEY_START
                 }
             } else {
+                if (profile.showABButtons) {
+                    val cCenter = Offset(rects.btnBCenter.x - (rects.btnACenter.x - rects.btnBCenter.x) * 0.82f, rects.btnBCenter.y + rects.btnBRadius * 0.55f)
+                    val cHitR2 = (rects.btnCRadius * 1.18f) * (rects.btnCRadius * 1.18f)
+                    if (distSqTo(cCenter) <= cHitR2) return NativeCore.KEY_C
+                }
                 if (profile.showStartSelect) {
                     if (insideRect(rects.selectCenter, rects.selectW, rects.selectH)) return NativeCore.KEY_SELECT
                     if (insideRect(rects.startCenter, rects.startW, rects.startH)) return NativeCore.KEY_START
                 }
-                if (showShoulders && insideRect(rects.shoulderLCenter, rects.shoulderLW, rects.shoulderLH)) return NativeCore.KEY_L
-                if (showShoulders && insideRect(rects.shoulderRCenter, rects.shoulderRW, rects.shoulderRH)) return NativeCore.KEY_R
             }
             return 0
         }
@@ -1268,11 +1271,52 @@ fun VirtualGamepadOverlay(
                 )
             }
 
-            if (isPokemonMini) {
+            if (isLynx) {
+                if (profile.showStartSelect) {
+                    val midPauseCenter = Offset((rects.selectCenter.x + rects.startCenter.x) * 0.5f, rects.selectCenter.y)
+                    PillButton(
+                        label = "OPT 1",
+                        center = rects.selectCenter,
+                        widthPx = rects.selectW,
+                        heightPx = rects.selectH,
+                        bgColor = style.pillBg,
+                        borderColor = style.dpadBorder,
+                        glowColor = style.glow,
+                        textColor = style.labelColor,
+                        keyBit = NativeCore.KEY_L,
+                        touchMaskProvider = touchMaskProvider,
+                    )
+                    PillButton(
+                        label = "PAUSE",
+                        center = midPauseCenter,
+                        widthPx = rects.selectW,
+                        heightPx = rects.selectH,
+                        bgColor = style.pillBg,
+                        borderColor = style.dpadBorder,
+                        glowColor = style.glow,
+                        textColor = style.labelColor,
+                        keyBit = NativeCore.KEY_START,
+                        touchMaskProvider = touchMaskProvider,
+                    )
+                    PillButton(
+                        label = "OPT 2",
+                        center = rects.startCenter,
+                        widthPx = rects.startW,
+                        heightPx = rects.startH,
+                        bgColor = style.pillBg,
+                        borderColor = style.dpadBorder,
+                        glowColor = style.glow,
+                        textColor = style.labelColor,
+                        keyBit = NativeCore.KEY_R,
+                        touchMaskProvider = touchMaskProvider,
+                    )
+                }
+            } else {
                 if (profile.showABButtons) {
+                    val cCenter = Offset(rects.btnBCenter.x - (rects.btnACenter.x - rects.btnBCenter.x) * 0.82f, rects.btnBCenter.y + rects.btnBRadius * 0.55f)
                     ConcaveCircleButton(
                         label = "C",
-                        center = rects.btnCCenter,
+                        center = cCenter,
                         radius = rects.btnCRadius,
                         topColor = style.shoulderTop,
                         bottomColor = style.shoulderBottom,
@@ -1284,35 +1328,7 @@ fun VirtualGamepadOverlay(
                 }
                 if (profile.showStartSelect) {
                     PillButton(
-                        label = "OPT1",
-                        center = rects.powerCenter,
-                        widthPx = rects.powerW,
-                        heightPx = rects.powerH,
-                        bgColor = style.pillBg,
-                        borderColor = style.dpadBorder,
-                        glowColor = style.glow,
-                        textColor = style.labelColor,
-                        keyBit = NativeCore.KEY_L,
-                        touchMaskProvider = touchMaskProvider,
-                    )
-                    PillButton(
-                        label = "OPT2",
-                        center = rects.shakeCenter,
-                        widthPx = rects.shakeW,
-                        heightPx = rects.shakeH,
-                        bgColor = style.pillBg,
-                        borderColor = style.dpadBorder,
-                        glowColor = style.glow,
-                        textColor = style.labelColor,
-                        keyBit = NativeCore.KEY_R,
-                        touchMaskProvider = touchMaskProvider,
-                    )
-                }
-            } else {
-                val isLynxSystem = system == ConsoleSystem.SGB
-                if (profile.showStartSelect) {
-                    PillButton(
-                        label = if (isLynxSystem) "OPT1" else "OPTION",
+                        label = "PAUSE",
                         center = rects.selectCenter,
                         widthPx = rects.selectW,
                         heightPx = rects.selectH,
@@ -1320,11 +1336,11 @@ fun VirtualGamepadOverlay(
                         borderColor = style.dpadBorder,
                         glowColor = style.glow,
                         textColor = style.labelColor,
-                        keyBit = if (isLynxSystem) NativeCore.KEY_L else NativeCore.KEY_SELECT,
+                        keyBit = NativeCore.KEY_SELECT,
                         touchMaskProvider = touchMaskProvider,
                     )
                     PillButton(
-                        label = if (isLynxSystem) "OPT2" else "PAUSE",
+                        label = "OPTION",
                         center = rects.startCenter,
                         widthPx = rects.startW,
                         heightPx = rects.startH,
@@ -1332,59 +1348,27 @@ fun VirtualGamepadOverlay(
                         borderColor = style.dpadBorder,
                         glowColor = style.glow,
                         textColor = style.labelColor,
-                        keyBit = if (isLynxSystem) NativeCore.KEY_R else NativeCore.KEY_START,
+                        keyBit = NativeCore.KEY_START,
                         touchMaskProvider = touchMaskProvider,
                     )
                 }
 
-                if (showShoulders && !isLynxSystem) {
-                    ShoulderButton(
-                        label = "L",
-                        isLeft = true,
-                        center = rects.shoulderLCenter,
-                        widthPx = rects.shoulderLW,
-                        heightPx = rects.shoulderLH,
-                        topColor = style.shoulderTop,
-                        bottomColor = style.shoulderBottom,
-                        borderGlow = style.glow,
-                        textColor = style.labelColor,
-                        keyBit = NativeCore.KEY_L,
-                        touchMaskProvider = touchMaskProvider,
-                    )
-                    ShoulderButton(
-                        label = "R",
-                        isLeft = false,
-                        center = rects.shoulderRCenter,
-                        widthPx = rects.shoulderRW,
-                        heightPx = rects.shoulderRH,
-                        topColor = style.shoulderTop,
-                        bottomColor = style.shoulderBottom,
-                        borderGlow = style.glow,
-                        textColor = style.labelColor,
-                        keyBit = NativeCore.KEY_R,
-                        touchMaskProvider = touchMaskProvider,
-                    )
+                val keypadGeo = remember(w, h, densityPx, safeLeftPx, safeTopPx, safeRightPx, safeBottomPx) {
+                    computeJaguarKeypadGeometry(w, h, densityPx, safeLeftPx, safeTopPx, safeRightPx, safeBottomPx)
                 }
-
-                // Authentic Atari Jaguar 12-key keypad (keypad_12key), collapsible on narrow viewports
-                if (!isLynxSystem) {
-                    val keypadGeo = remember(w, h, densityPx, safeLeftPx, safeTopPx, safeRightPx, safeBottomPx) {
-                        computeJaguarKeypadGeometry(w, h, densityPx, safeLeftPx, safeTopPx, safeRightPx, safeBottomPx)
-                    }
-                    var keypadExpanded by remember(keypadGeo.autoCollapsed) { mutableStateOf(!keypadGeo.autoCollapsed) }
-                    JaguarKeypadOverlay(
-                        geo = keypadGeo,
-                        expanded = keypadExpanded,
-                        style = style,
-                        onToggle = {
-                            triggerHapticTick(vibrator, profile.hapticsEnabled)
-                            keypadExpanded = !keypadExpanded
-                        },
-                        onKeyPress = {
-                            triggerHapticTick(vibrator, profile.hapticsEnabled)
-                        },
-                    )
-                }
+                var keypadExpanded by remember(keypadGeo.autoCollapsed) { mutableStateOf(!keypadGeo.autoCollapsed) }
+                JaguarKeypadOverlay(
+                    geo = keypadGeo,
+                    expanded = keypadExpanded,
+                    style = style,
+                    onToggle = {
+                        triggerHapticTick(vibrator, profile.hapticsEnabled)
+                        keypadExpanded = !keypadExpanded
+                    },
+                    onKeyPress = {
+                        triggerHapticTick(vibrator, profile.hapticsEnabled)
+                    },
+                )
             }
             }
             }
@@ -1862,341 +1846,211 @@ private fun Modern3DDpad(
     val leftPressed by remember { derivedStateOf { (touchMaskProvider() and NativeCore.KEY_LEFT) != 0 } }
     val rightPressed by remember { derivedStateOf { (touchMaskProvider() and NativeCore.KEY_RIGHT) != 0 } }
 
-    val dpadSpring = remember { spring<Float>(stiffness = 900f, dampingRatio = 0.70f) }
+    val dpadSpring = remember { spring<Float>(stiffness = 780f, dampingRatio = 0.72f) }
     val upAnim by animateFloatAsState(if (upPressed) 1f else 0f, dpadSpring, label = "dpadUp")
     val downAnim by animateFloatAsState(if (downPressed) 1f else 0f, dpadSpring, label = "dpadDown")
     val leftAnim by animateFloatAsState(if (leftPressed) 1f else 0f, dpadSpring, label = "dpadLeft")
     val rightAnim by animateFloatAsState(if (rightPressed) 1f else 0f, dpadSpring, label = "dpadRight")
 
-    val wellR = radius * 1.04f
+    val skirtDepthPx = with(density) { 5.5.dp.toPx() }
     val armWidth = radius * 0.56f
-    val armLen = radius * 1.78f
-    val outerCornerR = armWidth * 0.22f
+    val armLen = radius * 1.80f
+    val outerCornerR = armWidth * 0.21f
     val innerFilletR = armWidth * 0.16f
-    val centerDimpleRadius = armWidth * 0.34f
-    val crossBoxHalf = radius * 1.15f
-    val crossBoxDp = with(density) { (crossBoxHalf * 2f).toDp() }
-    val normalStrokePx = with(density) { 1.5.dp.toPx() }
-    val pressedStrokePx = with(density) { 2.4.dp.toPx() }
+    val bevelInsetPx = with(density) { 2.8.dp.toPx() }
+    val boxHalf = radius * 1.18f
+    val boxDp = with(density) { (boxHalf * 2f).toDp() }
+    val normalStrokePx = with(density) { 1.4.dp.toPx() }
+    val pressedStrokePx = with(density) { 2.3.dp.toPx() }
 
-
-    val crossBodyBrush = remember(crossBoxHalf, armLen, style) {
-        Brush.verticalGradient(
-            colors = listOf(style.dpadBgTop, style.dpadBgBottom),
-            startY = crossBoxHalf - armLen * 0.5f,
-            endY = crossBoxHalf + armLen * 0.5f,
-        )
+    val crossPathLocal = remember(boxHalf, armWidth, armLen, outerCornerR, innerFilletR) {
+        buildUnifiedCrossPath(boxHalf, boxHalf, armWidth, armLen, outerCornerR, innerFilletR)
     }
-    val crossPathLocal = remember(crossBoxHalf, armWidth, armLen, outerCornerR, innerFilletR) {
+    val innerCrossPathLocal = remember(boxHalf, armWidth, armLen, outerCornerR, innerFilletR, bevelInsetPx) {
         buildUnifiedCrossPath(
-            cx = crossBoxHalf,
-            cy = crossBoxHalf,
-            armWidth = armWidth,
-            armLen = armLen,
-            outerCornerRadius = outerCornerR,
-            innerFilletRadius = innerFilletR,
+            cx = boxHalf,
+            cy = boxHalf,
+            armWidth = (armWidth - bevelInsetPx * 2f).coerceAtLeast(8f),
+            armLen = (armLen - bevelInsetPx * 2f).coerceAtLeast(16f),
+            outerCornerRadius = (outerCornerR - bevelInsetPx * 0.4f).coerceAtLeast(1f),
+            innerFilletRadius = (innerFilletR + bevelInsetPx * 0.3f).coerceAtLeast(1f),
         )
     }
-    val baseChevronColor = remember(style) { style.labelColor.copy(alpha = 0.44f) }
 
-    // 1. Grounded circular housing well + dynamic contact shadow shifting opposite pressed direction
     Canvas(modifier = Modifier.fillMaxSize()) {
         val tiltX = rightAnim - leftAnim
         val tiltY = downAnim - upAnim
         val press = maxOf(upAnim, downAnim, leftAnim, rightAnim)
 
-        val socketPad = (armWidth * 0.14f).coerceIn(4f, 11f)
-        val socketPath = buildUnifiedCrossPath(
+        val sockPad = (armWidth * 0.14f).coerceIn(4f, 11f)
+        val sockPath = buildUnifiedCrossPath(
             cx = center.x,
             cy = center.y + 1.5f,
-            armWidth = armWidth + socketPad * 2f,
-            armLen = armLen + socketPad * 2f,
-            outerCornerRadius = outerCornerR + socketPad * 0.35f,
-            innerFilletRadius = (innerFilletR - socketPad * 0.15f).coerceAtLeast(1.5f),
+            armWidth = armWidth + sockPad * 2f,
+            armLen = armLen + sockPad * 2f,
+            outerCornerRadius = outerCornerR + sockPad * 0.35f,
+            innerFilletRadius = (innerFilletR - sockPad * 0.15f).coerceAtLeast(1.5f),
         )
-        drawPath(socketPath, Color(0xD805070B))
+        drawPath(sockPath, Color(0xD805070B))
         drawPath(
-            path = socketPath,
+            path = sockPath,
             color = Color.Black.copy(alpha = 0.72f),
             style = Stroke(width = 2.4f),
         )
         drawPath(
-            path = socketPath,
+            path = sockPath,
             color = lerp(style.dpadBorder.copy(alpha = 0.38f), style.glow.copy(alpha = 0.70f), press * 0.50f),
             style = Stroke(width = 1.5f),
         )
 
-        // Contact shadow shifts opposite the depressed side (tighter under pressed arm, deeper under lifted arm)
-        val shadowOffset = Offset(
-            x = -tiltX * 3.4f,
-            y = 4.2f * (1f - 0.35f * press) - tiltY * 2.6f,
+        val capAnchor = Offset(
+            center.x + tiltX * skirtDepthPx * 0.14f,
+            center.y + press * skirtDepthPx * 0.36f + tiltY * skirtDepthPx * 0.22f,
         )
-        val shadowPath = buildUnifiedCrossPath(
-            cx = center.x + shadowOffset.x,
-            cy = center.y + shadowOffset.y,
-            armWidth = armWidth,
-            armLen = armLen,
-            outerCornerRadius = outerCornerR,
-            innerFilletRadius = innerFilletR,
+        val skirtBase = Offset(
+            center.x - tiltX * skirtDepthPx * 0.24f,
+            center.y + skirtDepthPx * (1f - 0.30f * downAnim + 0.22f * upAnim),
         )
+        val skirtDark = lerp(style.dpadBgBottom, Color.Black, 0.62f)
+        val skirtMid = lerp(style.dpadBgBottom, Color.Black, 0.38f)
+
         drawPath(
-            path = shadowPath,
-            color = Color.Black.copy(alpha = 0.58f - 0.10f * press),
+            buildUnifiedCrossPath(skirtBase.x, skirtBase.y + 3f, armWidth, armLen, outerCornerR, innerFilletR),
+            Color.Black.copy(alpha = 0.56f),
         )
+        for (step in 5 downTo 1) {
+            val t = step / 5f
+            val lx = skirtBase.x + (capAnchor.x - skirtBase.x) * (1f - t)
+            val ly = skirtBase.y + (capAnchor.y - skirtBase.y) * (1f - t)
+            drawPath(
+                buildUnifiedCrossPath(lx, ly, armWidth, armLen, outerCornerR, innerFilletR),
+                lerp(skirtMid, skirtDark, t),
+            )
+        }
     }
 
-    // 2. Physical 3D rocking cross body
     Box(
         modifier = Modifier
-            .offset {
-                IntOffset(
-                    (center.x - crossBoxHalf).roundToInt(),
-                    (center.y - crossBoxHalf).roundToInt(),
-                )
-            }
-            .size(crossBoxDp)
+            .offset { IntOffset((center.x - boxHalf).roundToInt(), (center.y - boxHalf).roundToInt()) }
+            .size(boxDp)
             .graphicsLayer {
+                val tiltX = rightAnim - leftAnim
+                val tiltY = downAnim - upAnim
                 val press = maxOf(upAnim, downAnim, leftAnim, rightAnim)
-                // Clean straight inward-depression without perspective skew distortion
-                val s = 1f - 0.022f * press
-                scaleX = s
-                scaleY = s
-                translationX = 0f
-                translationY = 1.6f * press
+                rotationX = -tiltY * 8.5f
+                rotationY = tiltX * 8.5f
+                cameraDistance = 28f * density.density
+                scaleX = 1f - 0.015f * press
+                scaleY = 1f - 0.015f * press
+                translationX = tiltX * skirtDepthPx * 0.14f
+                translationY = press * skirtDepthPx * 0.36f + tiltY * skirtDepthPx * 0.22f
             },
     ) {
         Canvas(modifier = Modifier.fillMaxSize()) {
-            val c = Offset(crossBoxHalf, crossBoxHalf)
+            val c = Offset(boxHalf, boxHalf)
             val tiltX = rightAnim - leftAnim
             val tiltY = downAnim - upAnim
             val press = maxOf(upAnim, downAnim, leftAnim, rightAnim)
+            val strokeW = normalStrokePx + (pressedStrokePx - normalStrokePx) * press
             val halfArmL = armLen * 0.5f
             val armDist = armLen * 0.33f
-            val chevronWidth = armWidth * 0.30f
-            val chevronDepth = armWidth * 0.16f
+            val lightTop = lerp(style.dpadBgTop, Color.White, 0.14f)
+            val darkBot = lerp(style.dpadBgBottom, Color.Black, 0.20f)
+            val lx = (-tiltX).coerceIn(-1f, 1f)
+            val ly = (-1f - tiltY * 0.6f).coerceIn(-1.4f, 0.6f)
 
             clipPath(crossPathLocal) {
-                // Unified cross body fill
-                drawPath(path = crossPathLocal, brush = crossBodyBrush)
-
-                // Dynamic rocker tilt shading: lifted edge highlight + depressed side darkening
-                if (press > 0.005f) {
-                    val vecMag = hypot(tiltX, tiltY).coerceAtLeast(0.001f)
-                    val nx = tiltX / vecMag
-                    val ny = tiltY / vecMag
-                    val span = halfArmL * 0.92f
-                    drawRect(
-                        brush = Brush.linearGradient(
-                            colors = listOf(
-                                Color.White.copy(alpha = 0.16f * press),
-                                Color.Transparent,
-                                Color.Black.copy(alpha = 0.24f * press),
-                            ),
-                            start = Offset(c.x - nx * span, c.y - ny * span),
-                            end = Offset(c.x + nx * span, c.y + ny * span),
-                        ),
-                        size = size,
-                    )
-
-                    // Smooth directional & diagonal accent glow sweeping along pressed arm(s)
-                    val glowCenter = Offset(
-                        c.x + tiltX * halfArmL * 0.56f,
-                        c.y + tiltY * halfArmL * 0.56f,
-                    )
-                    val glowR = armLen * 0.58f
+                drawPath(
+                    path = crossPathLocal,
+                    brush = Brush.linearGradient(
+                        colors = listOf(lightTop, style.dpadBgTop, darkBot),
+                        start = Offset(c.x + lx * halfArmL, c.y + ly * halfArmL),
+                        end = Offset(c.x - lx * halfArmL, c.y - ly * halfArmL),
+                    ),
+                )
+                if (press > 0.01f) {
+                    val glowCenter = Offset(c.x + tiltX * halfArmL * 0.62f, c.y + tiltY * halfArmL * 0.62f)
                     drawCircle(
                         brush = Brush.radialGradient(
-                            colors = listOf(
-                                style.glow.copy(alpha = 0.44f * press),
-                                style.glow.copy(alpha = 0.14f * press),
-                                Color.Transparent,
-                            ),
+                            colors = listOf(style.glow.copy(alpha = 0.50f * press), Color.Transparent),
                             center = glowCenter,
-                            radius = glowR,
+                            radius = armLen * 0.50f,
                         ),
-                        radius = glowR,
+                        radius = armLen * 0.50f,
                         center = glowCenter,
                     )
                 }
-
-                // Per-arm inward recess depression ("sinks into housing" without skewing the cross)
-                fun drawArmDepression(anim: Float, armCenter: Offset, dirX: Float, dirY: Float) {
-                    if (anim <= 0.005f) return
-                    val hw = armWidth * 0.5f
-                    val armTopLeft = when {
-                        dirY < -0.5f -> Offset(c.x - hw, c.y - halfArmL)
-                        dirY > 0.5f -> Offset(c.x - hw, c.y + hw * 0.35f)
-                        dirX < -0.5f -> Offset(c.x - halfArmL, c.y - hw)
-                        else -> Offset(c.x + hw * 0.35f, c.y - hw)
-                    }
-                    val armSize = when {
-                        dirY != 0f -> Size(armWidth, halfArmL - hw * 0.35f)
-                        else -> Size(halfArmL - hw * 0.35f, armWidth)
-                    }
-                    val outerEdge = Offset(c.x + dirX * halfArmL, c.y + dirY * halfArmL)
-                    val innerPivot = Offset(c.x + dirX * hw * 0.35f, c.y + dirY * hw * 0.35f)
-                    // Deep sunken cavity shadow receding from outer arm edge toward center pivot
-                    drawRect(
-                        brush = Brush.linearGradient(
-                            colors = listOf(
-                                Color.Black.copy(alpha = 0.52f * anim),
-                                Color.Black.copy(alpha = 0.28f * anim),
-                                Color.Transparent,
-                            ),
-                            start = outerEdge,
-                            end = innerPivot,
-                        ),
-                        topLeft = armTopLeft,
-                        size = armSize,
-                    )
-                    // Subtle glowing recessed cavity highlight under the pressed thumb
-                    val r = armWidth * 0.78f
-                    drawCircle(
-                        brush = Brush.radialGradient(
-                            colors = listOf(
-                                style.glow.copy(alpha = 0.34f * anim),
-                                style.glow.copy(alpha = 0.10f * anim),
-                                Color.Transparent,
-                            ),
-                            center = armCenter,
-                            radius = r,
-                        ),
-                        radius = r,
-                        center = armCenter,
-                    )
-                    // Crisp inner recessed rim shadow along the pressed outer lip
-                    val px = -dirY
-                    val py = dirX
-                    drawLine(
-                        color = Color.Black.copy(alpha = 0.55f * anim),
-                        start = Offset(outerEdge.x - dirX * 3f + px * hw * 0.78f, outerEdge.y - dirY * 3f + py * hw * 0.78f),
-                        end = Offset(outerEdge.x - dirX * 3f - px * hw * 0.78f, outerEdge.y - dirY * 3f - py * hw * 0.78f),
-                        strokeWidth = 3.2f,
-                        cap = StrokeCap.Round,
-                    )
-                }
-                drawArmDepression(upAnim, Offset(c.x, c.y - armDist), 0f, -1f)
-                drawArmDepression(downAnim, Offset(c.x, c.y + armDist), 0f, 1f)
-                drawArmDepression(leftAnim, Offset(c.x - armDist, c.y), -1f, 0f)
-                drawArmDepression(rightAnim, Offset(c.x + armDist, c.y), 1f, 0f)
-
-                // Specular rim lines along top and horizontal shoulders (brighter on lifted side)
-                val topRimAlpha = (0.24f + 0.12f * downAnim - 0.10f * upAnim).coerceIn(0.08f, 0.36f)
-                drawLine(
-                    color = Color.White.copy(alpha = topRimAlpha),
-                    start = Offset(c.x - armWidth * 0.32f, c.y - halfArmL + 2f),
-                    end = Offset(c.x + armWidth * 0.32f, c.y - halfArmL + 2f),
-                    strokeWidth = 2f,
-                    cap = StrokeCap.Round,
-                )
-                drawLine(
-                    color = Color.White.copy(alpha = (0.18f + 0.08f * rightAnim).coerceAtMost(0.28f)),
-                    start = Offset(c.x - halfArmL + armWidth * 0.16f, c.y - armWidth * 0.5f + 2f),
-                    end = Offset(c.x - armWidth * 0.5f - innerFilletR, c.y - armWidth * 0.5f + 2f),
-                    strokeWidth = 1.6f,
-                    cap = StrokeCap.Round,
-                )
-                drawLine(
-                    color = Color.White.copy(alpha = (0.18f + 0.08f * leftAnim).coerceAtMost(0.28f)),
-                    start = Offset(c.x + armWidth * 0.5f + innerFilletR, c.y - armWidth * 0.5f + 2f),
-                    end = Offset(c.x + halfArmL - armWidth * 0.16f, c.y - armWidth * 0.5f + 2f),
-                    strokeWidth = 1.6f,
-                    cap = StrokeCap.Round,
-                )
             }
 
-            // Unified outer cross border transitioning smoothly from dpadBorder -> glow
-            val borderCol = lerp(style.dpadBorder.copy(alpha = 0.62f), style.glow, press)
-            val borderW = normalStrokePx + (pressedStrokePx - normalStrokePx) * press
+            val satinTop = lerp(style.dpadBgTop, style.dpadBgBottom, 0.25f)
+            val satinBot = lerp(style.dpadBgBottom, Color.Black, 0.12f)
+            clipPath(innerCrossPathLocal) {
+                drawPath(
+                    path = innerCrossPathLocal,
+                    brush = Brush.linearGradient(
+                        colors = listOf(satinTop, satinBot),
+                        start = Offset(c.x - tiltX * halfArmL * 0.4f, c.y - halfArmL * 0.85f - tiltY * 14f),
+                        end = Offset(c.x + tiltX * halfArmL * 0.4f, c.y + halfArmL * 0.85f + tiltY * 14f),
+                    ),
+                )
+            }
             drawPath(
-                path = crossPathLocal,
-                color = borderCol,
-                style = Stroke(width = borderW, join = StrokeJoin.Round),
+                innerCrossPathLocal,
+                color = Color.White.copy(alpha = 0.10f),
+                style = Stroke(width = 1.2f, join = StrokeJoin.Round),
+            )
+            drawPath(
+                crossPathLocal,
+                color = lerp(style.dpadBorder.copy(alpha = 0.68f), style.glow, press),
+                style = Stroke(width = strokeW, join = StrokeJoin.Round),
             )
 
-            // Molded directional chevron ribs integrated on each arm
-            fun drawMoldedChevron(anim: Float, armCenter: Offset, dirX: Float, dirY: Float) {
-                val px = -dirY
-                val py = dirX
-                val recessedCenter = Offset(
-                    armCenter.x + dirX * (1.2f * anim),
-                    armCenter.y + dirY * (1.2f * anim) + 1.1f * anim,
-                )
-                val tip = Offset(recessedCenter.x + dirX * chevronDepth, recessedCenter.y + dirY * chevronDepth)
-                val leftWing = Offset(
-                    recessedCenter.x - dirX * chevronDepth * 0.55f + px * chevronWidth * 0.5f,
-                    recessedCenter.y - dirY * chevronDepth * 0.55f + py * chevronWidth * 0.5f,
-                )
-                val rightWing = Offset(
-                    recessedCenter.x - dirX * chevronDepth * 0.55f - px * chevronWidth * 0.5f,
-                    recessedCenter.y - dirY * chevronDepth * 0.55f - py * chevronWidth * 0.5f,
-                )
-                val ribPath = Path().apply {
-                    moveTo(leftWing.x, leftWing.y)
-                    lineTo(tip.x, tip.y)
-                    lineTo(rightWing.x, rightWing.y)
-                }
-                // Subtle etched groove shadow
-                val shadowPath = Path().apply {
-                    moveTo(leftWing.x, leftWing.y + 1.2f)
-                    lineTo(tip.x, tip.y + 1.2f)
-                    lineTo(rightWing.x, rightWing.y + 1.2f)
-                }
+            fun drawDirectionalTriangle(dirX: Float, dirY: Float, anim: Float) {
+                val armCenter = Offset(c.x + dirX * armDist, c.y + dirY * armDist)
+                val w = armWidth * 0.34f
+                val d = armWidth * 0.21f
                 drawPath(
-                    path = shadowPath,
-                    color = Color.Black.copy(alpha = 0.42f * (1f - 0.35f * anim)),
-                    style = Stroke(width = 2.4f, cap = StrokeCap.Round, join = StrokeJoin.Round),
+                    buildDirectionalWedgePath(Offset(armCenter.x, armCenter.y + 1.2f), dirX, dirY, w, d),
+                    Color.Black.copy(alpha = 0.52f),
                 )
-                drawPath(
-                    path = ribPath,
-                    color = lerp(baseChevronColor, style.glow, anim),
-                    style = Stroke(width = 2.1f + 0.7f * anim, cap = StrokeCap.Round, join = StrokeJoin.Round),
-                )
+                val wedge = buildDirectionalWedgePath(armCenter, dirX, dirY, w, d)
+                val activeFill = lerp(lerp(style.dpadBgBottom, style.labelColor, 0.24f), style.glow, anim)
+                drawPath(wedge, color = activeFill)
+                if (anim > 0.01f) {
+                    drawPath(
+                        wedge,
+                        color = style.glow.copy(alpha = 0.85f * anim),
+                        style = Stroke(width = 1.6f, join = StrokeJoin.Round),
+                    )
+                }
             }
+            drawDirectionalTriangle(0f, -1f, upAnim)
+            drawDirectionalTriangle(0f, 1f, downAnim)
+            drawDirectionalTriangle(-1f, 0f, leftAnim)
+            drawDirectionalTriangle(1f, 0f, rightAnim)
 
-            drawMoldedChevron(upAnim, Offset(c.x, c.y - armDist), 0f, -1f)
-            drawMoldedChevron(downAnim, Offset(c.x, c.y + armDist), 0f, 1f)
-            drawMoldedChevron(leftAnim, Offset(c.x - armDist, c.y), -1f, 0f)
-            drawMoldedChevron(rightAnim, Offset(c.x + armDist, c.y), 1f, 0f)
-
-            // Sculpted concave center thumb pivot dimple with specular highlight shifting with (tiltX, tiltY)
-            val dimpleFocus = Offset(
-                c.x - tiltX * centerDimpleRadius * 0.22f,
-                c.y + 1.5f - tiltY * centerDimpleRadius * 0.22f,
-            )
+            val cradleR = armWidth * 0.35f
+            val focus = Offset(c.x - tiltX * cradleR * 0.24f, c.y + 1.4f - tiltY * cradleR * 0.24f)
             drawCircle(
                 brush = Brush.radialGradient(
-                    colors = listOf(
-                        Color.Black.copy(alpha = 0.48f),
-                        style.dpadBgBottom.copy(alpha = 0.76f),
-                    ),
-                    center = dimpleFocus,
-                    radius = centerDimpleRadius,
+                    listOf(Color.Black.copy(alpha = 0.54f), style.dpadBgBottom.copy(alpha = 0.82f)),
+                    center = focus,
+                    radius = cradleR,
                 ),
-                radius = centerDimpleRadius,
+                radius = cradleR,
                 center = c,
             )
-            val specOffset = Offset(
-                c.x + tiltX * centerDimpleRadius * 0.26f,
-                c.y - centerDimpleRadius * 0.22f + tiltY * centerDimpleRadius * 0.26f,
-            )
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        Color.White.copy(alpha = 0.20f + 0.08f * press),
-                        Color.Transparent,
-                    ),
-                    center = specOffset,
-                    radius = centerDimpleRadius * 0.75f,
-                ),
-                radius = centerDimpleRadius,
-                center = c,
-            )
-            drawCircle(
-                color = lerp(Color.White.copy(alpha = 0.14f), style.glow.copy(alpha = 0.36f), press * 0.5f),
-                radius = centerDimpleRadius,
-                center = c,
-                style = Stroke(width = 1.2f),
+            val crescentAngle = if (hypot(tiltX, tiltY) > 0.05f) {
+                Math.toDegrees(atan2((-tiltY).toDouble(), (-tiltX).toDouble())).toFloat() - 55f
+            } else 205f
+            drawArc(
+                color = lerp(Color.White.copy(alpha = 0.18f), style.glow.copy(alpha = 0.45f), press * 0.5f),
+                startAngle = crescentAngle,
+                sweepAngle = 110f,
+                useCenter = false,
+                topLeft = Offset(c.x - cradleR, c.y - cradleR),
+                size = Size(cradleR * 2f, cradleR * 2f),
+                style = Stroke(width = 1.5f, cap = StrokeCap.Round),
             )
         }
     }
@@ -2635,77 +2489,136 @@ private fun ConcaveCircleButton(
     overrideIcon: ImageVector? = null,
 ) {
     val density = LocalDensity.current
-    val diameterDp = with(density) { (radius * 2f).toDp() }
+    val padPx = with(density) { 6.dp.toPx() }
+    val boxR = radius + padPx
+    val boxDp = with(density) { (boxR * 2f).toDp() }
+    val skirtDepthPx = with(density) { 4.4.dp.toPx() }.coerceAtMost(radius * 0.20f)
     val pressed by remember(keyBit) { derivedStateOf { (touchMaskProvider() and keyBit) != 0 } }
     val pressAnim by animateFloatAsState(
         targetValue = if (pressed) 1f else 0f,
-        animationSpec = spring(stiffness = 900f, dampingRatio = 0.70f),
+        animationSpec = spring(stiffness = 780f, dampingRatio = 0.72f),
         label = "circlePress_$label",
     )
-    val normalStrokePx = with(density) { 1.6.dp.toPx() }
-    val pressedStrokePx = with(density) { 2.7.dp.toPx() }
+    val normalStrokePx = with(density) { 1.4.dp.toPx() }
+    val pressedStrokePx = with(density) { 2.5.dp.toPx() }
+    val skirtDark = remember(bottomColor) { lerp(bottomColor, Color.Black, 0.58f) }
+    val skirtMid = remember(bottomColor) { lerp(bottomColor, Color.Black, 0.34f) }
 
     Box(
         modifier = Modifier
-            .offset { IntOffset((center.x - radius).roundToInt(), (center.y - radius).roundToInt()) }
-            .size(diameterDp)
-            .graphicsLayer {
-                val s = 1f - 0.11f * pressAnim
-                scaleX = s
-                scaleY = s
-                translationY = 3.5f * pressAnim
-            }
+            .offset { IntOffset((center.x - boxR).roundToInt(), (center.y - boxR).roundToInt()) }
+            .size(boxDp)
             .drawBehind {
-                val glowR = radius * (1.16f + 0.16f * pressAnim)
+                val c = Offset(boxR, boxR)
+                val capY = c.y + skirtDepthPx * 0.80f * pressAnim
+                val capR = radius * (1f - 0.032f * pressAnim)
+
                 drawCircle(
                     brush = Brush.radialGradient(
-                        colors = listOf(borderGlow.copy(alpha = 0.22f + 0.34f * pressAnim), Color.Transparent),
-                        center = Offset(radius, radius),
-                        radius = glowR,
+                        listOf(Color(0xCC030509), Color(0x88070B12), Color.Transparent),
+                        Offset(c.x, c.y + skirtDepthPx * 0.45f),
+                        radius + padPx * 0.85f,
                     ),
-                    radius = glowR,
+                    radius = radius + padPx * 0.85f,
+                    center = Offset(c.x, c.y + skirtDepthPx * 0.45f),
                 )
-                val gradTop = lerp(topColor, bottomColor, pressAnim * 0.72f)
-                val gradBottom = lerp(bottomColor, topColor, pressAnim * 0.50f)
                 drawCircle(
-                    brush = Brush.verticalGradient(listOf(gradTop, gradBottom), startY = 0f, endY = radius * 2f),
-                    radius = radius,
+                    lerp(Color.White.copy(alpha = 0.14f), borderGlow.copy(alpha = 0.55f), pressAnim),
+                    radius + 1.8f,
+                    Offset(c.x, c.y + skirtDepthPx * 0.35f),
+                    style = Stroke(width = 1.6f),
                 )
-                // Glossy top-crescent highlight
+
+                if (pressAnim > 0.01f) {
+                    val glowR = radius * (1.16f + 0.14f * pressAnim)
+                    drawCircle(
+                        Brush.radialGradient(
+                            listOf(borderGlow.copy(alpha = 0.44f * pressAnim), Color.Transparent),
+                            Offset(c.x, capY),
+                            glowR,
+                        ),
+                        glowR,
+                        Offset(c.x, capY),
+                    )
+                }
+
+                val baseSkirtY = c.y + skirtDepthPx * (1f - 0.12f * pressAnim)
+                drawCircle(Color.Black.copy(alpha = 0.56f), capR * 1.01f, Offset(c.x, baseSkirtY + 2f))
+                for (step in 3 downTo 1) {
+                    val t = step / 3f
+                    drawCircle(lerp(skirtMid, skirtDark, t), capR, Offset(c.x, capY + (baseSkirtY - capY) * t))
+                }
+
+                val capCenter = Offset(c.x, capY)
+                drawCircle(
+                    Brush.verticalGradient(listOf(lerp(topColor, Color.White, 0.18f), bottomColor), capY - capR, capY + capR),
+                    capR,
+                    capCenter,
+                )
+                val dishR = capR * 0.78f
+                drawCircle(
+                    Brush.verticalGradient(listOf(lerp(bottomColor, Color.Black, 0.24f), lerp(bottomColor, topColor, 0.65f)), capY - dishR, capY + dishR),
+                    dishR,
+                    capCenter,
+                )
                 drawArc(
-                    color = Color.White.copy(alpha = 0.28f * (1f - 0.45f * pressAnim)),
-                    startAngle = 210f,
-                    sweepAngle = 120f,
+                    color = lerp(Color.White.copy(alpha = 0.30f), borderGlow.copy(alpha = 0.75f), pressAnim),
+                    startAngle = 205f,
+                    sweepAngle = 130f,
                     useCenter = false,
-                    topLeft = Offset(3f, 3f),
-                    size = Size((radius - 3f) * 2f, (radius - 3f) * 2f),
-                    style = Stroke(width = 2.4f, cap = StrokeCap.Round),
+                    topLeft = Offset(c.x - capR + 2.5f, capY - capR + 2.5f),
+                    size = Size((capR - 2.5f) * 2f, (capR - 2.5f) * 2f),
+                    style = Stroke(width = 2.0f, cap = StrokeCap.Round),
                 )
-                val borderCol = lerp(borderGlow.copy(alpha = 0.72f), borderGlow, pressAnim)
-                val strokeW = normalStrokePx + (pressedStrokePx - normalStrokePx) * pressAnim
                 drawCircle(
-                    color = borderCol,
-                    radius = radius - 1f,
-                    style = Stroke(width = strokeW),
+                    lerp(borderGlow.copy(alpha = 0.70f), borderGlow, pressAnim),
+                    capR - 0.8f,
+                    capCenter,
+                    style = Stroke(width = normalStrokePx + (pressedStrokePx - normalStrokePx) * pressAnim),
                 )
+                if (pressAnim > 0.01f) {
+                    drawCircle(borderGlow.copy(alpha = 0.42f * pressAnim), dishR, capCenter, style = Stroke(width = 1.6f))
+                }
             },
         contentAlignment = Alignment.Center,
     ) {
-        if (overrideIcon != null) {
-            Icon(
-                imageVector = overrideIcon,
-                contentDescription = label,
-                tint = textColor,
-                modifier = Modifier.size(with(density) { (radius * 0.92f).toDp() }),
-            )
-        } else Text(
-            text = label,
-            color = textColor,
-            fontFamily = SpaceGrotesk,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.ExtraBold,
-            textAlign = TextAlign.Center,
-        )
+        val labelFontSp = remember(radius, label) {
+            val baseSp = (radius / density.density * 0.56f).coerceIn(13f, 22f)
+            when {
+                label.length >= 4 -> (baseSp * 0.60f).coerceAtLeast(10f).sp
+                label.length >= 2 -> (baseSp * 0.78f).sp
+                else -> baseSp.sp
+            }
+        }
+        Box(
+            modifier = Modifier.graphicsLayer {
+                val s = 1f - 0.032f * pressAnim
+                scaleX = s
+                scaleY = s
+                translationY = skirtDepthPx * 0.80f * pressAnim
+            },
+            contentAlignment = Alignment.Center,
+        ) {
+            if (overrideIcon != null) {
+                Icon(
+                    imageVector = overrideIcon,
+                    contentDescription = label,
+                    tint = textColor,
+                    modifier = Modifier.size(with(density) { (radius * 0.90f).toDp() }),
+                )
+            } else {
+                Text(
+                    text = label,
+                    color = textColor,
+                    fontFamily = SpaceGrotesk,
+                    fontSize = labelFontSp,
+                    fontWeight = FontWeight.ExtraBold,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
+        }
     }
 }
 
@@ -2744,6 +2657,8 @@ private fun JaguarKeypadOverlay(
         val panelW = with(density) { geo.rect.width.toDp() }
         val panelH = with(density) { geo.rect.height.toDp() }
         val rows = geo.keyLabels.chunked(3)
+        val keySkirtDark = remember(style.dpadBgBottom) { lerp(style.dpadBgBottom, Color.Black, 0.58f) }
+        val keySkirtMid = remember(style.dpadBgBottom) { lerp(style.dpadBgBottom, Color.Black, 0.34f) }
         Column(
             modifier = Modifier
                 .offset { IntOffset(geo.rect.left.roundToInt(), geo.rect.top.roundToInt()) }
@@ -2760,14 +2675,93 @@ private fun JaguarKeypadOverlay(
                     horizontalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
                     rowKeys.forEach { keyLabel ->
+                        val interactionSource = remember(keyLabel) { MutableInteractionSource() }
+                        val isPressed by interactionSource.collectIsPressedAsState()
+                        val pressAnim by animateFloatAsState(
+                            targetValue = if (isPressed) 1f else 0f,
+                            animationSpec = spring(stiffness = 780f, dampingRatio = 0.72f),
+                            label = "jagKey_$keyLabel",
+                        )
+                        val skirtPx = with(density) { 2.2.dp.toPx() }
                         Box(
                             modifier = Modifier
                                 .weight(1f)
                                 .fillMaxHeight()
-                                .clip(RoundedCornerShape(6.dp))
-                                .background(Color.White.copy(alpha = 0.08f))
-                                .border(0.8.dp, style.dpadBorder.copy(alpha = 0.65f), RoundedCornerShape(6.dp))
-                                .clickable { onKeyPress(keyLabel) },
+                                .drawBehind {
+                                    val effSkirt = skirtPx.coerceAtMost(size.height * 0.18f)
+                                    val capScale = 1f - 0.032f * pressAnim
+                                    val capW = size.width * capScale
+                                    val capH = (size.height - effSkirt) * capScale
+                                    val capLeft = (size.width - capW) * 0.5f
+                                    val capTop = effSkirt * 0.80f * pressAnim
+                                    val r = with(density) { 6.dp.toPx() }
+                                    val cr = CornerRadius(r, r)
+
+                                    drawRoundRect(
+                                        color = Color(0xCC030509),
+                                        topLeft = Offset(0f, effSkirt * 0.35f),
+                                        size = Size(size.width, size.height - effSkirt * 0.35f),
+                                        cornerRadius = cr,
+                                    )
+                                    if (pressAnim > 0.01f) {
+                                        val glowR = size.maxDimension * 0.75f
+                                        drawCircle(
+                                            brush = Brush.radialGradient(
+                                                listOf(style.glow.copy(alpha = 0.38f * pressAnim), Color.Transparent),
+                                                Offset(size.width * 0.5f, capTop + capH * 0.5f),
+                                                glowR,
+                                            ),
+                                            radius = glowR,
+                                            center = Offset(size.width * 0.5f, capTop + capH * 0.5f),
+                                        )
+                                    }
+                                    val baseSkirtTop = effSkirt * (1f - 0.12f * pressAnim)
+                                    for (step in 3 downTo 1) {
+                                        val t = step / 3f
+                                        drawRoundRect(
+                                            color = lerp(keySkirtMid, keySkirtDark, t),
+                                            topLeft = Offset(capLeft, capTop + (baseSkirtTop - capTop) * t),
+                                            size = Size(capW, capH),
+                                            cornerRadius = cr,
+                                        )
+                                    }
+                                    drawRoundRect(
+                                        brush = Brush.verticalGradient(
+                                            listOf(lerp(style.dpadBgTop, Color.White, 0.16f), style.dpadBgBottom),
+                                            startY = capTop,
+                                            endY = capTop + capH,
+                                        ),
+                                        topLeft = Offset(capLeft, capTop),
+                                        size = Size(capW, capH),
+                                        cornerRadius = cr,
+                                    )
+                                    val inset = minOf(capW, capH) * 0.11f
+                                    drawRoundRect(
+                                        brush = Brush.verticalGradient(
+                                            listOf(lerp(style.dpadBgBottom, Color.Black, 0.24f), lerp(style.dpadBgBottom, style.dpadBgTop, 0.65f)),
+                                            startY = capTop + inset,
+                                            endY = capTop + capH - inset,
+                                        ),
+                                        topLeft = Offset(capLeft + inset, capTop + inset),
+                                        size = Size((capW - inset * 2f).coerceAtLeast(4f), (capH - inset * 2f).coerceAtLeast(4f)),
+                                        cornerRadius = CornerRadius((r - inset * 0.5f).coerceAtLeast(2f)),
+                                    )
+                                    drawLine(
+                                        color = lerp(Color.White.copy(alpha = 0.28f), style.glow.copy(alpha = 0.70f), pressAnim),
+                                        start = Offset(capLeft + r * 0.6f, capTop + 1.5f),
+                                        end = Offset(capLeft + capW - r * 0.6f, capTop + 1.5f),
+                                        strokeWidth = 1.3f,
+                                        cap = StrokeCap.Round,
+                                    )
+                                    drawRoundRect(
+                                        color = lerp(style.dpadBorder.copy(alpha = 0.65f), style.glow, pressAnim),
+                                        topLeft = Offset(capLeft, capTop),
+                                        size = Size(capW, capH),
+                                        cornerRadius = cr,
+                                        style = Stroke(width = 1.0f + 0.8f * pressAnim),
+                                    )
+                                }
+                                .clickable(interactionSource = interactionSource, indication = null) { onKeyPress(keyLabel) },
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
@@ -2777,6 +2771,12 @@ private fun JaguarKeypadOverlay(
                                 fontSize = 11.sp,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
+                                modifier = Modifier.graphicsLayer {
+                                    val s = 1f - 0.032f * pressAnim
+                                    scaleX = s
+                                    scaleY = s
+                                    translationY = skirtPx * 0.80f * pressAnim
+                                },
                             )
                         }
                     }
@@ -2801,67 +2801,153 @@ private fun PillButton(
     overrideIcon: ImageVector? = null,
 ) {
     val density = LocalDensity.current
-    val wDp = with(density) { widthPx.toDp() }
-    val hDp = with(density) { heightPx.toDp() }
+    val padPx = with(density) { 4.dp.toPx() }
+    val boxW = widthPx + padPx * 2f
+    val boxH = heightPx + padPx * 2f
+    val wDp = with(density) { boxW.toDp() }
+    val hDp = with(density) { boxH.toDp() }
+    val skirtDepthPx = with(density) { 2.6.dp.toPx() }.coerceAtMost(heightPx * 0.22f)
     val pressed by remember(keyBit) { derivedStateOf { (touchMaskProvider() and keyBit) != 0 } }
     val pressAnim by animateFloatAsState(
         targetValue = if (pressed) 1f else 0f,
-        animationSpec = spring(stiffness = 900f, dampingRatio = 0.70f),
+        animationSpec = spring(stiffness = 780f, dampingRatio = 0.72f),
         label = "pillPress_$label",
     )
-    val corner = remember(heightPx) { CornerRadius(heightPx / 2f, heightPx / 2f) }
     val normalStroke = with(density) { 1.2.dp.toPx() }
-    val pressedStroke = with(density) { 2.0.dp.toPx() }
+    val pressedStroke = with(density) { 2.1.dp.toPx() }
+    val skirtDark = remember(bgColor) { lerp(bgColor, Color.Black, 0.62f) }
+    val skirtMid = remember(bgColor) { lerp(bgColor, Color.Black, 0.38f) }
 
     Box(
         modifier = Modifier
-            .offset { IntOffset((center.x - widthPx / 2f).roundToInt(), (center.y - heightPx / 2f).roundToInt()) }
+            .offset { IntOffset((center.x - boxW / 2f).roundToInt(), (center.y - boxH / 2f).roundToInt()) }
             .size(wDp, hDp)
-            .graphicsLayer {
-                val s = 1f - 0.10f * pressAnim
-                scaleX = s
-                scaleY = s
-                translationY = 2.5f * pressAnim
-            }
             .drawBehind {
+                val capScale = 1f - 0.032f * pressAnim
+                val capW = widthPx * capScale
+                val capH = heightPx * capScale
+                val capLeft = (boxW - capW) * 0.5f
+                val capTop = padPx + skirtDepthPx * 0.80f * pressAnim
+                val capCorner = CornerRadius(capH * 0.5f, capH * 0.5f)
+                val sockPad = 2.2f
+                val sockCorner = CornerRadius((heightPx + sockPad * 2f) * 0.5f, (heightPx + sockPad * 2f) * 0.5f)
+                val sockTop = padPx + skirtDepthPx * 0.35f - sockPad
+
+                drawRoundRect(
+                    color = Color(0xCC030509),
+                    topLeft = Offset(padPx - sockPad, sockTop),
+                    size = Size(widthPx + sockPad * 2f, heightPx + sockPad * 2f),
+                    cornerRadius = sockCorner,
+                )
+                drawRoundRect(
+                    color = lerp(Color.White.copy(alpha = 0.14f), glowColor.copy(alpha = 0.55f), pressAnim),
+                    topLeft = Offset(padPx - 1.2f, padPx + skirtDepthPx * 0.30f - 1.2f),
+                    size = Size(widthPx + 2.4f, heightPx + 2.4f),
+                    cornerRadius = CornerRadius((heightPx + 2.4f) * 0.5f, (heightPx + 2.4f) * 0.5f),
+                    style = Stroke(width = 1.4f),
+                )
+
                 if (pressAnim > 0.01f) {
-                    val glowR = widthPx * 0.62f
+                    val glowR = widthPx * 0.65f
                     drawCircle(
                         brush = Brush.radialGradient(
-                            colors = listOf(glowColor.copy(alpha = 0.34f * pressAnim), Color.Transparent),
-                            center = Offset(widthPx * 0.5f, heightPx * 0.5f),
+                            colors = listOf(glowColor.copy(alpha = 0.42f * pressAnim), Color.Transparent),
+                            center = Offset(boxW * 0.5f, capTop + capH * 0.5f),
                             radius = glowR,
                         ),
                         radius = glowR,
+                        center = Offset(boxW * 0.5f, capTop + capH * 0.5f),
                     )
                 }
-                val fillCol = lerp(bgColor, glowColor.copy(alpha = 0.55f), pressAnim)
-                val strokeCol = lerp(borderColor.copy(alpha = 0.85f), glowColor, pressAnim)
-                drawRoundRect(color = fillCol, cornerRadius = corner)
+
+                val baseSkirtTop = padPx + skirtDepthPx * (1f - 0.12f * pressAnim)
                 drawRoundRect(
-                    color = strokeCol,
-                    cornerRadius = corner,
+                    color = Color.Black.copy(alpha = 0.54f),
+                    topLeft = Offset(capLeft, baseSkirtTop + 1.8f),
+                    size = Size(capW, capH),
+                    cornerRadius = capCorner,
+                )
+                for (step in 3 downTo 1) {
+                    val t = step / 3f
+                    drawRoundRect(
+                        color = lerp(skirtMid, skirtDark, t),
+                        topLeft = Offset(capLeft, capTop + (baseSkirtTop - capTop) * t),
+                        size = Size(capW, capH),
+                        cornerRadius = capCorner,
+                    )
+                }
+
+                drawRoundRect(
+                    brush = Brush.verticalGradient(
+                        listOf(lerp(bgColor, Color.White, 0.18f), lerp(bgColor, Color.Black, 0.16f)),
+                        startY = capTop,
+                        endY = capTop + capH,
+                    ),
+                    topLeft = Offset(capLeft, capTop),
+                    size = Size(capW, capH),
+                    cornerRadius = capCorner,
+                )
+                val dishInset = minOf(capW, capH) * 0.11f
+                val dishW = (capW - dishInset * 2f).coerceAtLeast(4f)
+                val dishH = (capH - dishInset * 2f).coerceAtLeast(4f)
+                val dishCorner = CornerRadius(dishH * 0.5f, dishH * 0.5f)
+                drawRoundRect(
+                    brush = Brush.verticalGradient(
+                        listOf(lerp(bgColor, Color.Black, 0.28f), lerp(bgColor, glowColor.copy(alpha = 0.35f), 0.25f + 0.55f * pressAnim)),
+                        startY = capTop + dishInset,
+                        endY = capTop + dishInset + dishH,
+                    ),
+                    topLeft = Offset(capLeft + dishInset, capTop + dishInset),
+                    size = Size(dishW, dishH),
+                    cornerRadius = dishCorner,
+                )
+                drawLine(
+                    color = lerp(Color.White.copy(alpha = 0.30f), glowColor.copy(alpha = 0.72f), pressAnim),
+                    start = Offset(capLeft + capH * 0.45f, capTop + 2.0f),
+                    end = Offset(capLeft + capW - capH * 0.45f, capTop + 2.0f),
+                    strokeWidth = 1.6f,
+                    cap = StrokeCap.Round,
+                )
+                drawRoundRect(
+                    color = lerp(borderColor.copy(alpha = 0.85f), glowColor, pressAnim),
+                    topLeft = Offset(capLeft, capTop),
+                    size = Size(capW, capH),
+                    cornerRadius = capCorner,
                     style = Stroke(width = normalStroke + (pressedStroke - normalStroke) * pressAnim),
                 )
             },
         contentAlignment = Alignment.Center,
     ) {
-        if (overrideIcon != null) {
-            Icon(
-                imageVector = overrideIcon,
-                contentDescription = label,
-                tint = textColor,
-                modifier = Modifier.size(with(density) { (minOf(widthPx, heightPx) * 0.65f).toDp() }),
-            )
-        } else Text(
-            text = label,
-            color = textColor,
-            fontFamily = WatermelonMono,
-            fontSize = 10.5.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.6.sp,
-            textAlign = TextAlign.Center,
-        )
+        Box(
+            modifier = Modifier.graphicsLayer {
+                val s = 1f - 0.032f * pressAnim
+                scaleX = s
+                scaleY = s
+                translationY = skirtDepthPx * 0.80f * pressAnim
+            },
+            contentAlignment = Alignment.Center,
+        ) {
+            if (overrideIcon != null) {
+                Icon(
+                    imageVector = overrideIcon,
+                    contentDescription = label,
+                    tint = textColor,
+                    modifier = Modifier.size(with(density) { (minOf(widthPx, heightPx) * 0.65f).toDp() }),
+                )
+            } else {
+                Text(
+                    text = label,
+                    color = textColor,
+                    fontFamily = WatermelonMono,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 0.5.sp,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
+        }
     }
 }
 
@@ -2881,76 +2967,102 @@ private fun ShoulderButton(
     overrideIcon: ImageVector? = null,
 ) {
     val density = LocalDensity.current
-    val wDp = with(density) { widthPx.toDp() }
-    val hDp = with(density) { heightPx.toDp() }
+    val padPx = with(density) { 5.dp.toPx() }
+    val boxW = widthPx + padPx * 2f
+    val boxH = heightPx + padPx * 2f
+    val wDp = with(density) { boxW.toDp() }
+    val hDp = with(density) { boxH.toDp() }
+    val skirtDepthPx = with(density) { 3.4.dp.toPx() }.coerceAtMost(heightPx * 0.22f)
     val pressed by remember(keyBit) { derivedStateOf { (touchMaskProvider() and keyBit) != 0 } }
     val pressAnim by animateFloatAsState(
         targetValue = if (pressed) 1f else 0f,
-        animationSpec = spring(stiffness = 900f, dampingRatio = 0.70f),
+        animationSpec = spring(stiffness = 780f, dampingRatio = 0.72f),
         label = "shoulderPress_$label",
     )
-    val normalStrokePx = with(density) { 1.5.dp.toPx() }
-    val pressedStrokePx = with(density) { 2.5.dp.toPx() }
-
-    val bumperPath = remember(isLeft, widthPx, heightPx) {
-        val outerTopR = heightPx * 0.72f
-        val innerTopR = heightPx * 0.28f
-        val bottomR = heightPx * 0.26f
-        val tl = if (isLeft) outerTopR else innerTopR
-        val tr = if (isLeft) innerTopR else outerTopR
-        Path().apply {
-            addRoundRect(
-                RoundRect(
-                    rect = Rect(0f, 0f, widthPx, heightPx),
-                    topLeft = CornerRadius(tl, tl),
-                    topRight = CornerRadius(tr, tr),
-                    bottomRight = CornerRadius(bottomR, bottomR),
-                    bottomLeft = CornerRadius(bottomR, bottomR),
-                ),
-            )
-        }
-    }
+    val normalStrokePx = with(density) { 1.4.dp.toPx() }
+    val pressedStrokePx = with(density) { 2.4.dp.toPx() }
+    val skirtDark = remember(bottomColor) { lerp(bottomColor, Color.Black, 0.58f) }
+    val skirtMid = remember(bottomColor) { lerp(bottomColor, Color.Black, 0.34f) }
 
     Box(
         modifier = Modifier
-            .offset { IntOffset((center.x - widthPx / 2f).roundToInt(), (center.y - heightPx / 2f).roundToInt()) }
+            .offset { IntOffset((center.x - boxW / 2f).roundToInt(), (center.y - boxH / 2f).roundToInt()) }
             .size(wDp, hDp)
-            .graphicsLayer {
-                val s = 1f - 0.08f * pressAnim
-                scaleX = s
-                scaleY = s
-                translationY = 4f * pressAnim
-            }
             .drawBehind {
+                val capScale = 1f - 0.032f * pressAnim
+                val capW = widthPx * capScale
+                val capH = heightPx * capScale
+                val capLeft = (boxW - capW) * 0.5f
+                val capTop = padPx + (heightPx - capH) * 0.5f + skirtDepthPx * 0.80f * pressAnim
+
+                val sockPad = 2.5f
+                drawPath(
+                    path = buildBumperPath(padPx - sockPad, padPx + skirtDepthPx * 0.35f - sockPad, widthPx + sockPad * 2f, heightPx + sockPad * 2f, isLeft),
+                    color = Color(0xCC030509),
+                )
+                drawPath(
+                    path = buildBumperPath(padPx - 1.2f, padPx + skirtDepthPx * 0.30f - 1.2f, widthPx + 2.4f, heightPx + 2.4f, isLeft),
+                    color = lerp(Color.White.copy(alpha = 0.14f), borderGlow.copy(alpha = 0.55f), pressAnim),
+                    style = Stroke(width = 1.5f, join = StrokeJoin.Round),
+                )
+
                 if (pressAnim > 0.01f) {
-                    val glowR = widthPx * 0.60f
+                    val glowR = widthPx * 0.62f
                     drawCircle(
                         brush = Brush.radialGradient(
-                            colors = listOf(borderGlow.copy(alpha = 0.36f * pressAnim), Color.Transparent),
-                            center = Offset(widthPx * 0.5f, heightPx * 0.5f),
+                            colors = listOf(borderGlow.copy(alpha = 0.42f * pressAnim), Color.Transparent),
+                            center = Offset(boxW * 0.5f, capTop + capH * 0.5f),
                             radius = glowR,
                         ),
                         radius = glowR,
+                        center = Offset(boxW * 0.5f, capTop + capH * 0.5f),
                     )
                 }
-                val gradTop = lerp(topColor, bottomColor, pressAnim * 0.65f)
-                val gradBottom = lerp(bottomColor, borderGlow.copy(alpha = 0.45f), pressAnim * 0.40f)
+
+                val baseSkirtTop = padPx + skirtDepthPx * (1f - 0.12f * pressAnim)
                 drawPath(
-                    path = bumperPath,
-                    brush = Brush.verticalGradient(listOf(gradTop, gradBottom), startY = 0f, endY = heightPx),
+                    path = buildBumperPath(capLeft, baseSkirtTop + 2f, capW, capH, isLeft),
+                    color = Color.Black.copy(alpha = 0.56f),
                 )
-                // Top specular lip
-                val lipLeft = if (isLeft) heightPx * 0.48f else heightPx * 0.22f
-                val lipRight = widthPx - (if (isLeft) heightPx * 0.22f else heightPx * 0.48f)
+                for (step in 3 downTo 1) {
+                    val t = step / 3f
+                    drawPath(
+                        path = buildBumperPath(capLeft, capTop + (baseSkirtTop - capTop) * t, capW, capH, isLeft),
+                        color = lerp(skirtMid, skirtDark, t),
+                    )
+                }
+
+                val capPath = buildBumperPath(capLeft, capTop, capW, capH, isLeft)
+                drawPath(
+                    path = capPath,
+                    brush = Brush.verticalGradient(
+                        listOf(lerp(topColor, Color.White, 0.16f), bottomColor),
+                        startY = capTop,
+                        endY = capTop + capH,
+                    ),
+                )
+                val dishInset = minOf(capW, capH) * 0.11f
+                val dishW = (capW - dishInset * 2f).coerceAtLeast(6f)
+                val dishH = (capH - dishInset * 2f).coerceAtLeast(6f)
+                drawPath(
+                    path = buildBumperPath(capLeft + dishInset, capTop + dishInset, dishW, dishH, isLeft),
+                    brush = Brush.verticalGradient(
+                        listOf(lerp(bottomColor, Color.Black, 0.24f), lerp(bottomColor, topColor, 0.65f)),
+                        startY = capTop + dishInset,
+                        endY = capTop + dishInset + dishH,
+                    ),
+                )
+                val lipLeft = capLeft + if (isLeft) capH * 0.48f else capH * 0.24f
+                val lipRight = capLeft + capW - (if (isLeft) capH * 0.24f else capH * 0.48f)
                 drawLine(
-                    color = Color.White.copy(alpha = 0.26f * (1f - 0.4f * pressAnim)),
-                    start = Offset(lipLeft, 2.5f),
-                    end = Offset(lipRight, 2.5f),
+                    color = lerp(Color.White.copy(alpha = 0.30f), borderGlow.copy(alpha = 0.72f), pressAnim),
+                    start = Offset(lipLeft, capTop + 2.2f),
+                    end = Offset(lipRight, capTop + 2.2f),
                     strokeWidth = 2.0f,
                     cap = StrokeCap.Round,
                 )
                 drawPath(
-                    path = bumperPath,
+                    path = capPath,
                     color = lerp(borderGlow.copy(alpha = 0.72f), borderGlow, pressAnim),
                     style = Stroke(
                         width = normalStrokePx + (pressedStrokePx - normalStrokePx) * pressAnim,
@@ -2960,21 +3072,80 @@ private fun ShoulderButton(
             },
         contentAlignment = Alignment.Center,
     ) {
-        if (overrideIcon != null) {
-            Icon(
-                imageVector = overrideIcon,
-                contentDescription = label,
-                tint = textColor,
-                modifier = Modifier.size(with(density) { (minOf(widthPx, heightPx) * 0.65f).toDp() }),
-            )
-        } else Text(
-            text = label,
-            color = textColor,
-            fontFamily = SpaceGrotesk,
-            fontSize = 15.5.sp,
-            fontWeight = FontWeight.ExtraBold,
-            textAlign = TextAlign.Center,
+        Box(
+            modifier = Modifier.graphicsLayer {
+                val s = 1f - 0.032f * pressAnim
+                scaleX = s
+                scaleY = s
+                translationY = skirtDepthPx * 0.80f * pressAnim
+            },
+            contentAlignment = Alignment.Center,
+        ) {
+            if (overrideIcon != null) {
+                Icon(
+                    imageVector = overrideIcon,
+                    contentDescription = label,
+                    tint = textColor,
+                    modifier = Modifier.size(with(density) { (minOf(widthPx, heightPx) * 0.65f).toDp() }),
+                )
+            } else {
+                Text(
+                    text = label,
+                    color = textColor,
+                    fontFamily = SpaceGrotesk,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    textAlign = TextAlign.Center,
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
+        }
+    }
+}
+
+private fun buildBumperPath(
+    left: Float,
+    top: Float,
+    widthPx: Float,
+    heightPx: Float,
+    isLeft: Boolean,
+): Path {
+    val outerTopR = heightPx * 0.72f
+    val innerTopR = heightPx * 0.28f
+    val bottomR = heightPx * 0.26f
+    val tl = if (isLeft) outerTopR else innerTopR
+    val tr = if (isLeft) innerTopR else outerTopR
+    return Path().apply {
+        addRoundRect(
+            RoundRect(
+                rect = Rect(left, top, left + widthPx, top + heightPx),
+                topLeft = CornerRadius(tl, tl),
+                topRight = CornerRadius(tr, tr),
+                bottomRight = CornerRadius(bottomR, bottomR),
+                bottomLeft = CornerRadius(bottomR, bottomR),
+            ),
         )
+    }
+}
+
+private fun buildDirectionalWedgePath(
+    armCenter: Offset,
+    dirX: Float,
+    dirY: Float,
+    width: Float,
+    depth: Float,
+): Path {
+    val px = -dirY
+    val py = dirX
+    val tip = Offset(armCenter.x + dirX * depth * 0.72f, armCenter.y + dirY * depth * 0.72f)
+    val baseL = Offset(armCenter.x - dirX * depth * 0.48f + px * width * 0.5f, armCenter.y - dirY * depth * 0.48f + py * width * 0.5f)
+    val baseR = Offset(armCenter.x - dirX * depth * 0.48f - px * width * 0.5f, armCenter.y - dirY * depth * 0.48f - py * width * 0.5f)
+    return Path().apply {
+        moveTo(tip.x, tip.y)
+        lineTo(baseL.x, baseL.y)
+        lineTo(baseR.x, baseR.y)
+        close()
     }
 }
 

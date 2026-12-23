@@ -121,10 +121,10 @@ fun OverlayPickerDialog(
     }
 
     val profile = when (activeTab) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> JaguarPrefs.gbOverlayState.value
-        ConsoleSystem.GBC -> JaguarPrefs.gbcOverlayState.value
-        ConsoleSystem.GBA -> JaguarPrefs.gbaOverlayState.value
-        ConsoleSystem.POKEMON_MINI -> JaguarPrefs.pmOverlayState.value
+        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> JaguarPrefs.gbOverlayState.value
+        ConsoleSystem.JAGUAR_CD -> JaguarPrefs.gbcOverlayState.value
+        ConsoleSystem.COJAG -> JaguarPrefs.gbaOverlayState.value
+        ConsoleSystem.LYNX_II -> JaguarPrefs.pmOverlayState.value
     }
 
     StormDsDialogScaffold(
