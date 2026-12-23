@@ -1543,9 +1543,9 @@ private fun SgwSelectedDetailsCard(
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     StormColorPill(
-                        text = entry.platform.label,
-                        bg = if (entry.platform == SgwPlatform.GBC) pills.purpleBg else pills.cyanBg,
-                        textColor = if (entry.platform == SgwPlatform.GBC) pills.purpleText else pills.cyanText,
+                        text = entry.platform.displayName,
+                        bg = if (entry.platform == SgwPlatform.JAGUAR_CD) pills.purpleBg else pills.cyanBg,
+                        textColor = if (entry.platform == SgwPlatform.JAGUAR_CD) pills.purpleText else pills.cyanText,
                         fontSize = 9.5.sp,
                     )
                     if (copyTarget != null) {
@@ -1998,19 +1998,19 @@ private fun SgwEmptyState(
 }
 
 private fun platformShortBadge(platform: SgwPlatform, @Suppress("UNUSED_PARAMETER") pills: StormPillPalette): Pair<String, Color> =
-    platform.label to when (platform) {
-        SgwPlatform.GB, SgwPlatform.SGB, SgwPlatform.ANALOGUE_POCKET -> Color(0xD9059669)
-        SgwPlatform.GBC -> Color(0xD97C3AED)
-        SgwPlatform.GBA -> Color(0xD90284C7)
-        SgwPlatform.POKEMON_MINI -> Color(0xD90EA5E9)
+    platform.displayName to when (platform) {
+        SgwPlatform.JAGUAR, SgwPlatform.LYNX, SgwPlatform.JAGUAR_HOMEBREW -> Color(0xD9059669)
+        SgwPlatform.JAGUAR_CD -> Color(0xD97C3AED)
+        SgwPlatform.COJAG -> Color(0xD90284C7)
+        SgwPlatform.LYNX_II -> Color(0xD90EA5E9)
     }
 
 private fun consoleSystemShortBadge(system: ConsoleSystem): Pair<String, Color> =
     system.label to when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> Color(0xD9059669)
-        ConsoleSystem.GBC -> Color(0xD97C3AED)
-        ConsoleSystem.GBA -> Color(0xD90284C7)
-        ConsoleSystem.POKEMON_MINI -> Color(0xD90EA5E9)
+        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> Color(0xD9059669)
+        ConsoleSystem.JAGUAR_CD -> Color(0xD97C3AED)
+        ConsoleSystem.COJAG -> Color(0xD90284C7)
+        ConsoleSystem.LYNX_II -> Color(0xD90EA5E9)
     }
 
 @Composable

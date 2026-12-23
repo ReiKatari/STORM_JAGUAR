@@ -17,12 +17,12 @@ namespace StormJaguar.Core.Library;
 public enum JaguarPlatformFilter
 {
     All = 0,
-    Gb = 1,
-    Gbc = 2,
-    Gba = 3,
+    Jaguar = 1,
+    JaguarCd = 2,
+    Cojag = 3,
     Favorites = 4,
-    Sgb = 5,
-    AnaloguePocket = 6,
+    Lynx = 5,
+    JaguarHomebrew = 6,
 }
 
 public enum JaguarSortMode
@@ -591,11 +591,11 @@ public sealed partial class JaguarRomLibrary
 
         q = filter switch
         {
-            JaguarPlatformFilter.Gb => q.Where(r => StormPlatform.Jaguar.MatchesLinkedGroup(r.Platform)),
-            JaguarPlatformFilter.Sgb => q.Where(r => r.Platform == StormPlatform.Lynx || r.HardwareFlags.HasFlag(StormHwFlags.JaguarCd)),
-            JaguarPlatformFilter.AnaloguePocket => q.Where(r => StormPlatform.JaguarHomebrew.MatchesLinkedGroup(r.Platform)),
-            JaguarPlatformFilter.Gbc => q.Where(r => r.Platform == StormPlatform.JaguarCd),
-            JaguarPlatformFilter.Gba => q.Where(r => r.Platform == StormPlatform.Cojag),
+            JaguarPlatformFilter.Jaguar => q.Where(r => StormPlatform.Jaguar.MatchesLinkedGroup(r.Platform)),
+            JaguarPlatformFilter.Lynx => q.Where(r => r.Platform == StormPlatform.Lynx || r.HardwareFlags.HasFlag(StormHwFlags.JaguarCd)),
+            JaguarPlatformFilter.JaguarHomebrew => q.Where(r => StormPlatform.JaguarHomebrew.MatchesLinkedGroup(r.Platform)),
+            JaguarPlatformFilter.JaguarCd => q.Where(r => r.Platform == StormPlatform.JaguarCd),
+            JaguarPlatformFilter.Cojag => q.Where(r => r.Platform == StormPlatform.Cojag),
             JaguarPlatformFilter.Favorites => q.Where(r => r.IsFavorite),
             _ => q,
         };

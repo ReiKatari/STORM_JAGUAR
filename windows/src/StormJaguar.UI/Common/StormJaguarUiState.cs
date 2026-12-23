@@ -538,11 +538,11 @@ public sealed class StormJaguarUiState
                 if (localKeys.Contains($"{c.Platform}|{c.GetCleanTitleBeforeYear().ToLowerInvariant()}")) return false;
                 bool matchPlat = ActiveFilter switch
                 {
-                    JaguarPlatformFilter.Gb => StormPlatform.Jaguar.MatchesLinkedGroup(c.Platform),
-                    JaguarPlatformFilter.Sgb => c.Platform == StormPlatform.Lynx || c.HardwareFlags.HasFlag(StormHwFlags.JaguarCd),
-                    JaguarPlatformFilter.AnaloguePocket => StormPlatform.JaguarHomebrew.MatchesLinkedGroup(c.Platform),
-                    JaguarPlatformFilter.Gbc => c.Platform == StormPlatform.JaguarCd,
-                    JaguarPlatformFilter.Gba => c.Platform == StormPlatform.Cojag,
+                    JaguarPlatformFilter.Jaguar => StormPlatform.Jaguar.MatchesLinkedGroup(c.Platform),
+                    JaguarPlatformFilter.Lynx => c.Platform == StormPlatform.Lynx || c.HardwareFlags.HasFlag(StormHwFlags.JaguarCd),
+                    JaguarPlatformFilter.JaguarHomebrew => StormPlatform.JaguarHomebrew.MatchesLinkedGroup(c.Platform),
+                    JaguarPlatformFilter.JaguarCd => c.Platform == StormPlatform.JaguarCd,
+                    JaguarPlatformFilter.Cojag => c.Platform == StormPlatform.Cojag,
                     JaguarPlatformFilter.Favorites => false,
                     _ => true,
                 };

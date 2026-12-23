@@ -138,7 +138,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
 
     private var nativeHandle: Long = 0L
     private var romEntry: RomEntry? = null
-    private var activeSystem: ConsoleSystem = ConsoleSystem.GBA
+    private var activeSystem: ConsoleSystem = ConsoleSystem.JAGUAR
     private var glView: GLSurfaceView? = null
     private var vkView: SurfaceView? = null
     private var shaderSource: String = ""
@@ -304,13 +304,13 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
         }
         activeSystem = rom.consoleSystem
         videoWidthState.intValue = when (activeSystem) {
-            ConsoleSystem.GBA -> 240
-            ConsoleSystem.POKEMON_MINI -> 96
+            ConsoleSystem.COJAG -> 240
+            ConsoleSystem.LYNX_II -> 96
             else -> 160
         }
         videoHeightState.intValue = when (activeSystem) {
-            ConsoleSystem.GBA -> 160
-            ConsoleSystem.POKEMON_MINI -> 64
+            ConsoleSystem.COJAG -> 160
+            ConsoleSystem.LYNX_II -> 64
             else -> 144
         }
 
@@ -355,32 +355,32 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
 
         setContent {
             val initOverlayForTheme = when (activeSystem) {
-                ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> JaguarPrefs.gbOverlayState.value
-                ConsoleSystem.GBC -> JaguarPrefs.gbcOverlayState.value
-                ConsoleSystem.GBA -> JaguarPrefs.gbaOverlayState.value
-                ConsoleSystem.POKEMON_MINI -> JaguarPrefs.pmOverlayState.value
+                ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> JaguarPrefs.gbOverlayState.value
+                ConsoleSystem.JAGUAR_CD -> JaguarPrefs.gbcOverlayState.value
+                ConsoleSystem.COJAG -> JaguarPrefs.gbaOverlayState.value
+                ConsoleSystem.LYNX_II -> JaguarPrefs.pmOverlayState.value
             }
             val systemThemeOverride = remember(initOverlayForTheme.uiThemeKey) {
                 initOverlayForTheme.uiThemeKey.takeIf { it.isNotBlank() }?.let { Theme.fromPreference(it) }
             }
             StormWatermelonTheme(themeOverride = systemThemeOverride) {
                 val skinKey = when (activeSystem) {
-                    ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> JaguarPrefs.gbSkinState.value
-                    ConsoleSystem.GBC -> JaguarPrefs.gbcSkinState.value
-                    ConsoleSystem.GBA -> JaguarPrefs.gbaSkinState.value
-                    ConsoleSystem.POKEMON_MINI -> JaguarPrefs.pmSkinState.value
+                    ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> JaguarPrefs.gbSkinState.value
+                    ConsoleSystem.JAGUAR_CD -> JaguarPrefs.gbcSkinState.value
+                    ConsoleSystem.COJAG -> JaguarPrefs.gbaSkinState.value
+                    ConsoleSystem.LYNX_II -> JaguarPrefs.pmSkinState.value
                 }
                 val skinDim = when (activeSystem) {
-                    ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> JaguarPrefs.gbSkinDimmingState.intValue
-                    ConsoleSystem.GBC -> JaguarPrefs.gbcSkinDimmingState.intValue
-                    ConsoleSystem.GBA -> JaguarPrefs.gbaSkinDimmingState.intValue
-                    ConsoleSystem.POKEMON_MINI -> JaguarPrefs.pmSkinDimmingState.intValue
+                    ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> JaguarPrefs.gbSkinDimmingState.intValue
+                    ConsoleSystem.JAGUAR_CD -> JaguarPrefs.gbcSkinDimmingState.intValue
+                    ConsoleSystem.COJAG -> JaguarPrefs.gbaSkinDimmingState.intValue
+                    ConsoleSystem.LYNX_II -> JaguarPrefs.pmSkinDimmingState.intValue
                 }
                 val overlayProfile = when (activeSystem) {
-                    ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> JaguarPrefs.gbOverlayState.value
-                    ConsoleSystem.GBC -> JaguarPrefs.gbcOverlayState.value
-                    ConsoleSystem.GBA -> JaguarPrefs.gbaOverlayState.value
-                    ConsoleSystem.POKEMON_MINI -> JaguarPrefs.pmOverlayState.value
+                    ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> JaguarPrefs.gbOverlayState.value
+                    ConsoleSystem.JAGUAR_CD -> JaguarPrefs.gbcOverlayState.value
+                    ConsoleSystem.COJAG -> JaguarPrefs.gbaOverlayState.value
+                    ConsoleSystem.LYNX_II -> JaguarPrefs.pmOverlayState.value
                 }
                 val coreCfg = JaguarPrefs.coreConfigState.value
                 val autoSkinBezel = JaguarPrefs.autoSkinBezelOrientationState.value
@@ -743,7 +743,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
                             },
                             onOpenMultiplayer = { showMultiplayerState.value = true },
                             onOpenRaAccount = { showRaAccountState.value = true },
-                            onTriggerShake = if (activeSystem == ConsoleSystem.POKEMON_MINI) {
+                            onTriggerShake = if (activeSystem == ConsoleSystem.LYNX_II) {
                                 {
                                     sensorKeyMask.updateAndGet { it or NativeCore.KEY_SHAKE }
                                     pushCombinedKeys()
@@ -2079,7 +2079,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
             mgr.registerListener(this, rotSensor, SensorManager.SENSOR_DELAY_GAME)
         }
 
-        if (romSupportsTilt || activeSystem == ConsoleSystem.POKEMON_MINI || (wantDepthParallax && !depthUsesRotationVector)) {
+        if (romSupportsTilt || activeSystem == ConsoleSystem.LYNX_II || (wantDepthParallax && !depthUsesRotationVector)) {
             mgr.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
                 mgr.registerListener(this, it, SensorManager.SENSOR_DELAY_GAME)
             }
@@ -2309,7 +2309,7 @@ class EmulatorActivity : AppCompatActivity(), SensorEventListener {
                     val ty = (event.values[1] / 9.81f).coerceIn(-2f, 2f)
                     NativeCore.nativeSetTilt(nativeHandle, tx, ty)
                 }
-                if (activeSystem == ConsoleSystem.POKEMON_MINI && !isPaused.get()) {
+                if (activeSystem == ConsoleSystem.LYNX_II && !isPaused.get()) {
                     val ax = event.values[0]
                     val ay = event.values[1]
                     val az = event.values[2]

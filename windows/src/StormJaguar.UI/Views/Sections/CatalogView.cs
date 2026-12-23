@@ -28,12 +28,12 @@ public sealed class CatalogView : Grid
     private enum CatalogFilterKind
     {
         All = 0,
-        Gb = 1,
-        Sgb = 4,
-        AnaloguePocket = 5,
-        Gbc = 2,
-        Gba = 3,
-        PokemonMini = 6,
+        Jaguar = 1,
+        Lynx = 4,
+        JaguarHomebrew = 5,
+        JaguarCd = 2,
+        Cojag = 3,
+        LynxII = 6,
         Translations = 7,
         Updates = 8,
     }
@@ -543,14 +543,14 @@ public sealed class CatalogView : Grid
         var items = new List<BitmapHelper.IconDropdownItem>
         {
             new((int)CatalogFilterKind.All, JaguarLoc.T("FilterAllPlatforms"), "ic_plat_all"),
-            new((int)CatalogFilterKind.Gb, StormPlatform.Jaguar.GetDisplayName(), "ic_plat_jaguar"),
-            new((int)CatalogFilterKind.Sgb, StormPlatform.Lynx.GetDisplayName(), "ic_plat_lynx"),
-            new((int)CatalogFilterKind.AnaloguePocket, StormPlatform.JaguarHomebrew.GetDisplayName(), "ic_plat_jaguar_proto"),
-            new((int)CatalogFilterKind.Gbc, StormPlatform.JaguarCd.GetDisplayName(), "ic_plat_jaguar_cd"),
-            new((int)CatalogFilterKind.Gba, StormPlatform.Cojag.GetDisplayName(), "ic_plat_cojag"),
-            new((int)CatalogFilterKind.PokemonMini, StormPlatform.LynxII.GetDisplayName(), "ic_plat_lynx2"),
+            new((int)CatalogFilterKind.Jaguar, StormPlatform.Jaguar.GetDisplayName(), "ic_plat_jaguar"),
+            new((int)CatalogFilterKind.Lynx, StormPlatform.Lynx.GetDisplayName(), "ic_plat_lynx"),
+            new((int)CatalogFilterKind.JaguarHomebrew, StormPlatform.JaguarHomebrew.GetDisplayName(), "ic_plat_jaguar_proto"),
+            new((int)CatalogFilterKind.JaguarCd, StormPlatform.JaguarCd.GetDisplayName(), "ic_plat_jaguar_cd"),
+            new((int)CatalogFilterKind.Cojag, StormPlatform.Cojag.GetDisplayName(), "ic_plat_cojag"),
+            new((int)CatalogFilterKind.LynxII, StormPlatform.LynxII.GetDisplayName(), "ic_plat_lynx2"),
         };
-        int curKey = _activeFilter is CatalogFilterKind.Gb or CatalogFilterKind.Sgb or CatalogFilterKind.AnaloguePocket or CatalogFilterKind.Gbc or CatalogFilterKind.Gba or CatalogFilterKind.PokemonMini
+        int curKey = _activeFilter is CatalogFilterKind.Jaguar or CatalogFilterKind.Lynx or CatalogFilterKind.JaguarHomebrew or CatalogFilterKind.JaguarCd or CatalogFilterKind.Cojag or CatalogFilterKind.LynxII
             ? (int)_activeFilter
             : (int)CatalogFilterKind.All;
         var combo = BitmapHelper.CreateIconDropdown(items, curKey, key =>
@@ -584,12 +584,12 @@ public sealed class CatalogView : Grid
             label.Text = kind switch
             {
                 CatalogFilterKind.All => $"{JaguarLoc.T("CatalogFilterAll")} ({allCount})",
-                CatalogFilterKind.Gb => $"Atari Jaguar ({gbCount})",
-                CatalogFilterKind.Sgb => $"Atari Cojag ({sgbCount})",
-                CatalogFilterKind.AnaloguePocket => $"Atari Cojag ({pocketCount})",
-                CatalogFilterKind.Gbc => $"Atari Jaguar CD ({gbcCount})",
-                CatalogFilterKind.Gba => $"Atari Lynx ({gbaCount})",
-                CatalogFilterKind.PokemonMini => $"Atari Lynx II ({pmCount})",
+                CatalogFilterKind.Jaguar => $"Atari Jaguar ({gbCount})",
+                CatalogFilterKind.Lynx => $"Atari Cojag ({sgbCount})",
+                CatalogFilterKind.JaguarHomebrew => $"Atari Cojag ({pocketCount})",
+                CatalogFilterKind.JaguarCd => $"Atari Jaguar CD ({gbcCount})",
+                CatalogFilterKind.Cojag => $"Atari Lynx ({gbaCount})",
+                CatalogFilterKind.LynxII => $"Atari Lynx II ({pmCount})",
                 CatalogFilterKind.Translations => $"{JaguarLoc.T("CatalogFilterTranslations")} ({transCount})",
                 CatalogFilterKind.Updates => string.Format(CultureInfo.InvariantCulture, JaguarLoc.T("CatalogFilterUpdatesFmt"), updateCount),
                 _ => label.Text
@@ -627,12 +627,12 @@ public sealed class CatalogView : Grid
         IEnumerable<SgwCatalogGame> filtered = _activeFilter switch
         {
             CatalogFilterKind.All => allGames,
-            CatalogFilterKind.Gb => allGames.Where(g => StormPlatform.Jaguar.MatchesLinkedGroup(g.Platform)),
-            CatalogFilterKind.Sgb => allGames.Where(g => StormPlatform.Lynx.MatchesLinkedGroup(g.Platform)),
-            CatalogFilterKind.AnaloguePocket => allGames.Where(g => StormPlatform.JaguarHomebrew.MatchesLinkedGroup(g.Platform)),
-            CatalogFilterKind.Gbc => allGames.Where(g => g.Platform == StormPlatform.JaguarCd),
-            CatalogFilterKind.Gba => allGames.Where(g => g.Platform == StormPlatform.Cojag),
-            CatalogFilterKind.PokemonMini => allGames.Where(g => g.Platform == StormPlatform.LynxII),
+            CatalogFilterKind.Jaguar => allGames.Where(g => StormPlatform.Jaguar.MatchesLinkedGroup(g.Platform)),
+            CatalogFilterKind.Lynx => allGames.Where(g => StormPlatform.Lynx.MatchesLinkedGroup(g.Platform)),
+            CatalogFilterKind.JaguarHomebrew => allGames.Where(g => StormPlatform.JaguarHomebrew.MatchesLinkedGroup(g.Platform)),
+            CatalogFilterKind.JaguarCd => allGames.Where(g => g.Platform == StormPlatform.JaguarCd),
+            CatalogFilterKind.Cojag => allGames.Where(g => g.Platform == StormPlatform.Cojag),
+            CatalogFilterKind.LynxII => allGames.Where(g => g.Platform == StormPlatform.LynxII),
             CatalogFilterKind.Translations => allGames.Where(g => g.IsTranslationRelease || g.HasTranslation || g.IsRussianTranslation),
             CatalogFilterKind.Updates => updatesList.GroupBy(u => $"{u.RemoteGame.Platform}|{u.RemoteGame.GameId}|{u.RemoteGame.IsTranslationRelease}|{u.RemoteGame.TranslationReleaseId}").Select(g => g.First().RemoteGame),
             _ => allGames

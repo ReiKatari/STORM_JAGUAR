@@ -431,10 +431,10 @@ object RomFileReplacementManager {
     }
 
     private fun defaultExtFor(platform: SgwPlatform): String = when (platform) {
-        SgwPlatform.GB, SgwPlatform.ANALOGUE_POCKET, SgwPlatform.GBA -> "j64"
-        SgwPlatform.GBC -> "chd"
-        SgwPlatform.GBA -> "j64"
-        SgwPlatform.SGB, SgwPlatform.POKEMON_MINI -> "lnx"
+        SgwPlatform.JAGUAR, SgwPlatform.JAGUAR_HOMEBREW, SgwPlatform.COJAG -> "j64"
+        SgwPlatform.JAGUAR_CD -> "chd"
+        SgwPlatform.COJAG -> "j64"
+        SgwPlatform.LYNX, SgwPlatform.LYNX_II -> "lnx"
     }
 
     private fun sanitizeArchiveRomEntryName(rawEntryName: String): String? {

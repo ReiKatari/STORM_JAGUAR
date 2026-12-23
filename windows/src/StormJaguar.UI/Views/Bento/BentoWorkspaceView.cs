@@ -26,12 +26,12 @@ public class BentoWorkspaceView : Grid
     private enum WorkspaceFilterKind
     {
         All = 0,
-        Gb = 1,
-        Gbc = 2,
-        Gba = 3,
+        Jaguar = 1,
+        JaguarCd = 2,
+        Cojag = 3,
         Mini = 4,
-        Sgb = 5,
-        AnaloguePocket = 6,
+        Lynx = 5,
+        JaguarHomebrew = 6,
         Favorites = 7,
         RusTranslations = 8,
         WithAchievements = 9,
@@ -327,14 +327,14 @@ public class BentoWorkspaceView : Grid
         var items = new List<BitmapHelper.IconDropdownItem>
         {
             new((int)WorkspaceFilterKind.All, JaguarLoc.T("FilterAllPlatforms"), "ic_plat_all"),
-            new((int)WorkspaceFilterKind.Gb, StormPlatform.Jaguar.GetDisplayName(), "ic_plat_jaguar"),
-            new((int)WorkspaceFilterKind.Sgb, StormPlatform.Lynx.GetDisplayName(), "ic_plat_lynx"),
-            new((int)WorkspaceFilterKind.AnaloguePocket, StormPlatform.JaguarHomebrew.GetDisplayName(), "ic_plat_jaguar_proto"),
-            new((int)WorkspaceFilterKind.Gbc, StormPlatform.JaguarCd.GetDisplayName(), "ic_plat_jaguar_cd"),
-            new((int)WorkspaceFilterKind.Gba, StormPlatform.Cojag.GetDisplayName(), "ic_plat_cojag"),
+            new((int)WorkspaceFilterKind.Jaguar, StormPlatform.Jaguar.GetDisplayName(), "ic_plat_jaguar"),
+            new((int)WorkspaceFilterKind.Lynx, StormPlatform.Lynx.GetDisplayName(), "ic_plat_lynx"),
+            new((int)WorkspaceFilterKind.JaguarHomebrew, StormPlatform.JaguarHomebrew.GetDisplayName(), "ic_plat_jaguar_proto"),
+            new((int)WorkspaceFilterKind.JaguarCd, StormPlatform.JaguarCd.GetDisplayName(), "ic_plat_jaguar_cd"),
+            new((int)WorkspaceFilterKind.Cojag, StormPlatform.Cojag.GetDisplayName(), "ic_plat_cojag"),
             new((int)WorkspaceFilterKind.Mini, StormPlatform.LynxII.GetDisplayName(), "ic_plat_lynx2"),
         };
-        int curKey = _activeWorkspaceFilter is WorkspaceFilterKind.Gb or WorkspaceFilterKind.Sgb or WorkspaceFilterKind.AnaloguePocket or WorkspaceFilterKind.Gbc or WorkspaceFilterKind.Gba or WorkspaceFilterKind.Mini
+        int curKey = _activeWorkspaceFilter is WorkspaceFilterKind.Jaguar or WorkspaceFilterKind.Lynx or WorkspaceFilterKind.JaguarHomebrew or WorkspaceFilterKind.JaguarCd or WorkspaceFilterKind.Cojag or WorkspaceFilterKind.Mini
             ? (int)_activeWorkspaceFilter
             : (int)WorkspaceFilterKind.All;
         var combo = BitmapHelper.CreateIconDropdown(items, curKey, key =>
@@ -343,11 +343,11 @@ public class BentoWorkspaceView : Grid
             _activeWorkspaceFilter = wf;
             var coreFilter = wf switch
             {
-                WorkspaceFilterKind.Gb => JaguarPlatformFilter.Gb,
-                WorkspaceFilterKind.Sgb => JaguarPlatformFilter.Sgb,
-                WorkspaceFilterKind.AnaloguePocket => JaguarPlatformFilter.AnaloguePocket,
-                WorkspaceFilterKind.Gbc => JaguarPlatformFilter.Gbc,
-                WorkspaceFilterKind.Gba => JaguarPlatformFilter.Gba,
+                WorkspaceFilterKind.Jaguar => JaguarPlatformFilter.Jaguar,
+                WorkspaceFilterKind.Lynx => JaguarPlatformFilter.Lynx,
+                WorkspaceFilterKind.JaguarHomebrew => JaguarPlatformFilter.JaguarHomebrew,
+                WorkspaceFilterKind.JaguarCd => JaguarPlatformFilter.JaguarCd,
+                WorkspaceFilterKind.Cojag => JaguarPlatformFilter.Cojag,
                 _ => JaguarPlatformFilter.All,
             };
             StormJaguarUiState.Instance.SetFilter(coreFilter);
@@ -362,7 +362,7 @@ public class BentoWorkspaceView : Grid
         var list = StormJaguarUiState.Instance.GetFilteredRoms();
         return _activeWorkspaceFilter switch
         {
-            WorkspaceFilterKind.Sgb => list.Where(r => r.Platform == StormPlatform.Lynx || r.HardwareFlags.HasFlag(StormHwFlags.JaguarCd)).ToList(),
+            WorkspaceFilterKind.Lynx => list.Where(r => r.Platform == StormPlatform.Lynx || r.HardwareFlags.HasFlag(StormHwFlags.JaguarCd)).ToList(),
             WorkspaceFilterKind.Mini => list.Where(r => r.Platform == StormPlatform.LynxII).ToList(),
             WorkspaceFilterKind.RusTranslations => list.Where(r => StormJaguar.Core.Subsystems.SgwCatalogService.HasRussianTranslationMarker(r)).ToList(),
             WorkspaceFilterKind.WithAchievements => list.Where(r => !string.IsNullOrWhiteSpace(r.RaHash)).ToList(),
@@ -428,9 +428,9 @@ public class BentoWorkspaceView : Grid
             _activeWorkspaceFilter = filter;
             var coreFilter = filter switch
             {
-                WorkspaceFilterKind.Gb => JaguarPlatformFilter.Gb,
-                WorkspaceFilterKind.Gbc => JaguarPlatformFilter.Gbc,
-                WorkspaceFilterKind.Gba => JaguarPlatformFilter.Gba,
+                WorkspaceFilterKind.Jaguar => JaguarPlatformFilter.Jaguar,
+                WorkspaceFilterKind.JaguarCd => JaguarPlatformFilter.JaguarCd,
+                WorkspaceFilterKind.Cojag => JaguarPlatformFilter.Cojag,
                 WorkspaceFilterKind.Favorites => JaguarPlatformFilter.Favorites,
                 _ => JaguarPlatformFilter.All,
             };

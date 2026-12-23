@@ -4,16 +4,17 @@ import kotlinx.serialization.Serializable
 import ru.stormgames.jaguar.NativeCore
 
 enum class ConsoleSystem(
+    val id: Int,
     val label: String,
     val fullName: String,
     val linkedGroup: String,
 ) {
-    GB("Atari Jaguar", "Atari Jaguar", "jaguar_family"),
-    SGB("Atari Lynx", "Atari Lynx", "lynx"),
-    ANALOGUE_POCKET("Atari Jaguar Homebrew", "Atari Jaguar Homebrew", "jaguar_family"),
-    GBC("Atari Jaguar CD", "Atari Jaguar CD", "jaguar_cd"),
-    GBA("Atari Cojag", "Atari Cojag", "cojag"),
-    POKEMON_MINI("Atari Lynx II", "Atari Lynx II", "lynx");
+    JAGUAR(1, "Atari Jaguar", "Atari Jaguar", "jaguar_family"),
+    LYNX(4, "Atari Lynx", "Atari Lynx", "lynx"),
+    JAGUAR_HOMEBREW(6, "Atari Jaguar Homebrew", "Atari Jaguar Homebrew", "jaguar_family"),
+    JAGUAR_CD(2, "Atari Jaguar CD", "Atari Jaguar CD", "jaguar_cd"),
+    COJAG(3, "Atari Cojag", "Atari Cojag", "cojag"),
+    LYNX_II(5, "Atari Lynx II", "Atari Lynx II", "lynx");
 
     val isArcadeSystem: Boolean
         get() = false
@@ -31,13 +32,25 @@ enum class ConsoleSystem(
         this == other || linkedGroup == other.linkedGroup
 
     companion object {
-        fun fromPlatform(platform: Int): ConsoleSystem = when (platform) {
-            NativeCore.PLATFORM_SGB -> SGB
-            NativeCore.PLATFORM_ANALOGUE_POCKET -> ANALOGUE_POCKET
-            NativeCore.PLATFORM_GBC -> GBC
-            NativeCore.PLATFORM_GBA -> GBA
-            NativeCore.PLATFORM_POKEMON_MINI -> POKEMON_MINI
-            else -> GB
+        fun fromPlatform(platform: Int): ConsoleSystem =
+            entries.firstOrNull { it.id == platform } ?: JAGUAR
+
+        fun fromString(raw: String?): ConsoleSystem {
+            val k = raw?.trim()?.uppercase().orEmpty()
+            if (k.isEmpty()) return JAGUAR
+            entries.firstOrNull { it.name == k }?.let { return it }
+            k.toIntOrNull()?.let { idVal ->
+                entries.firstOrNull { it.id == idVal }?.let { return it }
+            }
+            return when (k) {
+                "GB", "ATARI_JAGUAR" -> JAGUAR
+                "SGB", "ATARI_LYNX" -> LYNX
+                "ANALOGUE_POCKET" -> JAGUAR_HOMEBREW
+                "GBC", "ATARI_JAGUAR_CD" -> JAGUAR_CD
+                "GBA", "ATARI_COJAG" -> COJAG
+                "POKEMON_MINI" -> LYNX_II
+                else -> JAGUAR
+            }
         }
     }
 }
@@ -48,23 +61,23 @@ enum class RomFilter {
     RECENTLY_PLAYED,
     UNPLAYED,
     HAS_SAVES,
-    GB,
-    SGB,
-    ANALOGUE_POCKET,
-    GBC,
-    GBA,
-    POKEMON_MINI,
+    JAGUAR,
+    LYNX,
+    JAGUAR_HOMEBREW,
+    JAGUAR_CD,
+    COJAG,
+    LYNX_II,
     RUS_TRANSLATIONS,
     RETRO_ACHIEVEMENTS;
 
     val targetSystem: ConsoleSystem?
         get() = when (this) {
-            GB -> ConsoleSystem.GB
-            SGB -> ConsoleSystem.SGB
-            ANALOGUE_POCKET -> ConsoleSystem.ANALOGUE_POCKET
-            GBC -> ConsoleSystem.GBC
-            GBA -> ConsoleSystem.GBA
-            POKEMON_MINI -> ConsoleSystem.POKEMON_MINI
+            JAGUAR -> ConsoleSystem.JAGUAR
+            LYNX -> ConsoleSystem.LYNX
+            JAGUAR_HOMEBREW -> ConsoleSystem.JAGUAR_HOMEBREW
+            JAGUAR_CD -> ConsoleSystem.JAGUAR_CD
+            COJAG -> ConsoleSystem.COJAG
+            LYNX_II -> ConsoleSystem.LYNX_II
             else -> null
         }
 
@@ -74,6 +87,23 @@ enum class RomFilter {
     fun matchesPlatform(platform: Int): Boolean {
         val group = linkedGroup ?: return true
         return ConsoleSystem.fromPlatform(platform).linkedGroup == group
+    }
+
+    companion object {
+        fun fromString(raw: String?): RomFilter {
+            val k = raw?.trim()?.uppercase().orEmpty()
+            if (k.isEmpty()) return ALL
+            entries.firstOrNull { it.name == k }?.let { return it }
+            return when (k) {
+                "GB" -> JAGUAR
+                "SGB" -> LYNX
+                "ANALOGUE_POCKET" -> JAGUAR_HOMEBREW
+                "GBC" -> JAGUAR_CD
+                "GBA" -> COJAG
+                "POKEMON_MINI" -> LYNX_II
+                else -> ALL
+            }
+        }
     }
 }
 

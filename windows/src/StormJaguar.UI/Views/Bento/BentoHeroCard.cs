@@ -269,10 +269,10 @@ public class BentoHeroCard : AuroraGlassCard
         {
             if (s.ShowPlatformBadge)
             {
-                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("GB", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Jaguar), true));
-                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("GBC", BentoRomCard.GetPlatformBadgeColor(StormPlatform.JaguarCd), true));
-                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("GBA", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Cojag), true));
-                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("MINI", BentoRomCard.GetPlatformBadgeColor(StormPlatform.LynxII), true));
+                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("JAG", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Jaguar), true));
+                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("JCD", BentoRomCard.GetPlatformBadgeColor(StormPlatform.JaguarCd), true));
+                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("COJAG", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Cojag), true));
+                _badgesRow.Children.Add(BentoRomCard.CreateTagBadge("LYNX", BentoRomCard.GetPlatformBadgeColor(StormPlatform.Lynx), true));
             }
             _badgesRow.IsVisible = _badgesRow.Children.Count > 0;
             _titleText.Text = JaguarLoc.Format("HeroReadyBannerFmt", JaguarLoc.AppVersion);

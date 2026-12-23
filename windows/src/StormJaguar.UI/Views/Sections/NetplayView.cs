@@ -46,7 +46,6 @@ public class NetplayView : ScrollViewer
         "MpModeIrHost",
         "MpModeIrClient",
         "MpModeDolphin",
-        "MpModePrinter",
         "MpModeLoopback"
     ];
 

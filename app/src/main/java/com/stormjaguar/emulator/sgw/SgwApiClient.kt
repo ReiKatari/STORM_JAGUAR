@@ -352,12 +352,12 @@ object SgwApiClient {
                     val name = obj.optCleanString("name")
                     if (id <= 0 || name.isBlank()) continue
                     when (name) {
-                        "Nintendo Game Boy" -> { resolvedPlatformIds[SgwPlatform.GB] = id; resolvedIdToPlatform[id] = SgwPlatform.GB }
-                        "Super Game Boy" -> { resolvedPlatformIds[SgwPlatform.SGB] = id; resolvedIdToPlatform[id] = SgwPlatform.SGB }
-                        "Analogue Pocket" -> { resolvedPlatformIds[SgwPlatform.ANALOGUE_POCKET] = id; resolvedIdToPlatform[id] = SgwPlatform.ANALOGUE_POCKET }
-                        "Nintendo Game Boy Color" -> { resolvedPlatformIds[SgwPlatform.GBC] = id; resolvedIdToPlatform[id] = SgwPlatform.GBC }
-                        "Nintendo Game Boy Advance" -> { resolvedPlatformIds[SgwPlatform.GBA] = id; resolvedIdToPlatform[id] = SgwPlatform.GBA }
-                        "Nintendo Pokemon Mini" -> { resolvedPlatformIds[SgwPlatform.POKEMON_MINI] = id; resolvedIdToPlatform[id] = SgwPlatform.POKEMON_MINI }
+                        "Atari Jaguar" -> { resolvedPlatformIds[SgwPlatform.JAGUAR] = id; resolvedIdToPlatform[id] = SgwPlatform.JAGUAR }
+                        "Atari Lynx" -> { resolvedPlatformIds[SgwPlatform.LYNX] = id; resolvedIdToPlatform[id] = SgwPlatform.LYNX }
+                        "Atari Jaguar Homebrew", "Atari Jaguar Proto" -> { resolvedPlatformIds[SgwPlatform.JAGUAR_HOMEBREW] = id; resolvedIdToPlatform[id] = SgwPlatform.JAGUAR_HOMEBREW }
+                        "Atari Jaguar CD" -> { resolvedPlatformIds[SgwPlatform.JAGUAR_CD] = id; resolvedIdToPlatform[id] = SgwPlatform.JAGUAR_CD }
+                        "Atari Cojag" -> { resolvedPlatformIds[SgwPlatform.COJAG] = id; resolvedIdToPlatform[id] = SgwPlatform.COJAG }
+                        "Atari Lynx II" -> { resolvedPlatformIds[SgwPlatform.LYNX_II] = id; resolvedIdToPlatform[id] = SgwPlatform.LYNX_II }
                     }
                 }
             }
@@ -1080,10 +1080,10 @@ object SgwApiClient {
         }
         val safeBase = entry.title.replace(Regex("""[\\/:*?"<>|]"""), "_").trim().ifBlank { "game_${entry.id}" }
         val ext = when (entry.platform) {
-            SgwPlatform.GB, SgwPlatform.SGB, SgwPlatform.ANALOGUE_POCKET -> "gb"
-            SgwPlatform.GBC -> "gbc"
-            SgwPlatform.GBA -> "gba"
-            SgwPlatform.POKEMON_MINI -> "min"
+            SgwPlatform.JAGUAR, SgwPlatform.LYNX, SgwPlatform.JAGUAR_HOMEBREW -> "gb"
+            SgwPlatform.JAGUAR_CD -> "gbc"
+            SgwPlatform.COJAG -> "gba"
+            SgwPlatform.LYNX_II -> "min"
         }
         return "$safeBase.$ext"
     }

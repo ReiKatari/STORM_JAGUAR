@@ -8,55 +8,54 @@ import ru.stormgames.jaguar.NativeCore
 
 enum class SgwPlatform(
     val platformId: Int,
-    val label: String,
+    val displayName: String,
     val linkedGroup: String,
     val queryApi: Boolean = true,
 ) {
-    GB(45, "Atari Jaguar", "atari_jaguar_lynx_family"),
-    SGB(408, "Atari Cojag", "atari_jaguar_lynx_family"),
-    ANALOGUE_POCKET(0, "Atari Jaguar Proto", "atari_jaguar_lynx_family", queryApi = false),
-    GBC(68, "Atari Jaguar CD", "atari_jaguar_lynx_family"),
-    GBA(46, "Atari Lynx", "atari_jaguar_lynx_family"),
-    POKEMON_MINI(0, "Atari Lynx II", "atari_jaguar_lynx_family", queryApi = false);
+    JAGUAR(45, "Atari Jaguar", "atari_jaguar_lynx_family"),
+    LYNX(46, "Atari Lynx", "atari_jaguar_lynx_family"),
+    JAGUAR_HOMEBREW(0, "Atari Jaguar Homebrew", "atari_jaguar_lynx_family", queryApi = false),
+    JAGUAR_CD(68, "Atari Jaguar CD", "atari_jaguar_lynx_family"),
+    COJAG(408, "Atari Cojag", "atari_jaguar_lynx_family"),
+    LYNX_II(0, "Atari Lynx II", "atari_jaguar_lynx_family", queryApi = false);
 
     fun toConsoleSystem(): ConsoleSystem = when (this) {
-        GB -> ConsoleSystem.GB
-        SGB -> ConsoleSystem.SGB
-        ANALOGUE_POCKET -> ConsoleSystem.ANALOGUE_POCKET
-        GBC -> ConsoleSystem.GBC
-        GBA -> ConsoleSystem.GBA
-        POKEMON_MINI -> ConsoleSystem.POKEMON_MINI
+        JAGUAR -> ConsoleSystem.JAGUAR
+        LYNX -> ConsoleSystem.LYNX
+        JAGUAR_HOMEBREW -> ConsoleSystem.JAGUAR_HOMEBREW
+        JAGUAR_CD -> ConsoleSystem.JAGUAR_CD
+        COJAG -> ConsoleSystem.COJAG
+        LYNX_II -> ConsoleSystem.LYNX_II
     }
 
-    fun matchesFilter(entry: SgwGameEntry): Boolean =
-        entry.platform == this || entry.platform.linkedGroup == linkedGroup
+    val sgwId: Int get() = platformId
 
     fun matchesPlatform(other: SgwPlatform): Boolean =
-        other == this || other.linkedGroup == linkedGroup
+        this == other || linkedGroup == other.linkedGroup
 
     companion object {
         fun matchesFilter(filterPlatform: SgwPlatform?, entry: SgwGameEntry): Boolean =
-            filterPlatform == null || filterPlatform.matchesFilter(entry)
+            filterPlatform == null || entry.platform.matchesPlatform(filterPlatform)
 
         fun fromPlatformId(id: Int): SgwPlatform? =
-            if (id <= 0) null else entries.firstOrNull { it.platformId == id }
+            entries.firstOrNull { it.platformId == id }
 
         fun fromConsoleSystem(system: ConsoleSystem): SgwPlatform = when (system) {
-            ConsoleSystem.GB -> GB
-            ConsoleSystem.SGB -> SGB
-            ConsoleSystem.ANALOGUE_POCKET -> ANALOGUE_POCKET
-            ConsoleSystem.GBC -> GBC
-            ConsoleSystem.GBA -> GBA
-            ConsoleSystem.POKEMON_MINI -> POKEMON_MINI
+            ConsoleSystem.JAGUAR -> JAGUAR
+            ConsoleSystem.LYNX -> LYNX
+            ConsoleSystem.JAGUAR_HOMEBREW -> JAGUAR_HOMEBREW
+            ConsoleSystem.JAGUAR_CD -> JAGUAR_CD
+            ConsoleSystem.COJAG -> COJAG
+            ConsoleSystem.LYNX_II -> LYNX_II
         }
 
         fun fromNativePlatform(platform: Int): SgwPlatform = when (platform) {
-            NativeCore.PLATFORM_SGB -> SGB
-            NativeCore.PLATFORM_ANALOGUE_POCKET -> ANALOGUE_POCKET
-            NativeCore.PLATFORM_GBC -> GBC
-            NativeCore.PLATFORM_GBA -> GBA
-            NativeCore.PLATFORM_POKEMON_MINI -> POKEMON_MINI
-            else -> GB
+            NativeCore.PLATFORM_SGB -> LYNX
+            NativeCore.PLATFORM_ANALOGUE_POCKET -> JAGUAR_HOMEBREW
+            NativeCore.PLATFORM_GBC -> JAGUAR_CD
+            NativeCore.PLATFORM_GBA -> COJAG
+            NativeCore.PLATFORM_POKEMON_MINI -> LYNX_II
+            else -> JAGUAR
         }
     }
 }

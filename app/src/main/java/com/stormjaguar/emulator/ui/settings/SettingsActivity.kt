@@ -208,8 +208,8 @@ class SettingsActivity : AppCompatActivity() {
     private val activeInputPlayerState = mutableIntStateOf(1)
     private val restingAxisBaselines = HashMap<Int, Float>()
     private var pendingBiosTarget: String? = null
-    private var pendingShaderSystem: ConsoleSystem = ConsoleSystem.GBA
-    private var pendingBezelSystem: ConsoleSystem = ConsoleSystem.GBA
+    private var pendingShaderSystem: ConsoleSystem = ConsoleSystem.COJAG
+    private var pendingBezelSystem: ConsoleSystem = ConsoleSystem.COJAG
     private val shaderRefreshTick = mutableIntStateOf(0)
     private var onCycleFocusBlock: ((Int) -> Boolean)? = null
 
@@ -549,10 +549,10 @@ private fun SettingsScreen(
     var bezelDialogSystem by remember { mutableStateOf<ConsoleSystem?>(null) }
     var overlayDialogSystem by remember { mutableStateOf<ConsoleSystem?>(null) }
     var showTvCalibrationDialog by remember { mutableStateOf(false) }
-    var shaderTabSystem by remember { mutableStateOf(ConsoleSystem.GBA) }
-    var controlsTabSystemName by rememberSaveable { mutableStateOf(ConsoleSystem.GBA.name) }
+    var shaderTabSystem by remember { mutableStateOf(ConsoleSystem.COJAG) }
+    var controlsTabSystemName by rememberSaveable { mutableStateOf(ConsoleSystem.COJAG.name) }
     val controlsTabSystem = remember(controlsTabSystemName) {
-        ConsoleSystem.entries.firstOrNull { it.name == controlsTabSystemName } ?: ConsoleSystem.GBA
+        ConsoleSystem.entries.firstOrNull { it.name == controlsTabSystemName } ?: ConsoleSystem.COJAG
     }
     var showVulkanDriverSheet by remember { mutableStateOf(false) }
     var showResetAllConfirm by remember { mutableStateOf(false) }
@@ -1586,10 +1586,10 @@ private fun SettingsScreen(
                     val selectedSys = controlsTabSystem
                     val ov = JaguarPrefs.getOverlayProfile(selectedSys)
                     val sectionTitleRes = when (selectedSys) {
-                        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> R.string.ctrl_section_gb
-                        ConsoleSystem.GBC -> R.string.ctrl_section_gbc
-                        ConsoleSystem.GBA -> R.string.ctrl_section_gba
-                        ConsoleSystem.POKEMON_MINI -> R.string.ctrl_section_pokemini
+                        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> R.string.ctrl_section_gb
+                        ConsoleSystem.JAGUAR_CD -> R.string.ctrl_section_gbc
+                        ConsoleSystem.COJAG -> R.string.ctrl_section_gba
+                        ConsoleSystem.LYNX_II -> R.string.ctrl_section_pokemini
                     }
                     StormDsPreferenceCategory(stringResource(R.string.ctrl_select_console))
                     StormDsPreferenceCard(

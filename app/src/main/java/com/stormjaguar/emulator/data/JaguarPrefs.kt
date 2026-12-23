@@ -55,10 +55,10 @@ object JaguarPrefs {
     val gbaSkinDimmingState = mutableIntStateOf(100)
     val pmSkinDimmingState = mutableIntStateOf(100)
 
-    val gbOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.GB))
-    val gbcOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.GBC))
-    val gbaOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.GBA))
-    val pmOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.POKEMON_MINI))
+    val gbOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.JAGUAR))
+    val gbcOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.JAGUAR_CD))
+    val gbaOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.COJAG))
+    val pmOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.LYNX_II))
     val romFoldersState = mutableStateOf<List<String>>(emptyList())
     val raHardcoreState = mutableStateOf(false)
     val installedVulkanDriversState = mutableStateOf<List<InstalledVulkanDriver>>(emptyList())
@@ -84,32 +84,32 @@ object JaguarPrefs {
         private set
 
     fun defaultOverlayFor(system: ConsoleSystem): SystemOverlayProfile = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> SystemOverlayProfile(
-            layoutVersion = 9,
+        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> SystemOverlayProfile(
+            layoutVersion = 10,
             buttonStyle = "dmg_magenta",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = false,
             portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = false),
             landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
-        ConsoleSystem.GBC -> SystemOverlayProfile(
-            layoutVersion = 9,
+        ConsoleSystem.JAGUAR_CD -> SystemOverlayProfile(
+            layoutVersion = 10,
             buttonStyle = "gbc_atomic_purple",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = false,
             portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = false),
             landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
-        ConsoleSystem.GBA -> SystemOverlayProfile(
-            layoutVersion = 9,
+        ConsoleSystem.COJAG -> SystemOverlayProfile(
+            layoutVersion = 10,
             buttonStyle = "gba_indigo",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = true,
             portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = true),
             landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
-        ConsoleSystem.POKEMON_MINI -> SystemOverlayProfile(
-            layoutVersion = 9,
+        ConsoleSystem.LYNX_II -> SystemOverlayProfile(
+            layoutVersion = 10,
             buttonStyle = "pm_wooper_blue",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = false,
@@ -201,10 +201,10 @@ object JaguarPrefs {
         gbaSkinDimmingState.intValue = prefs.getInt("gba_skin_dimming", 100).coerceIn(30, 100)
         pmSkinDimmingState.intValue = prefs.getInt("pm_skin_dimming", 100).coerceIn(30, 100)
 
-        gbOverlayState.value = loadOverlayProfile(ConsoleSystem.GB)
-        gbcOverlayState.value = loadOverlayProfile(ConsoleSystem.GBC)
-        gbaOverlayState.value = loadOverlayProfile(ConsoleSystem.GBA)
-        pmOverlayState.value = loadOverlayProfile(ConsoleSystem.POKEMON_MINI)
+        gbOverlayState.value = loadOverlayProfile(ConsoleSystem.JAGUAR)
+        gbcOverlayState.value = loadOverlayProfile(ConsoleSystem.JAGUAR_CD)
+        gbaOverlayState.value = loadOverlayProfile(ConsoleSystem.COJAG)
+        pmOverlayState.value = loadOverlayProfile(ConsoleSystem.LYNX_II)
         romFoldersState.value = loadRomFolders()
         raHardcoreState.value = prefs.getBoolean("ra_hardcore", false)
         installedVulkanDriversState.value = loadInstalledVulkanDrivers()
@@ -387,27 +387,27 @@ object JaguarPrefs {
     }
 
     fun getSkinKey(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> gbSkinState.value
-        ConsoleSystem.GBC -> gbcSkinState.value
-        ConsoleSystem.GBA -> gbaSkinState.value
-        ConsoleSystem.POKEMON_MINI -> pmSkinState.value
+        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> gbSkinState.value
+        ConsoleSystem.JAGUAR_CD -> gbcSkinState.value
+        ConsoleSystem.COJAG -> gbaSkinState.value
+        ConsoleSystem.LYNX_II -> pmSkinState.value
     }
 
     fun setSkinKey(system: ConsoleSystem, key: String) {
         when (system) {
-            ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> {
+            ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> {
                 gbSkinState.value = key
                 prefs.edit().putString("gb_console_skin", key).apply()
             }
-            ConsoleSystem.GBC -> {
+            ConsoleSystem.JAGUAR_CD -> {
                 gbcSkinState.value = key
                 prefs.edit().putString("gbc_console_skin", key).apply()
             }
-            ConsoleSystem.GBA -> {
+            ConsoleSystem.COJAG -> {
                 gbaSkinState.value = key
                 prefs.edit().putString("gba_console_skin", key).apply()
             }
-            ConsoleSystem.POKEMON_MINI -> {
+            ConsoleSystem.LYNX_II -> {
                 pmSkinState.value = key
                 prefs.edit().putString("pm_console_skin", key).apply()
             }
@@ -415,28 +415,28 @@ object JaguarPrefs {
     }
 
     fun getSkinDimming(system: ConsoleSystem): Int = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> gbSkinDimmingState.intValue
-        ConsoleSystem.GBC -> gbcSkinDimmingState.intValue
-        ConsoleSystem.GBA -> gbaSkinDimmingState.intValue
-        ConsoleSystem.POKEMON_MINI -> pmSkinDimmingState.intValue
+        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> gbSkinDimmingState.intValue
+        ConsoleSystem.JAGUAR_CD -> gbcSkinDimmingState.intValue
+        ConsoleSystem.COJAG -> gbaSkinDimmingState.intValue
+        ConsoleSystem.LYNX_II -> pmSkinDimmingState.intValue
     }
 
     fun setSkinDimming(system: ConsoleSystem, percent: Int) {
         val clamped = percent.coerceIn(30, 100)
         when (system) {
-            ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> {
+            ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> {
                 gbSkinDimmingState.intValue = clamped
                 prefs.edit().putInt("gb_skin_dimming", clamped).apply()
             }
-            ConsoleSystem.GBC -> {
+            ConsoleSystem.JAGUAR_CD -> {
                 gbcSkinDimmingState.intValue = clamped
                 prefs.edit().putInt("gbc_skin_dimming", clamped).apply()
             }
-            ConsoleSystem.GBA -> {
+            ConsoleSystem.COJAG -> {
                 gbaSkinDimmingState.intValue = clamped
                 prefs.edit().putInt("gba_skin_dimming", clamped).apply()
             }
-            ConsoleSystem.POKEMON_MINI -> {
+            ConsoleSystem.LYNX_II -> {
                 pmSkinDimmingState.intValue = clamped
                 prefs.edit().putInt("pm_skin_dimming", clamped).apply()
             }
@@ -444,10 +444,10 @@ object JaguarPrefs {
     }
 
     private fun overlayPrefKey(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> "gb_overlay_profile_v1"
-        ConsoleSystem.GBC -> "gbc_overlay_profile_v1"
-        ConsoleSystem.GBA -> "gba_overlay_profile_v1"
-        ConsoleSystem.POKEMON_MINI -> "pm_overlay_profile_v1"
+        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> "gb_overlay_profile_v1"
+        ConsoleSystem.JAGUAR_CD -> "gbc_overlay_profile_v1"
+        ConsoleSystem.COJAG -> "gba_overlay_profile_v1"
+        ConsoleSystem.LYNX_II -> "pm_overlay_profile_v1"
     }
 
     fun loadOverlayProfile(system: ConsoleSystem): SystemOverlayProfile {
@@ -455,9 +455,11 @@ object JaguarPrefs {
         if (!raw.isNullOrBlank()) {
             val decoded = runCatching { json.decodeFromString<SystemOverlayProfile>(raw) }.getOrNull()
             if (decoded != null) {
-                if (decoded.layoutVersion < 9) {
-                    val hasLR = system != ConsoleSystem.POKEMON_MINI && (decoded.showShoulders || system == ConsoleSystem.GBA)
-                    val migrated = if (decoded.layoutVersion < 6) {
+                if (decoded.layoutVersion < 10) {
+                    val hasLR = system != ConsoleSystem.LYNX_II && (decoded.showShoulders || system == ConsoleSystem.COJAG)
+                    val baseMigrated = if (decoded.layoutVersion >= 9) {
+                        decoded.copy(layoutVersion = 10, showTurboButtons = true)
+                    } else if (decoded.layoutVersion < 6) {
                         val isCustom = decoded.layoutPreset.equals(OverlayLayoutPreset.CUSTOM.key, ignoreCase = true)
                         val nextPortraitScreen = if (!decoded.portraitScreen.useCustom) {
                             decoded.portraitScreen.copy(centerY = 0.30f, widthFraction = 0.94f, heightFraction = 0.43f)
@@ -471,7 +473,7 @@ object JaguarPrefs {
                         }
                         if (decoded.layoutVersion < 2 || !isCustom) {
                             decoded.copy(
-                                layoutVersion = 9,
+                                layoutVersion = 10,
                                 showShoulders = hasLR,
                                 abSpacingPercent = 132,
                                 portraitScreen = nextPortraitScreen,
@@ -506,23 +508,23 @@ object JaguarPrefs {
                                 ls
                             }
                             decoded.copy(
-                                layoutVersion = 9,
+                                layoutVersion = 10,
                                 showShoulders = hasLR,
                                 portraitScreen = nextPortraitScreen,
                                 landscapeScreen = nextLandscapeScreen,
                                 landscapeControls = nextLandscape,
                             )
                         }
-                    } else if (system == ConsoleSystem.POKEMON_MINI && !decoded.layoutPreset.equals(OverlayLayoutPreset.CUSTOM.key, ignoreCase = true)) {
+                    } else if (system == ConsoleSystem.LYNX_II && !decoded.layoutPreset.equals(OverlayLayoutPreset.CUSTOM.key, ignoreCase = true)) {
                         decoded.copy(
-                            layoutVersion = 9,
+                            layoutVersion = 10,
                             showShoulders = false,
                             portraitControls = OrientationControlsLayout.defaultPortraitPokemonMini(),
                             landscapeControls = OrientationControlsLayout.defaultLandscapePokemonMini(),
                         )
                     } else {
                         decoded.copy(
-                            layoutVersion = 9,
+                            layoutVersion = 10,
                             showShoulders = hasLR,
                             portraitControls = decoded.portraitControls.copy(
                                 rewindBtnPos = CustomControlPos(0.090f, 0.048f, 1.0f),
@@ -542,6 +544,8 @@ object JaguarPrefs {
                             ),
                         )
                     }
+
+                    val migrated = baseMigrated.copy(layoutVersion = 10, showTurboButtons = true)
                     prefs.edit().putString(overlayPrefKey(system), json.encodeToString(migrated)).apply()
                     return migrated
                 }
@@ -552,18 +556,18 @@ object JaguarPrefs {
     }
 
     fun getOverlayProfile(system: ConsoleSystem): SystemOverlayProfile = when (system) {
-        ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> gbOverlayState.value
-        ConsoleSystem.GBC -> gbcOverlayState.value
-        ConsoleSystem.GBA -> gbaOverlayState.value
-        ConsoleSystem.POKEMON_MINI -> pmOverlayState.value
+        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> gbOverlayState.value
+        ConsoleSystem.JAGUAR_CD -> gbcOverlayState.value
+        ConsoleSystem.COJAG -> gbaOverlayState.value
+        ConsoleSystem.LYNX_II -> pmOverlayState.value
     }
 
     fun saveOverlayProfile(system: ConsoleSystem, profile: SystemOverlayProfile) {
         when (system) {
-            ConsoleSystem.GB, ConsoleSystem.SGB, ConsoleSystem.ANALOGUE_POCKET -> gbOverlayState.value = profile
-            ConsoleSystem.GBC -> gbcOverlayState.value = profile
-            ConsoleSystem.GBA -> gbaOverlayState.value = profile
-            ConsoleSystem.POKEMON_MINI -> pmOverlayState.value = profile
+            ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> gbOverlayState.value = profile
+            ConsoleSystem.JAGUAR_CD -> gbcOverlayState.value = profile
+            ConsoleSystem.COJAG -> gbaOverlayState.value = profile
+            ConsoleSystem.LYNX_II -> pmOverlayState.value = profile
         }
         prefs.edit().putString(overlayPrefKey(system), json.encodeToString(profile)).apply()
         prefsRevisionState.intValue++
@@ -598,10 +602,10 @@ object JaguarPrefs {
         coreConfigState.value = defaultCfg
         prefs.edit().putString("core_config_json", json.encodeToString(defaultCfg)).apply()
 
-        setSkinKey(ConsoleSystem.GB, "dmg_classic")
-        setSkinKey(ConsoleSystem.GBC, "gbc_atomic_purple")
-        setSkinKey(ConsoleSystem.GBA, "gba_indigo")
-        setSkinKey(ConsoleSystem.POKEMON_MINI, "pm_wooper_blue")
+        setSkinKey(ConsoleSystem.JAGUAR, "dmg_classic")
+        setSkinKey(ConsoleSystem.JAGUAR_CD, "gbc_atomic_purple")
+        setSkinKey(ConsoleSystem.COJAG, "gba_indigo")
+        setSkinKey(ConsoleSystem.LYNX_II, "pm_wooper_blue")
         ConsoleSystem.entries.forEach { sys ->
             setSkinDimming(sys, 100)
             saveOverlayProfile(sys, defaultOverlayFor(sys))
@@ -753,7 +757,7 @@ object JaguarPrefs {
 
     fun getRomFilter(): RomFilter {
         val name = prefs.getString("rom_filter", RomFilter.ALL.name) ?: RomFilter.ALL.name
-        return runCatching { RomFilter.valueOf(name) }.getOrDefault(RomFilter.ALL)
+        return runCatching { RomFilter.fromString(name) }.getOrDefault(RomFilter.ALL)
     }
 
     fun setRomFilter(filter: RomFilter) {

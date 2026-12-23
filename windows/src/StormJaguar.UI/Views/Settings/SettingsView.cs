@@ -845,28 +845,6 @@ public class SettingsView : Grid
             JaguarLoc.T("SetColorGba")
         ], (int)s.ColorCorrectionMode, i => s.ColorCorrectionMode = (StormColorCorrectionMode)i));
 
-        var palNames = JaguarEmulatorSession.GetDmgPaletteNames().ToArray();
-        p.Children.Add(CreateCombo(JaguarLoc.Format("SetDmgPalCountFmt", palNames.Length), palNames, Math.Clamp(s.DmgPaletteIndex, 0, palNames.Length - 1), i => s.DmgPaletteIndex = i));
-        string[] pmPalettes =
-        [
-            JaguarLoc.T("PmPalClassicLcd"),
-            JaguarLoc.T("PmPalOldPokemini"),
-            JaguarLoc.T("PmPalBlackWhite"),
-            JaguarLoc.T("PmPalGreen"),
-            JaguarLoc.T("PmPalGreenVector"),
-            JaguarLoc.T("PmPalRed"),
-            JaguarLoc.T("PmPalRedVector"),
-            JaguarLoc.T("PmPalBlueLcd"),
-            JaguarLoc.T("PmPalLedBacklight"),
-            JaguarLoc.T("PmPalGirlish"),
-            JaguarLoc.T("PmPalBlue"),
-            JaguarLoc.T("PmPalBlueVector"),
-            JaguarLoc.T("PmPalSepia"),
-            JaguarLoc.T("PmPalInvertedBw")
-        ];
-
-        p.Children.Add(CreateCombo(JaguarLoc.T("SetPmPaletteLabel"), pmPalettes, Math.Clamp(s.PokeminiPaletteIndex, 0, 13), i => s.PokeminiPaletteIndex = Math.Clamp(i, 0, 13)));
-
         bool isLiteProfile = s.OptimizationProfile == StormOptimizationProfile.Lite;
         if (isLiteProfile)
         {
@@ -1087,7 +1065,6 @@ public class SettingsView : Grid
             }));
 
         p.Children.Add(CreateSlider(JaguarLoc.T("SetGhostingCheck"), 0, 100, s.LcdGhosting, "%", v => s.LcdGhosting = (int)v));
-        p.Children.Add(CreateCheck(JaguarLoc.T("SetSgbBorderCheck"), s.SgbBorders, v => s.SgbBorders = v));
         p.Children.Add(CreateCheck(JaguarLoc.T("SetBoot3dCheck"), s.Show3DBootSplash, v => s.Show3DBootSplash = v));
         p.Children.Add(CreateCheck(JaguarLoc.T("SetShowFpsOverlayChk"), s.ShowFpsOverlay, v =>
         {
@@ -1608,7 +1585,7 @@ public class SettingsView : Grid
             JaguarLoc.T("MpModeLanHost"), JaguarLoc.T("MpModeLanClient"),
             JaguarLoc.T("MpModeWirelessHost"), JaguarLoc.T("MpModeWirelessClient"),
             JaguarLoc.T("MpModeIrHost"), JaguarLoc.T("MpModeIrClient"),
-            JaguarLoc.T("MpModeDolphin"), JaguarLoc.T("MpModePrinter"), JaguarLoc.T("MpModeLoopback")
+            JaguarLoc.T("MpModeDolphin"), JaguarLoc.T("MpModeLoopback")
         ];
         int mIdx = Math.Max(0, Array.IndexOf(modes, _mpSelectedMode));
         p.Children.Add(CreateCombo(JaguarLoc.T("MpUiLinkModeLabel"), modeLabels, mIdx, i => { _mpSelectedMode = modes[i]; LoadTab(_activeTabIndex); }));
@@ -1879,7 +1856,6 @@ public class SettingsView : Grid
             ("TurboR", JaguarLoc.T("KeyTurboRLabel")),
             ("C", JaguarLoc.T("KeyCLabel")),
             ("Power", JaguarLoc.T("KeyPowerLabel")),
-            ("Shake", JaguarLoc.T("KeyShakeLabel")),
             ("OpenMenu", JaguarLoc.T("KeyOpenMenu")),
             ("FastForward", JaguarLoc.T("KeyFfLabel")),
             ("HoldFastForward", JaguarLoc.T("KeyHoldFastForward")),
@@ -2041,9 +2017,6 @@ public class SettingsView : Grid
         p.Children.Add(CreateCombo(JaguarLoc.T("SetRsRight"), rsActionLabels, Math.Max(0, Array.IndexOf(rsActionKeys, s.RightStickRightAction)), i => { s.RightStickRightAction = rsActionKeys[i]; StormJaguarUiState.Instance.Emulator.ApplySettings(s); }));
         p.Children.Add(CreateCombo(JaguarLoc.T("SetRsUp"), rsActionLabels, Math.Max(0, Array.IndexOf(rsActionKeys, s.RightStickUpAction)), i => { s.RightStickUpAction = rsActionKeys[i]; StormJaguarUiState.Instance.Emulator.ApplySettings(s); }));
         p.Children.Add(CreateCombo(JaguarLoc.T("SetRsDown"), rsActionLabels, Math.Max(0, Array.IndexOf(rsActionKeys, s.RightStickDownAction)), i => { s.RightStickDownAction = rsActionKeys[i]; StormJaguarUiState.Instance.Emulator.ApplySettings(s); }));
-
-        p.Children.Add(CreateCheck(JaguarLoc.T("SetRtcSync"), s.UseHostRtc, v => s.UseHostRtc = v));
-        p.Children.Add(CreateSlider(JaguarLoc.T("SetBoktaiSolarLabel"), 0, 10, s.SolarLuxLevel, "Lux", v => s.SolarLuxLevel = (int)v));
     }
 
     private static Border Create3DPhysicalKeyBadge(string keyName, bool highlighted)
