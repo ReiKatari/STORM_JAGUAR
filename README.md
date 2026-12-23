@@ -9,20 +9,20 @@
 
 > 100% бесплатный открытый эмулятор **Atari Jaguar**, **Atari Jaguar CD** и **Atari Lynx** для Android и Windows x64 на базе изолированных ядер VirtualJaguar и Handy с детерминированными быстрыми сохранениями, перемоткой времени назад, Vulkan 1.1 / OpenGL ES 3.2, шейдерами RetroArch librashader и RetroAchievements.
 
-**Версия:** `1.0.5` | **GitHub:** [ReiKatari/STORM_JAGUAR](https://github.com/ReiKatari/STORM_JAGUAR) | **Релизы:** [1.0.5](https://github.com/ReiKatari/STORM_JAGUAR/releases/tag/1.0.5) | **STORM GAMES WORLD:** [Страница проекта](https://stormgamesworld.ru/programs?repo=STORM_JAGUAR) | **Конфиденциальность:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | **Лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
+**Версия:** `1.0.6` | **GitHub:** [ReiKatari/STORM_JAGUAR](https://github.com/ReiKatari/STORM_JAGUAR) | **Релизы:** [1.0.6](https://github.com/ReiKatari/STORM_JAGUAR/releases/tag/1.0.6) | **STORM GAMES WORLD:** [Страница проекта](https://stormgamesworld.ru/programs?repo=STORM_JAGUAR) | **Конфиденциальность:** [PRIVACY_POLICY.md](PRIVACY_POLICY.md) | **Лицензии:** [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)
 
 ## О проекте
 
 **STORM JAGUAR** - кроссплатформенный эмулятор домашних и портативных консолей **Atari Jaguar**, **Atari Jaguar CD** и **Atari Lynx** для **Android 8.0+ (API 26+)** и **Windows 10/11 (x64)**. Проект построен в единой дизайн-системе **Watermelon** (Android) и **AuroraFluid** (Windows), запускается в полноэкранном режиме без системных панелей и объединяет нативные бэкенды **VirtualJaguar** и **Handy** с фирменным ускорением **STORM COMPILER**.
 
-В версии **1.0.5** устранено удержание висячих указателей функций в `LibretroApi::close()` после выгрузки библиотеки ядра, добавлен резервный поиск дочерних DLL по каталогу `storm_jaguar_core.dll` через `GetModuleHandleExA`, исправлен сбой доступа в `Handy` при загрузке `.lnx` из памяти без `lynxboot.img`, а также подтверждена побайтовая детерминированность быстрых сохранений (`SSJV`, `2621440` байт) и файлового цикла сохранения/загрузки в нативных тестах `core_smoke_test`.
+В версии **1.0.6** устранено удержание висячих указателей функций в `LibretroApi::close()` после выгрузки библиотеки ядра, добавлен резервный поиск дочерних DLL по каталогу `storm_jaguar_core.dll` через `GetModuleHandleExA`, исправлен сбой доступа в `Handy` при загрузке `.lnx` из памяти без `lynxboot.img`, а также подтверждена побайтовая детерминированность быстрых сохранений (`SSJV`, `2621440` байт) и файлового цикла сохранения/загрузки в нативных тестах `core_smoke_test`.
 
 ## Технологический стек
 
 - **Ядро и нативная часть**: C++17, C11, CMake, Ninja, VirtualJaguar (Atari Jaguar / CD), Handy (Atari Lynx), libchdr, rcheevos (RetroAchievements), STORM COMPILER (SIMD SSE2 / AVX2 / NEON, FastMemCache `alignas(64)`)
 - **Android-клиент**: Kotlin, Jetpack Compose, Material 3, Android NDK 28, SDK 36 (`minSdk 26`), Coil, Scoped Storage (`/storage/emulated/0/STORM JAGUAR/`)
 - **Windows-клиент**: .NET 10, Avalonia UI, SkiaSharp, XInput, WinMM Audio, Inno Setup
-- **Графика и шейдеры**: Vulkan 1.1, OpenGL ES 3.2 с автоматическим откатом, RetroArch librashader (`.glsl`, `.glslp`, `.slang`, `.slangp`), libadrenotools (кастомные драйверы Turnip / Qualcomm), 3D-скины и системные безелы
+- **Графика и шейдеры**: Vulkan 1.1, OpenGL ES 3.2 с автоматическим откатом, RetroArch librashader (`.glsl`, `.glslp`, `.slang`, `.slangp`), libadrenotools (кастомные драйверы Turnip / Qualcomm), 3D-скины и системные безели
 - **Аудио и обработка**: Google Oboe (AAudio / OpenSL ES), двухступенчатая стереопанорама (`StormAudioStereoPanorama.hpp` с моно-бас якорем и кэшированием коэффициентов)
 - **Экосистема и данные**: RetroAchievements Softcore / Hardcore, каталог STORM GAMES WORLD, Libretro Thumbnails, встроенное обновление релизов, локализация на 12 языков
 
@@ -30,7 +30,7 @@
 
 | Платформа | Расширения файлов | Ядро | BIOS и особенности |
 | --- | --- | --- | --- |
-| **Atari Jaguar** | `.j64`, `.jag`, `.rom`, `.abs`, `.cof`, `.bin`, `.zip`, `.7z` | `VirtualJaguar` | Встроенный HLE-загрузчик (опциональный оригинальный BIOS), сворачиваемая 12-клавишная клавиатура (`0-9`, `*`, `#`), 3D-скины и безелы |
+| **Atari Jaguar** | `.j64`, `.jag`, `.rom`, `.abs`, `.cof`, `.bin`, `.zip`, `.7z` | `VirtualJaguar` | Встроенный HLE-загрузчик (опциональный оригинальный BIOS), сворачиваемая 12-клавишная клавиатура (`0-9`, `*`, `#`), 3D-скины и безели |
 | **Atari Jaguar CD** | `.cdi`, `.cue`, `.chd`, `.zip` | `VirtualJaguar` | Поддержка дисковых образов CD и сжатых архивов `CHD` через `libchdr` |
 | **Atari Lynx** | `.lnx`, `.lyx`, `.o`, `.zip`, `.7z` | `Handy` | Встроенная HLE-инициализация при отсутствии `lynxboot.img`, выделенные кнопки `OPT1`, `OPT2`, `Pause`, автоповорот и палитры LCD |
 
@@ -46,7 +46,7 @@
 
 - **Изолированные нативные ядра и STORM COMPILER**: динамическая загрузка **VirtualJaguar** и **Handy** с безопасной очисткой всех указателей функций при выгрузке, резервным поиском DLL рядом с `storm_jaguar_core.dll`, SIMD-преобразованием кадров (`SSE2` / `AVX2` / `NEON`), `FastMemCache` с выравниванием 64 байта и нулевыми лишними аллокациями в горячем пути (`rewind_scratch`).
 - **Детерминированные Quick Save/Load и Rewind**: мгновенное сохранение и загрузка в **слот 0** (кнопки на виртуальном оверлее Android, `F5` / `F8` на Windows) и ручные слоты `1..10` с миниатюрами PNG и сохранением состояния RetroAchievements (`.raprog`). Включает побайтово проверенную сериализацию `SSJV` (`2621440` байт) для VirtualJaguar и безопасную перемотку времени назад (блокируется в Hardcore-режиме).
-- **Графика, шейдеры и драйверы GPU**: **Vulkan 1.1** и **OpenGL ES 3.2** с безопасным откатом, многопроходные шейдеры **RetroArch librashader** с живым предпросмотром, поддержка пользовательских драйверов **Turnip / Qualcomm** через `libadrenotools`, аутентичные 3D-скины, безелы и испытательные таблицы ТВ (`UEIT-0167`, `TIT-0249`, `SMPTE RP 219`, `Philips PM5544`, `EBU`, `Telefunken FuBK`, `RCA Indian Head`).
+- **Графика, шейдеры и драйверы GPU**: **Vulkan 1.1** и **OpenGL ES 3.2** с безопасным откатом, многопроходные шейдеры **RetroArch librashader** с живым предпросмотром, поддержка пользовательских драйверов **Turnip / Qualcomm** через `libadrenotools`, аутентичные 3D-скины, безели и испытательные таблицы ТВ (`UEIT-0167`, `TIT-0249`, `SMPTE RP 219`, `Philips PM5544`, `EBU`, `Telefunken FuBK`, `RCA Indian Head`).
 - **Звук студийного уровня**: вывод через **Google Oboe** (Android) и **WinMM** (Windows) с двухступенчатой **стереопанорамой** (`0` = `Выключено`, уровни `1..12`, моно-бас якорь, мягкий лимитер и кэширование коэффициентов фильтра).
 - **Единый каталог данных Android (`/storage/emulated/0/STORM JAGUAR/`)**: стандартные подпапки `bios`, `saves`, `states`, `cheats`, `covers`, `screenshots`, `shaders`, `bezels`, `roms`, `logs`, `settings`, `drivers`, `cache` с неразрушающей миграцией и откатом на Scoped Storage.
 - **Читы, RAM-поиск, RetroAchievements и мультиплеер**: встроенный поиск значений в памяти, IPS/UPS/BPS-патчи, **RetroAchievements** (`rcheevos`, Softcore и Hardcore), заготовка сетевого транспорта (LAN / Netplay), интеграция каталога **STORM GAMES WORLD** и автообновление.

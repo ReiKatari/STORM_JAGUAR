@@ -2,7 +2,7 @@
 
 **Effective Date:** 2026-11-28
 **Developer:** STORM TEAM
-**Application:** STORM JAGUAR (Android & Windows x64, version 1.0.5)
+**Application:** STORM JAGUAR (Android & Windows x64, version 1.0.6)
 **Repository:** https://github.com/ReiKatari/STORM_JAGUAR
 **Website:** https://stormgamesworld.ru/programs?repo=STORM_JAGUAR
 
