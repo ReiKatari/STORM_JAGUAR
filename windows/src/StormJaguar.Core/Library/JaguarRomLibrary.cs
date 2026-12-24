@@ -153,7 +153,7 @@ public sealed partial class JaguarRomLibrary
     public static bool IsSupportedRomExtension(string filePath)
     {
         string ext = Path.GetExtension(filePath).ToLowerInvariant();
-        return ext is ".j64" or ".jag" or ".rom" or ".abs" or ".cof" or ".bin" or ".prg" or ".chd" or ".cdi" or ".cue" or ".lnx" or ".lyx" or ".o" or ".zip" or ".7z";
+        return ext is ".j64" or ".jag" or ".rom" or ".abs" or ".cof" or ".bin" or ".prg" or ".cue" or ".chd" or ".cdi" or ".ccd" or ".img" or ".mds" or ".mdf" or ".m3u" or ".lnx" or ".lyx" or ".o" or ".zip" or ".7z";
     }
 
     public async Task ScanDirectoriesAsync(IEnumerable<string>? userFolders, CancellationToken ct = default)
@@ -184,8 +184,9 @@ public sealed partial class JaguarRomLibrary
 
                 try
                 {
-                    var files = Directory.EnumerateFiles(dir, "*.*", SearchOption.AllDirectories)
-                        .Where(IsSupportedRomExtension);
+                    var files = OpticalManifestHelper.FilterDiscoveredFiles(
+                        Directory.EnumerateFiles(dir, "*.*", SearchOption.AllDirectories)
+                            .Where(IsSupportedRomExtension));
 
                     foreach (string file in files)
                     {
@@ -242,7 +243,7 @@ public sealed partial class JaguarRomLibrary
             foreach (var f in Directory.EnumerateFiles(tmp, "*.*", SearchOption.AllDirectories))
             {
                 string ext = Path.GetExtension(f).ToLowerInvariant();
-                if (ext is ".j64" or ".jag" or ".rom" or ".abs" or ".cof" or ".bin" or ".prg" or ".chd" or ".cdi" or ".cue" or ".lnx" or ".lyx" or ".o")
+                if (ext is ".j64" or ".jag" or ".rom" or ".abs" or ".cof" or ".bin" or ".prg" or ".cue" or ".chd" or ".cdi" or ".ccd" or ".img" or ".mds" or ".mdf" or ".m3u" or ".lnx" or ".lyx" or ".o")
                 {
                     romBytes = File.ReadAllBytes(f);
                     innerEntryName = Path.GetFileName(f);
@@ -271,7 +272,7 @@ public sealed partial class JaguarRomLibrary
             {
                 if (string.IsNullOrEmpty(entry.Name) || entry.Length <= 0 || entry.Length > maxRomBytes) continue;
                 string ext = Path.GetExtension(entry.Name).ToLowerInvariant();
-                if (ext is ".j64" or ".jag" or ".rom" or ".abs" or ".cof" or ".bin" or ".prg" or ".chd" or ".cdi" or ".cue" or ".lnx" or ".lyx" or ".o")
+                if (ext is ".j64" or ".jag" or ".rom" or ".abs" or ".cof" or ".bin" or ".prg" or ".cue" or ".chd" or ".cdi" or ".ccd" or ".img" or ".mds" or ".mdf" or ".m3u" or ".lnx" or ".lyx" or ".o")
                 {
                     match = entry;
                     break;
@@ -395,7 +396,7 @@ public sealed partial class JaguarRomLibrary
         string ext = Path.GetExtension(innerName).ToLowerInvariant();
         StormPlatform plat = ext switch
         {
-            ".chd" or ".cdi" or ".cue" => StormPlatform.JaguarCd,
+            ".cue" or ".chd" or ".cdi" or ".ccd" or ".img" or ".mds" or ".mdf" or ".m3u" => StormPlatform.JaguarCd,
             ".lnx" or ".lyx" or ".o" => StormPlatform.Lynx,
             ".j64" or ".jag" or ".rom" or ".abs" or ".cof" or ".bin" or ".prg" => StormPlatform.Jaguar,
             _ => StormPlatform.None,
