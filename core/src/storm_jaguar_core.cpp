@@ -102,6 +102,8 @@ struct LibretroApi {
     void (*retro_set_controller_port_device)(unsigned, unsigned) = nullptr;
     void (*retro_cheat_reset)(void) = nullptr;
     void (*retro_cheat_set)(unsigned, bool, const char*) = nullptr;
+    void (*vj_storm_set_keypad)(int, uint16_t) = nullptr;
+    void (*vj_storm_set_lightgun)(float, float, int, int) = nullptr;
 
     bool load(const char* lib_name) {
         close();
@@ -128,6 +130,8 @@ struct LibretroApi {
         retro_set_controller_port_device = reinterpret_cast<decltype(retro_set_controller_port_device)>(storm_dlsym(handle, "retro_set_controller_port_device"));
         retro_cheat_reset = reinterpret_cast<decltype(retro_cheat_reset)>(storm_dlsym(handle, "retro_cheat_reset"));
         retro_cheat_set = reinterpret_cast<decltype(retro_cheat_set)>(storm_dlsym(handle, "retro_cheat_set"));
+        vj_storm_set_keypad = reinterpret_cast<decltype(vj_storm_set_keypad)>(storm_dlsym(handle, "vj_storm_set_keypad"));
+        vj_storm_set_lightgun = reinterpret_cast<decltype(vj_storm_set_lightgun)>(storm_dlsym(handle, "vj_storm_set_lightgun"));
         return retro_init && retro_run && retro_load_game && retro_set_environment &&
                retro_set_video_refresh && retro_set_input_poll && retro_set_input_state;
     }
@@ -276,6 +280,12 @@ struct StormJaguarContext {
     int compiler_mode = STORM_COMPILER_AUTO;
     float ff_mult = 1.0f;
     uint32_t keys[4] = {};
+    uint16_t keypad_masks[2] = {};
+    bool lightgun_enabled = false;
+    float lightgun_x = 0.5f;
+    float lightgun_y = 0.5f;
+    int lightgun_trigger = 0;
+    int lightgun_offscreen = 1;
     uint32_t cheat_idx = 0;
     double avg_frame_us = 0.0;
     uint64_t zero_copy_frames = 0;
@@ -368,7 +378,27 @@ static void lr_audio_sample(int16_t left, int16_t right) { int16_t pair[2] = {le
 static void lr_input_poll(void) {}
 static int16_t lr_input_state(unsigned port, unsigned device, unsigned, unsigned id) {
     auto* ctx = tls_ctx;
-    if (!ctx || port >= 4 || device != RETRO_DEVICE_JOYPAD) return 0;
+    if (!ctx || port >= 4) return 0;
+    if (device == RETRO_DEVICE_LIGHTGUN) {
+        if (port != 0) return 0;
+        switch (id) {
+            case RETRO_DEVICE_ID_LIGHTGUN_SCREEN_X: {
+                const float clamped = std::clamp(ctx->lightgun_x, 0.0f, 1.0f);
+                return static_cast<int16_t>(std::lround((clamped * 2.0f - 1.0f) * 32767.0f));
+            }
+            case RETRO_DEVICE_ID_LIGHTGUN_SCREEN_Y: {
+                const float clamped = std::clamp(ctx->lightgun_y, 0.0f, 1.0f);
+                return static_cast<int16_t>(std::lround((clamped * 2.0f - 1.0f) * 32767.0f));
+            }
+            case RETRO_DEVICE_ID_LIGHTGUN_TRIGGER:
+                return (ctx->lightgun_trigger != 0 && ctx->lightgun_offscreen == 0) ? 1 : 0;
+            case RETRO_DEVICE_ID_LIGHTGUN_IS_OFFSCREEN:
+                return ctx->lightgun_offscreen != 0 ? 1 : 0;
+            default:
+                return 0;
+        }
+    }
+    if (device != RETRO_DEVICE_JOYPAD) return 0;
     uint32_t m = ctx->keys[port];
     int16_t bits = 0;
     if (m & STORM_KEY_A)      bits |= (1 << RETRO_DEVICE_ID_JOYPAD_A);
@@ -550,8 +580,15 @@ static int load_rom_common(StormJaguarContext* ctx, const uint8_t* data, size_t 
     }
     ctx->frame_rgba.assign(static_cast<size_t>(ctx->video_w) * ctx->video_h, 0xFF000000u);
     if (ctx->api.retro_set_controller_port_device) {
-        ctx->api.retro_set_controller_port_device(0, RETRO_DEVICE_JOYPAD);
+        ctx->api.retro_set_controller_port_device(0, ctx->lightgun_enabled ? RETRO_DEVICE_LIGHTGUN : RETRO_DEVICE_JOYPAD);
         ctx->api.retro_set_controller_port_device(1, RETRO_DEVICE_JOYPAD);
+    }
+    if (ctx->api.vj_storm_set_keypad) {
+        ctx->api.vj_storm_set_keypad(0, ctx->keypad_masks[0]);
+        ctx->api.vj_storm_set_keypad(1, ctx->keypad_masks[1]);
+    }
+    if (ctx->lightgun_enabled && ctx->api.vj_storm_set_lightgun) {
+        ctx->api.vj_storm_set_lightgun(ctx->lightgun_x, ctx->lightgun_y, ctx->lightgun_trigger, ctx->lightgun_offscreen);
     }
     ctx->loaded = true;
     return 0;
@@ -634,6 +671,29 @@ int storm_jaguar_apply_patch_buffer(const void* rom_data, size_t rom_size, const
 void storm_jaguar_free_buffer(void* ptr) { std::free(ptr); }
 void storm_jaguar_set_keys(StormJaguarContext* ctx, uint32_t mask) { if (ctx) ctx->keys[0] = mask; }
 void storm_jaguar_set_player_keys(StormJaguarContext* ctx, int port, uint32_t mask) { if (ctx && port >= 0 && port < 4) ctx->keys[port] = mask; }
+void storm_jaguar_set_keypad(StormJaguarContext* ctx, int port, uint16_t key_mask) {
+    if (!ctx || port < 0 || port >= 2) return;
+    std::lock_guard<std::recursive_mutex> lock(ctx->mtx);
+    ctx->keypad_masks[port] = static_cast<uint16_t>(key_mask & 0x0FFFu);
+    if (ctx->backend == BACKEND_VJ && ctx->api.vj_storm_set_keypad) {
+        ctx->api.vj_storm_set_keypad(port, ctx->keypad_masks[port]);
+    }
+}
+void storm_jaguar_set_lightgun(StormJaguarContext* ctx, float norm_x, float norm_y, int trigger, int offscreen) {
+    if (!ctx) return;
+    std::lock_guard<std::recursive_mutex> lock(ctx->mtx);
+    ctx->lightgun_x = std::clamp(norm_x, 0.0f, 1.0f);
+    ctx->lightgun_y = std::clamp(norm_y, 0.0f, 1.0f);
+    ctx->lightgun_trigger = trigger != 0 ? 1 : 0;
+    ctx->lightgun_offscreen = offscreen != 0 ? 1 : 0;
+    ctx->lightgun_enabled = true;
+    if (ctx->backend == BACKEND_VJ && ctx->api.vj_storm_set_lightgun) {
+        ctx->api.vj_storm_set_lightgun(ctx->lightgun_x, ctx->lightgun_y, ctx->lightgun_trigger, ctx->lightgun_offscreen);
+    } else if (ctx->loaded && ctx->api.retro_set_controller_port_device) {
+        tls_ctx = ctx;
+        ctx->api.retro_set_controller_port_device(0, RETRO_DEVICE_LIGHTGUN);
+    }
+}
 
 int storm_jaguar_run_frame(StormJaguarContext* ctx) {
     if (!ctx || !ctx->loaded || !ctx->api.retro_run) return -1;

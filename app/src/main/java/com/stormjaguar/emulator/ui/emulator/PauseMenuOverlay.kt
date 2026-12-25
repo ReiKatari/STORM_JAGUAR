@@ -128,6 +128,7 @@ import com.stormjaguar.emulator.ui.common.POKEMINI_PALETTE_RES_IDS
 import com.stormjaguar.emulator.ui.common.StormBackButtonBottomPadding
 import com.stormjaguar.emulator.ui.common.StormChoiceOption
 import com.stormjaguar.emulator.ui.common.StormDsDialogScaffold
+import com.stormjaguar.emulator.ui.common.StormHintTrigger
 import com.stormjaguar.emulator.ui.common.StormDsPreferenceCard
 import com.stormjaguar.emulator.ui.common.StormDsSwitch
 import com.stormjaguar.emulator.ui.common.StormModalBackBarLandscapeReservedHeight
@@ -591,6 +592,12 @@ PauseTileItem("sensors", stringResource(R.string.pause_sensors), Icons.Filled.Se
                                         }
                                     }
                                     Spacer(Modifier.width(8.dp))
+                                    StormHintTrigger(
+                                        title = stringResource(R.string.ff_radial_hint),
+                                        message = stringResource(R.string.rewind_radial_hint),
+                                        tint = colors.text2,
+                                    )
+                                    Spacer(Modifier.width(4.dp))
                                     Box(
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(10.dp))

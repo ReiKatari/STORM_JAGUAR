@@ -321,6 +321,12 @@ static bool save_data_needs_unpack = false;
  * and the voice-chat PTT poll is gated on VoiceChatEnabled(). */
 static bool kb_callback_registered = false;
 static bool kb_event_seen = false;
+static uint16_t vj_storm_keypad_mask[2] = { 0, 0 };
+static bool vj_storm_lightgun_enabled = false;
+static float vj_storm_lightgun_x = 0.5f;
+static float vj_storm_lightgun_y = 0.5f;
+static int vj_storm_lightgun_trigger = 0;
+static int vj_storm_lightgun_offscreen = 1;
 
 static void keyboard_event_cb(bool down, unsigned keycode,
                               uint32_t character, uint16_t key_modifiers)
@@ -3619,7 +3625,7 @@ static void check_variables(void)
     * blit's whole bus duration through the pending-stall channel (the
     * blitter is the top-priority bus master and the cacheless 68K is
     * frozen while it runs).  Fixes render-bound loops pacing faster
-    * than hardware — Doom's menu auto-repeat landing inside a normal
+    * than hardware - Doom's menu auto-repeat landing inside a normal
     * button tap (#399/#401).  See BlitDurationSysclks() in
     * src/tom/blitter_mmio.c for the model and its deliberate floor. */
    var.key = "virtualjaguar_blitter_timing";
@@ -3694,7 +3700,7 @@ static void check_variables(void)
    /* DRAM timing: enabled/disabled only, covering BOTH halves of the
     * symmetric self-cost model (GPU stalls in gpu.c, 68K wait-states
     * in jaguar.c).  The calibration scale is deliberately NOT a core
-    * option (manual knobs proved untunable on device) — VJ_DRAM_SCALE
+    * option (manual knobs proved untunable on device) - VJ_DRAM_SCALE
     * overrides it for headless calibration experiments only. */
    var.key = "virtualjaguar_dram_timing";
    var.value = NULL;
@@ -3770,7 +3776,7 @@ static void check_variables(void)
     * runtime toggle (or an older savestate) must not leak into the
     * first charged access when the option is re-enabled.  The
     * pending-stall channel is shared with the blitter bus-time model,
-    * so it is only cleared when BOTH chargers are off — otherwise this
+    * so it is only cleared when BOTH chargers are off - otherwise this
     * (default) branch would wipe live blitter charges at every option
     * read. */
    if (!busArbiter.enabled)
@@ -3834,7 +3840,7 @@ static void check_variables(void)
          riscClockScalePct = typed_pct;   /* free-form "175" / "175%" */
    }
    /* Drop the GPU's sub-cycle bus-stall remainder when the RISC scale
-    * (possibly) changed — mirrors M68KClockScaleReset() above. */
+    * (possibly) changed - mirrors M68KClockScaleReset() above. */
    GPUClockScaleReset();
    DSPClockScaleReset();
 
@@ -5077,6 +5083,48 @@ static void update_input(void)
     * apply_port_device() guarantees a tap and a non-pad device are never
     * attached to the same port. */
    update_teamtap_input();
+
+   /* STORM direct 12-key Jaguar keypad (0-9, *, #) and lightgun overlays */
+   {
+      static const unsigned kpad_slots[12] = {
+         BUTTON_0, BUTTON_1, BUTTON_2, BUTTON_3, BUTTON_4, BUTTON_5,
+         BUTTON_6, BUTTON_7, BUTTON_8, BUTTON_9, BUTTON_s, BUTTON_d
+      };
+      unsigned p, k;
+      for (p = 0; p < 2; ++p)
+      {
+         uint16_t km = vj_storm_keypad_mask[p];
+         if (km == 0) continue;
+         for (k = 0; k < 12; ++k)
+         {
+            if (km & (1u << k))
+               joypad_buttons[p][kpad_slots[k]] = 0xff;
+         }
+      }
+      if (vj_storm_lightgun_enabled)
+      {
+         int32_t nat_w = (shadowHiresN > 0) ? (int32_t)(game_width  / shadowHiresN) : 0;
+         int32_t nat_h = (shadowHiresN > 0) ? (int32_t)(game_height / shadowHiresN) : 0;
+         int off = vj_storm_lightgun_offscreen ? 1 : 0;
+         int32_t col = 0;
+         int32_t rowpx = 0;
+         uint32_t gbtn = vj_storm_lightgun_trigger ? INPUTDEV_GUN_TRIGGER : 0u;
+         if (nat_w <= 0 || nat_h <= 0)
+            off = 1;
+         else
+         {
+            float cx = vj_storm_lightgun_x;
+            float cy = vj_storm_lightgun_y;
+            if (cx < 0.0f) cx = 0.0f;
+            if (cx > 1.0f) cx = 1.0f;
+            if (cy < 0.0f) cy = 0.0f;
+            if (cy > 1.0f) cy = 1.0f;
+            col   = (int32_t)(cx * (float)(nat_w - 1) + 0.5f);
+            rowpx = (int32_t)(cy * (float)(nat_h - 1) + 0.5f);
+         }
+         InputDevFeedLightgun(0, col, rowpx, off, gbtn);
+      }
+   }
 }
 
 /************************************
@@ -5545,11 +5593,11 @@ bool retro_unserialize(const void *data, size_t size)
       buf += JGDStateLoad(buf);
    else
       /* Pre-v8 states carry no GameDrive chunk: reset mapping (identity
-       * pages, write protect, idle SPI) — the game re-installs. */
+       * pages, write protect, idle SPI) - the game re-installs. */
       JGDReset();
 
    /* v11: hi-res shadow-surface epoch (issue #400).  Applied here rather
-    * than after ShadowHiresInvalidate() below only for locality — the
+    * than after ShadowHiresInvalidate() below only for locality - the
     * invalidate drops cache entries and deliberately leaves the epoch
     * alone, so the order of the two does not matter.  Pre-v11 states
     * carry no epoch: start from a fixed phase so an old state at least
@@ -5693,7 +5741,7 @@ bool retro_unserialize(const void *data, size_t size)
    /* tomRam8 was restored raw above; recompute the DRAM/refresh timing
     * that bus_arbiter derives from MEMCON1/MEMCON2 so it matches the
     * loaded state (dram_row_miss/rom_clocks/dram_refresh_clks from
-    * MEMCON1, refrate from MEMCON2 — none of those derived fields are
+    * MEMCON1, refrate from MEMCON2 - none of those derived fields are
     * themselves serialized, see bus_arbiter.h). */
    bus_arbiter_update_memcon(TOMGetMEMCON1());
    bus_arbiter_update_memcon2(TOMGetMEMCON2());
@@ -5720,7 +5768,7 @@ bool retro_unserialize(const void *data, size_t size)
    return true;
 }
 
-/* Cheat codes — the parser and list management live in src/core/cheat.c so
+/* Cheat codes - the parser and list management live in src/core/cheat.c so
  * they can be unit-tested without the rest of the emulator. Here we just
  * bind them to the Jaguar memory bus and re-apply every frame so games
  * that continuously overwrite the patched location are held to the
@@ -5932,7 +5980,7 @@ static bool load_external_cd_bios(void)
    }
 
    /* Selected type first, generic names second, the other type last (a
-    * lone file of the "wrong" type still beats falling back to embedded —
+    * lone file of the "wrong" type still beats falling back to embedded -
     * the user put it there on purpose). */
    if (vjs.cdBiosType == CDBIOS_DEV)
    {
@@ -7467,7 +7515,7 @@ bool retro_load_game(const struct retro_game_info *info)
     * first retro_run(). We unpack it on the first frame. */
    save_data_needs_unpack = true;
 
-   /* Content type is now known — refresh which options apply to it. */
+   /* Content type is now known - refresh which options apply to it. */
    content_loaded = true;
    no_game_active = (info == NULL);
    update_option_visibility();
@@ -7508,9 +7556,14 @@ void retro_unload_game(void)
    disk_index         = 0;
    disk_initial_index = 0;
    disk_ejected       = false;
-   /* Content type is unknown again — restore the full option list. */
+   /* Content type is unknown again - restore the full option list. */
    content_loaded    = false;
    no_game_active    = false;
+   vj_storm_keypad_mask[0] = 0;
+   vj_storm_keypad_mask[1] = 0;
+   vj_storm_lightgun_enabled = false;
+   vj_storm_lightgun_trigger = 0;
+   vj_storm_lightgun_offscreen = 1;
    update_option_visibility();
    /* Close the bus profile: writes its summary and closes the file. */
    bus_profile_shutdown();
@@ -7863,7 +7916,7 @@ void retro_init(void)
 
    /* Reset all bus-arbiter state (iOS cannot dlclose cores, so statics
     * persist across loads).  Must run before check_variables() applies
-    * the core option — retro_load_game calls that after retro_init. */
+    * the core option - retro_load_game calls that after retro_init. */
    bus_arbiter_init();
 
    CrashDetectInit();
@@ -7878,6 +7931,11 @@ void retro_deinit(void)
    libretro_supports_bitmasks = false;
    kb_callback_registered = false;
    kb_event_seen = false;
+   vj_storm_keypad_mask[0] = 0;
+   vj_storm_keypad_mask[1] = 0;
+   vj_storm_lightgun_enabled = false;
+   vj_storm_lightgun_trigger = 0;
+   vj_storm_lightgun_offscreen = 1;
 
    /* Dump totals to the frontend log before going inert.  RetroArch shows
     * the same numbers in its UI, but a log line is what can actually be
@@ -8692,4 +8750,55 @@ void retro_run(void)
       dbg_dump_frame();
    dbg_frame_counter++;
 #endif
+}
+
+#if defined(_WIN32)
+#define VJ_STORM_EXPORT __declspec(dllexport)
+#else
+#define VJ_STORM_EXPORT __attribute__((visibility("default")))
+#endif
+
+VJ_STORM_EXPORT void vj_storm_set_keypad(int port, uint16_t key_mask)
+{
+   static const unsigned kpad_slots[12] = {
+      BUTTON_0, BUTTON_1, BUTTON_2, BUTTON_3, BUTTON_4, BUTTON_5,
+      BUTTON_6, BUTTON_7, BUTTON_8, BUTTON_9, BUTTON_s, BUTTON_d
+   };
+   unsigned k;
+   if (port < 0 || port >= 2)
+      return;
+   vj_storm_keypad_mask[port] = (uint16_t)(key_mask & 0x0FFFu);
+   for (k = 0; k < 12; ++k)
+   {
+      joypad_buttons[port][kpad_slots[k]] =
+         (vj_storm_keypad_mask[port] & (1u << k)) ? 0xff : 0x00;
+   }
+}
+
+VJ_STORM_EXPORT void vj_storm_set_lightgun(float norm_x, float norm_y,
+                                           int trigger, int offscreen)
+{
+   int32_t nat_w, nat_h, col = 0, rowpx = 0;
+   int off = offscreen ? 1 : 0;
+   uint32_t gbtn = trigger ? INPUTDEV_GUN_TRIGGER : 0u;
+   if (norm_x < 0.0f) norm_x = 0.0f;
+   if (norm_x > 1.0f) norm_x = 1.0f;
+   if (norm_y < 0.0f) norm_y = 0.0f;
+   if (norm_y > 1.0f) norm_y = 1.0f;
+   vj_storm_lightgun_enabled = true;
+   vj_storm_lightgun_x = norm_x;
+   vj_storm_lightgun_y = norm_y;
+   vj_storm_lightgun_trigger = trigger ? 1 : 0;
+   vj_storm_lightgun_offscreen = off;
+   apply_port_device(0, INPUTDEV_LIGHTGUN, false);
+   nat_w = (shadowHiresN > 0) ? (int32_t)(game_width  / shadowHiresN) : 0;
+   nat_h = (shadowHiresN > 0) ? (int32_t)(game_height / shadowHiresN) : 0;
+   if (nat_w <= 0 || nat_h <= 0)
+      off = 1;
+   else
+   {
+      col   = (int32_t)(norm_x * (float)(nat_w - 1) + 0.5f);
+      rowpx = (int32_t)(norm_y * (float)(nat_h - 1) + 0.5f);
+   }
+   InputDevFeedLightgun(0, col, rowpx, off, gbtn);
 }

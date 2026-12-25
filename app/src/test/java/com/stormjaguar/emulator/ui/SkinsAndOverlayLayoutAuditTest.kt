@@ -13,6 +13,10 @@ import com.stormjaguar.emulator.ui.emulator.overlay.computeOverlayControlRects
 import com.stormjaguar.emulator.ui.emulator.skin.JaguarSkinId
 import com.stormjaguar.emulator.ui.emulator.skin.computeGameViewportRect
 import com.stormjaguar.emulator.ui.library.resolveRomRegionBadge
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -131,26 +135,24 @@ class SkinsAndOverlayLayoutAuditTest {
         val allNonNone = gbSkins + gbcSkins + gbaSkins + pmSkins
         assertEquals(allNonNone.size, allNonNone.map { it.key }.distinct().size)
 
-        // Verify Windows enums in JaguarSettingsStore.cs have >= 10 non-None entries per platform
+        // Verify Windows Rust skins3d_manifest.json has >= 15 entries and all assets exist
         val repoRoot = resolveRepoRoot()
-        val storeCs = File(repoRoot, "windows/src/StormJaguar.Core/Configuration/JaguarSettingsStore.cs")
-            .readText(Charsets.UTF_8)
-
-        fun countEnumMembers(enumName: String): Int {
-            val start = storeCs.indexOf("public enum $enumName")
-            assertTrue("Missing enum $enumName", start >= 0)
-            val openBrace = storeCs.indexOf('{', start)
-            val closeBrace = storeCs.indexOf('}', openBrace)
-            val body = storeCs.substring(openBrace + 1, closeBrace)
-            return body.lines()
-                .map { it.trim() }
-                .count { line -> line.isNotEmpty() && !line.startsWith("//") && !line.startsWith("None") && line.contains('=') }
+        val skinsManifestFile = File(repoRoot, "windows/assets/skins3d/skins3d_manifest.json")
+        assertTrue("Missing Windows skins3d_manifest.json", skinsManifestFile.isFile)
+        val skinsManifest = Json.parseToJsonElement(skinsManifestFile.readText(Charsets.UTF_8)).jsonObject
+        val skinsArr = skinsManifest["skins"]!!.jsonArray
+        assertTrue("Expected >= 15 Windows 3D skins (found ${skinsArr.size})", skinsArr.size >= 15)
+        for (skinEl in skinsArr) {
+            val obj = skinEl.jsonObject
+            val portraitFile = obj["portraitAssetFile"]?.jsonPrimitive?.content ?: ""
+            val landscapeFile = obj["landscapeAssetFile"]?.jsonPrimitive?.content ?: ""
+            if (portraitFile.isNotBlank()) {
+                assertTrue("Missing Windows 3D skin $portraitFile", File(repoRoot, "windows/assets/skins3d/$portraitFile").isFile)
+            }
+            if (landscapeFile.isNotBlank()) {
+                assertTrue("Missing Windows 3D skin $landscapeFile", File(repoRoot, "windows/assets/skins3d/$landscapeFile").isFile)
+            }
         }
-
-        assertTrue("Windows GB skins >= 12", countEnumMembers("GbConsoleSkin") >= 12)
-        assertTrue("Windows GBC skins >= 12", countEnumMembers("GbcConsoleSkin") >= 12)
-        assertTrue("Windows GBA skins >= 16", countEnumMembers("GbaConsoleSkin") >= 16)
-        assertTrue("Windows Pokemon Mini skins >= 10", countEnumMembers("PokemonMiniConsoleSkin") >= 10)
     }
 
     @Test
@@ -274,18 +276,13 @@ class SkinsAndOverlayLayoutAuditTest {
         assertTrue("Credits must list libchdr", creditsBlock.contains("\"libchdr\""))
         assertFalse("Credits must NOT list STORM CORE", creditsBlock.contains("\"STORM CORE\""))
 
-        // 2. Windows SettingsView & BentoHardwareCard wire all 5 STORM COMPILER profiles
-        val winSettings = File(repoRoot, "windows/src/StormJaguar.UI/Views/Settings/SettingsView.cs")
-            .readText(Charsets.UTF_8)
-        listOf(
-            "StormCompilerModeAuto",
-            "StormCompilerModeCompatibility",
-            "StormCompilerModeBalanced",
-            "StormCompilerModePerformance",
-            "StormCompilerModeUltra",
-        ).forEach { key ->
-            assertTrue("Windows SettingsView missing $key", winSettings.contains(key))
-        }
+        // 2. Windows Rust host wires STORM COMPILER profile configuration
+        val winModelsRs = File(repoRoot, "windows/src/models.rs").readText(Charsets.UTF_8)
+        assertTrue("Windows models.rs missing STORM_COMPILER_AUTO", winModelsRs.contains("STORM_COMPILER_AUTO"))
+        val winCoreAbiRs = File(repoRoot, "windows/src/core_abi.rs").readText(Charsets.UTF_8)
+        assertTrue("Windows core_abi.rs missing set_compiler_mode", winCoreAbiRs.contains("pub fn set_compiler_mode("))
+        val winWebRs = File(repoRoot, "windows/src/web.rs").readText(Charsets.UTF_8)
+        assertTrue("Windows web.rs missing compiler_mode", winWebRs.contains("compiler_mode"))
 
         // 3. Region badge resolution across GB / SGB / GBC / GBA / Pokemon Mini
         val testRoms = listOf(

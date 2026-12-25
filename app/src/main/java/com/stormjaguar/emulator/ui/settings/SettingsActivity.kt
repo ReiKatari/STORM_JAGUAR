@@ -126,6 +126,7 @@ import com.stormjaguar.emulator.ui.common.POKEMINI_PALETTE_RES_IDS
 import com.stormjaguar.emulator.ui.common.ShaderGalleryCategory
 import com.stormjaguar.emulator.ui.common.StormBottomBackBar
 import com.stormjaguar.emulator.ui.common.StormChoiceOption
+import com.stormjaguar.emulator.ui.common.StormHintTrigger
 import com.stormjaguar.emulator.ui.common.StormDsCompactConfirmDialog
 import com.stormjaguar.emulator.ui.common.StormDsDialogScaffold
 import com.stormjaguar.emulator.ui.common.StormDsPreferenceCard
@@ -1019,12 +1020,24 @@ private fun SettingsScreen(
                             }
                         },
                     )
-                    StormDsPreferenceCard(
-                        title = stringResource(R.string.storm_compiler_mode_title),
-                        summary = compilerModeLabel,
-                        enabled = cfg.enableStormCompiler,
-                        onClick = { activeChoiceDialog = SettingsChoiceKind.STORM_COMPILER_MODE },
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(modifier = Modifier.weight(1f)) {
+                            StormDsPreferenceCard(
+                                title = stringResource(R.string.storm_compiler_mode_title),
+                                summary = compilerModeLabel,
+                                enabled = cfg.enableStormCompiler,
+                                onClick = { activeChoiceDialog = SettingsChoiceKind.STORM_COMPILER_MODE },
+                            )
+                        }
+                        StormHintTrigger(
+                            title = stringResource(R.string.storm_compiler_mode_title),
+                            message = stringResource(R.string.storm_compiler_mode_auto_desc),
+                            modifier = Modifier.padding(start = 6.dp),
+                        )
+                    }
 
                     val activeOpt = JaguarPrefs.getEffectiveOptimizationProfile()
                     val activeOptLabel = stringResource(
@@ -1542,15 +1555,27 @@ private fun SettingsScreen(
                     } else {
                         stringResource(R.string.audio_stereo_panorama_level, panoLevel)
                     }
-                    StormDsPreferenceCard(
-                        title = stringResource(R.string.audio_stereo_panorama_title),
-                        summary = "$panoSummary - ${stringResource(R.string.audio_stereo_panorama_desc)}",
-                        onClick = {
-                            scrollPosByPage[currentPageName] = pageScrollState.value
-                            lastFocusedSettingKey = "audio_stereo_panorama"
-                            activeChoiceDialog = SettingsChoiceKind.AUDIO_STEREO_PANORAMA
-                        },
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(modifier = Modifier.weight(1f)) {
+                            StormDsPreferenceCard(
+                                title = stringResource(R.string.audio_stereo_panorama_title),
+                                summary = "$panoSummary - ${stringResource(R.string.audio_stereo_panorama_desc)}",
+                                onClick = {
+                                    scrollPosByPage[currentPageName] = pageScrollState.value
+                                    lastFocusedSettingKey = "audio_stereo_panorama"
+                                    activeChoiceDialog = SettingsChoiceKind.AUDIO_STEREO_PANORAMA
+                                },
+                            )
+                        }
+                        StormHintTrigger(
+                            title = stringResource(R.string.audio_stereo_panorama_title),
+                            message = stringResource(R.string.audio_stereo_panorama_desc),
+                            modifier = Modifier.padding(start = 6.dp),
+                        )
+                    }
                     val interpLabel = stringResource(
                         when (cfg.audioInterpMode) {
                             NativeCore.INTERP_NEAREST -> R.string.aud_interp_nearest

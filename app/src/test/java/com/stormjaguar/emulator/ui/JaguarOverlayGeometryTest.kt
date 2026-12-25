@@ -89,6 +89,16 @@ class JaguarOverlayGeometryTest {
                         "keypad toggle overlaps dpad on $system @ ${vp.wDp}x${vp.hDp}",
                         overlaps(kp.toggleRect, dpadRect),
                     )
+                    if (vp.wDp > vp.hDp) {
+                        assertTrue(
+                            "12-KEY toggle must dock in right wing (not TopCenter) on ${vp.wDp}x${vp.hDp}",
+                            kp.toggleRect.center.x > wPx * 0.65f,
+                        )
+                        assertTrue(
+                            "12-KEY panel must dock in right wing (not colliding with viewport) on ${vp.wDp}x${vp.hDp}",
+                            kp.rect.center.x > wPx * 0.65f,
+                        )
+                    }
                 }
             }
         }

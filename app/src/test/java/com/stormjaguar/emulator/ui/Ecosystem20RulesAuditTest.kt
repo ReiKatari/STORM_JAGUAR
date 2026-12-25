@@ -36,9 +36,11 @@ class Ecosystem20RulesAuditTest {
         assertTrue(libraCpp.contains("GL_TEXTURE_BASE_LEVEL"))
         assertTrue(libraCpp.contains("force_no_mipmaps = true"))
 
-        val skslCs = File(root, "windows/src/StormJaguar.UI/Views/Emulation/RetroArchSkslShaderEngine.cs")
-            .readText(Charsets.UTF_8)
-        assertTrue(skslCs.contains("SearchOption.AllDirectories"))
+        val shadersJs = File(root, "windows/ui/shaders.js").readText(Charsets.UTF_8)
+        assertTrue(shadersJs.contains("VERT_SRC"))
+        assertTrue(shadersJs.contains("FRAG_PROGRAMS"))
+        assertTrue(shadersJs.contains("sharp_bilinear"))
+        assertTrue(File(root, "windows/assets/shaders/shaders_catalog.json").isFile)
     }
 
     @Test
@@ -79,8 +81,14 @@ class Ecosystem20RulesAuditTest {
         )
         for (ic in icons) {
             assertTrue("Missing Android icon $ic", File(root, "app/src/main/res/drawable-nodpi/$ic").isFile)
-            assertTrue("Missing Windows icon $ic", File(root, "windows/src/StormJaguar.UI/Assets/Icons/Dropdowns/$ic").isFile)
-        }
+            }
+        assertTrue("Missing Windows icon.png", File(root, "windows/assets/icon.png").isFile)
+        assertTrue("Missing Windows tv_card_indian_head.png", File(root, "windows/assets/tv_card_indian_head.png").isFile)
+        val winAppJs = File(root, "windows/ui/app.js").readText(Charsets.UTF_8)
+        assertTrue("Missing Windows SVG ICON map", winAppJs.contains("const ICON ="))
+        val winBezelCatalog = File(root, "windows/assets/bezels/bezels_catalog.json").readText(Charsets.UTF_8)
+        assertFalse(winBezelCatalog.contains("RetroArch", ignoreCase = true))
+        assertFalse(winBezelCatalog.contains("Bezel Project", ignoreCase = true))
     }
 
     @Test

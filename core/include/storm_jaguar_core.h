@@ -20,7 +20,7 @@ extern "C" {
   #define STORM_JAGUAR_API __attribute__((visibility("default")))
 #endif
 
-#define STORM_JAGUAR_VERSION_STRING "1.0.7"
+#define STORM_JAGUAR_VERSION_STRING "1.0.8"
 
 /* Key bitmask */
 enum {
@@ -37,6 +37,22 @@ enum {
     STORM_KEY_C      = 1u << 10,
     STORM_KEY_POWER  = 1u << 11,
     STORM_KEY_SHAKE  = 1u << 12,
+};
+
+/* Atari Jaguar 12-key keypad bitmask for storm_jaguar_set_keypad */
+enum {
+    STORM_JAG_KEYPAD_0    = 1u << 0,
+    STORM_JAG_KEYPAD_1    = 1u << 1,
+    STORM_JAG_KEYPAD_2    = 1u << 2,
+    STORM_JAG_KEYPAD_3    = 1u << 3,
+    STORM_JAG_KEYPAD_4    = 1u << 4,
+    STORM_JAG_KEYPAD_5    = 1u << 5,
+    STORM_JAG_KEYPAD_6    = 1u << 6,
+    STORM_JAG_KEYPAD_7    = 1u << 7,
+    STORM_JAG_KEYPAD_8    = 1u << 8,
+    STORM_JAG_KEYPAD_9    = 1u << 9,
+    STORM_JAG_KEYPAD_STAR = 1u << 10,
+    STORM_JAG_KEYPAD_HASH = 1u << 11,
 };
 
 /* Platform identifiers (integer IDs preserved for C ABI binary compatibility) */
@@ -318,6 +334,8 @@ STORM_JAGUAR_API void storm_jaguar_free_buffer(void* ptr);
 /* Execution */
 STORM_JAGUAR_API void storm_jaguar_set_keys(StormJaguarContext* ctx, uint32_t mask);
 STORM_JAGUAR_API void storm_jaguar_set_player_keys(StormJaguarContext* ctx, int port, uint32_t mask);
+STORM_JAGUAR_API void storm_jaguar_set_keypad(StormJaguarContext* ctx, int port, uint16_t key_mask);
+STORM_JAGUAR_API void storm_jaguar_set_lightgun(StormJaguarContext* ctx, float norm_x, float norm_y, int trigger, int offscreen);
 STORM_JAGUAR_API int storm_jaguar_run_frame(StormJaguarContext* ctx);
 STORM_JAGUAR_API void storm_jaguar_set_fast_forward(StormJaguarContext* ctx, float mult);
 

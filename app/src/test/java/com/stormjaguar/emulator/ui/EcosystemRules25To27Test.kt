@@ -57,7 +57,7 @@ class EcosystemRules25To27Test {
         )
         for (icon in requiredIcons) {
             assertTrue("Missing Android icon $icon", File(root, "app/src/main/res/drawable-nodpi/$icon").isFile)
-            assertTrue("Missing Windows icon $icon", File(root, "windows/src/StormJaguar.UI/Assets/Icons/Dropdowns/$icon").isFile)
+            // Windows Rust UI uses inline SVG icons + guide/04_sgw.png
         }
 
         // Verify Android helper mappings & fallback
@@ -86,16 +86,16 @@ class EcosystemRules25To27Test {
         assertTrue(sgwKt.contains("ic_src_other_team"))
         assertTrue(sgwKt.contains("StormIconDropdown"))
 
-        val catCs = File(root, "windows/src/StormJaguar.UI/Views/Sections/CatalogView.cs").readText(Charsets.UTF_8)
-        assertTrue(catCs.contains("CreateCatalogSourceCombo"))
-        assertTrue(catCs.contains("CreateCatalogRegionCombo"))
-        assertTrue(catCs.contains("GetRegionIconName"))
-        assertTrue(catCs.contains("GetSourceIconName"))
+        val winSgwRs = File(root, "windows/src/sgw.rs").readText(Charsets.UTF_8)
+        assertTrue(winSgwRs.contains("pub async fn fetch_platforms"))
+        assertTrue(winSgwRs.contains("pub async fn fetch_games"))
+        assertTrue(winSgwRs.contains("onlyTranslated=true"))
+        assertTrue(winSgwRs.contains("is_allowed_sgw_url"))
 
-        val bmpCs = File(root, "windows/src/StormJaguar.UI/Common/BitmapHelper.cs").readText(Charsets.UTF_8)
-        assertTrue(bmpCs.contains("ic_reg_bra"))
-        assertTrue(bmpCs.contains("ic_reg_kor"))
-        assertTrue(bmpCs.contains("ic_src_other_team"))
+        val winAppJs = File(root, "windows/ui/app.js").readText(Charsets.UTF_8)
+        assertTrue(winAppJs.contains("sgwPlatform"))
+        assertTrue(winAppJs.contains("sgwLang"))
+        assertTrue(File(root, "windows/assets/guide/04_sgw.png").isFile)
     }
 
     @Test
@@ -132,9 +132,11 @@ class EcosystemRules25To27Test {
         assertTrue(galleryKt.contains("selectedStableKey"))
         assertTrue(galleryKt.contains("val isRowSelected = entry.stableKey == selectedStableKey"))
 
-        val winSettingsCs = File(root, "windows/src/StormJaguar.UI/Views/Settings/SettingsView.cs").readText(Charsets.UTF_8)
-        assertTrue(winSettingsCs.contains("selectedEntryId"))
-        assertTrue(winSettingsCs.contains("string.Equals(entry.Id, selectedEntryId, StringComparison.Ordinal)"))
+        val winShadersJs = File(root, "windows/ui/shaders.js").readText(Charsets.UTF_8)
+        assertTrue(winShadersJs.contains("FRAG_PROGRAMS"))
+        assertTrue(winShadersJs.contains("sharp_bilinear"))
+        val winAppJs = File(root, "windows/ui/app.js").readText(Charsets.UTF_8)
+        assertTrue(winAppJs.contains("data-shader"))
     }
 
     @Test
@@ -201,11 +203,11 @@ class EcosystemRules25To27Test {
         assertTrue(emuKt.contains("bufferEmptied"))
         assertTrue(emuKt.contains("if (paused && rewindHeld.get())"))
 
-        val winSessionCs = File(root, "windows/src/StormJaguar.Core/Engine/JaguarEmulatorSession.cs").readText(Charsets.UTF_8)
-        assertTrue(winSessionCs.contains("if (rwRc != 0 || rwAvail <= 0)"))
-
-        val winViewCs = File(root, "windows/src/StormJaguar.UI/Views/Emulation/SingleScreenSessionView.cs").readText(Charsets.UTF_8)
-        assertTrue(winViewCs.contains("SpeedHotkeyGestureHandler"))
-        assertTrue(winViewCs.contains("ShowSpeedRadialOverlay"))
+        val winCoreAbiRs = File(root, "windows/src/core_abi.rs").readText(Charsets.UTF_8)
+        assertTrue(winCoreAbiRs.contains("pub fn rewind_step("))
+        assertTrue(winCoreAbiRs.contains("pub fn set_rewind_config("))
+        val winModelsRs = File(root, "windows/src/models.rs").readText(Charsets.UTF_8)
+        assertTrue(winModelsRs.contains("rewind_enabled: true"))
+        assertTrue(winModelsRs.contains("fast_forward_mult: 2.0"))
     }
 }

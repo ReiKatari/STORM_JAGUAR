@@ -13,7 +13,7 @@ import java.io.File
  * - Rule 21: Compact bottom-center Back button (38dp landscape / 42dp portrait) & full-height landscape menus
  * - Rule 22: 3-mode left-control cycling (D-Pad <-> Virtual Stick <-> Floating Stick) across all 6 JAGUAR systems
  * - Rule 23: Strictly Single-Player Touch Overlay (no 1P/2P toggle), full 2P gamepad + Netplay input bridge
- * - Rule 24: Auto-hide touch overlay ON by default + InputDeviceListener + Windows XInput auto-hide
+ * - Rule 24: Auto-hide touch overlay ON by default + InputDeviceListener + Windows Rust XInput gamepad
  */
 class EcosystemRules21To24Test {
 
@@ -65,9 +65,11 @@ class EcosystemRules21To24Test {
             .readText(Charsets.UTF_8)
         assertFalse("Pause menu must not expose 1P/2P virtual touch port toggle", pauseKt.contains("setActiveVirtualPort"))
 
-        val winPauseCs = File(root, "windows/src/StormJaguar.UI/Views/Emulation/EmulationPauseOverlay.cs")
-            .readText(Charsets.UTF_8)
-        assertFalse("Windows Pause overlay must not expose ActivePort toggle", winPauseCs.contains("SetActiveVirtualPort"))
+        val winIndexHtml = File(root, "windows/ui/index.html").readText(Charsets.UTF_8)
+        assertTrue("Missing Windows pauseOverlay", winIndexHtml.contains("id=\"pauseOverlay\""))
+        val winAppJs = File(root, "windows/ui/app.js").readText(Charsets.UTF_8)
+        assertTrue("Missing Windows togglePauseOverlay", winAppJs.contains("togglePauseOverlay"))
+        assertFalse("Windows Pause overlay must not expose ActivePort toggle", winAppJs.contains("SetActiveVirtualPort"))
 
         val emuKt = File(root, "app/src/main/java/com/stormjaguar/emulator/ui/emulator/EmulatorActivity.kt")
             .readText(Charsets.UTF_8)
@@ -80,15 +82,11 @@ class EcosystemRules21To24Test {
         assertTrue(coreCpp.contains("ctx->netplay.poll_remote_input"))
         assertTrue(coreCpp.contains("storm_jaguar_netplay_pop_outbound_packet"))
 
-        val winSessionCs = File(root, "windows/src/StormJaguar.Core/Engine/JaguarEmulatorSession.cs")
-            .readText(Charsets.UTF_8)
-        assertTrue(winSessionCs.contains("StickDeadzone"))
-        assertFalse(winSessionCs.contains("_activeVirtualPort == 2 ? virtualMask"))
-
-        val winSettingsCs = File(root, "windows/src/StormJaguar.UI/Views/Settings/SettingsView.cs")
-            .readText(Charsets.UTF_8)
-        assertTrue(winSettingsCs.contains("Player2KeyBindings"))
-        assertTrue(winSettingsCs.contains("GamepadDeadzonePercent"))
+        val winInputRs = File(root, "windows/src/input.rs").readText(Charsets.UTF_8)
+        assertTrue("Missing Rust XInput poll_all_ports", winInputRs.contains("pub fn poll_all_ports("))
+        assertTrue("Missing Rust XInput deadzone threshold", winInputRs.contains("16000"))
+        assertTrue("Missing Rust 4-port web_keys", winInputRs.contains("web_keys: [AtomicU32; 4]"))
+        assertFalse("Windows input.rs must not expose active_virtual_port", winInputRs.contains("active_virtual_port"))
     }
 
     @Test
@@ -104,16 +102,11 @@ class EcosystemRules21To24Test {
         assertTrue(emuKt.contains("isPhysicalGamepadDevice"))
         assertTrue(emuKt.contains("refreshConnectedGamepadState"))
 
-        val winStoreCs = File(root, "windows/src/StormJaguar.Core/Configuration/JaguarSettingsStore.cs")
-            .readText(Charsets.UTF_8)
-        assertTrue(winStoreCs.contains("public bool HideTouchOnGamepad { get; set; } = true;"))
-
-        val winSessionViewCs = File(root, "windows/src/StormJaguar.UI/Views/Emulation/SingleScreenSessionView.cs")
-            .readText(Charsets.UTF_8)
-        assertTrue(winSessionViewCs.contains("IsAnyControllerConnected()"))
-
-        val winOverlayCs = File(root, "windows/src/StormJaguar.UI/Views/Emulation/JaguarOverlayRenderer.cs")
-            .readText(Charsets.UTF_8)
-        assertTrue(winOverlayCs.contains("profile.ShowControlsDeck && !hideControlsDeck"))
+        val winModelsRs = File(root, "windows/src/models.rs").readText(Charsets.UTF_8)
+        assertTrue("Windows overlay_visible must default to false", winModelsRs.contains("overlay_visible: false"))
+        val winInputRs = File(root, "windows/src/input.rs").readText(Charsets.UTF_8)
+        assertTrue("Windows connected_mask missing in input.rs", winInputRs.contains("pub fn connected_mask("))
+        val winViewportJs = File(root, "windows/ui/viewport.js").readText(Charsets.UTF_8)
+        assertTrue("Missing Windows viewport.js BTN_BITS", winViewportJs.contains("const BTN_BITS"))
     }
 }

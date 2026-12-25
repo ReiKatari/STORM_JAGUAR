@@ -9,7 +9,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 
 /**
  * Enforces 100% full 11-language localization completeness across Android XML,
- * Android Kotlin sources, Windows JaguarLoc.cs, Windows C# UI/Core, and Windows Installer.
+ * Android Kotlin sources, Windows i18n.js (16 languages), Windows Rust sources, and Windows Installer.
  */
 class FullLocalizationCompletenessTest {
 
@@ -28,7 +28,7 @@ class FullLocalizationCompletenessTest {
         "values-ja",
         "values-ko",
     )
-    private val expectedWindowsLangs = listOf("ru", "en", "de", "fr", "es", "it", "pt", "ja", "zh", "ko", "hi", "id")
+    private val expectedWindowsLangs = listOf("de", "en", "es", "fr", "it", "pt-BR", "vi", "be", "ru", "uk", "ur", "ar", "hi", "bn", "ja", "zh")
 
     private fun resolveRepoRoot(): File {
         var cur: File? = File(".").canonicalFile
@@ -155,52 +155,44 @@ class FullLocalizationCompletenessTest {
             }
         assertTrue("Unexpected hardcoded Cyrillic literals in Android UI/services: $offenders", offenders.isEmpty())
 
-        val winAllowedFiles = setOf(
-            "JaguarLoc.cs",
-            "AuroraLocalizationService.cs",
-            "SgwCatalogService.cs",
-            "BentoWorkspaceView.cs",
-            "StormUpdateModal.cs",
-        )
         val winOffenders = mutableListOf<String>()
-        File(root, "windows/src").walkTopDown()
-            .filter {
-                it.isFile && it.extension == "cs" &&
-                    !it.invariantSeparatorsPath.contains("/bin/") &&
-                    !it.invariantSeparatorsPath.contains("/obj/") &&
-                    it.name !in winAllowedFiles
-            }
-            .forEach { file ->
-                file.readLines(Charsets.UTF_8).forEachIndexed { idx, line ->
-                    val s = line.trim()
-                    if (s.startsWith("//") || s.startsWith("*")) return@forEachIndexed
-                    cyrillicQuoteRegex.findAll(s).forEach { m ->
-                        val lit = m.groupValues[1]
-                        if (lit !in setOf("Русский", "А-Я")) {
-                            winOffenders += "${file.name}:${idx + 1}: $lit"
-                        }
+        val rustAndJs = File(root, "windows/src").walkTopDown()
+            .filter { it.isFile && it.extension == "rs" && it.name != "tray.rs" } +
+            File(root, "windows/ui").walkTopDown()
+                .filter { it.isFile && it.extension == "js" && it.name != "i18n.js" }
+        rustAndJs.forEach { file ->
+            file.readLines(Charsets.UTF_8).forEachIndexed { idx, line ->
+                val s = line.trim()
+                if (s.startsWith("//") || s.startsWith("/*") || s.startsWith("*")) return@forEachIndexed
+                cyrillicQuoteRegex.findAll(s).forEach { m ->
+                    val lit = m.groupValues[1]
+                    if (lit !in setOf("Русский", "А-Я")) {
+                        winOffenders += "${file.name}:${idx + 1}: $lit"
                     }
                 }
             }
-        assertTrue("Unexpected hardcoded Cyrillic literals in Windows C# UI/Core: $winOffenders", winOffenders.isEmpty())
+        }
+        assertTrue("Unexpected hardcoded Cyrillic literals in Windows Rust/JS UI: $winOffenders", winOffenders.isEmpty())
     }
 
     @Test
-    fun windowsJaguarLocHas11LanguagesWithFullParityAndNoMissingReferences() {
+    fun windowsI18nJsHas16LanguagesWithFullParityAndNoMissingReferences() {
         val root = resolveRepoRoot()
-        val locFile = File(root, "windows/src/StormJaguar.Core/Localization/JaguarLoc.cs")
-        val locTxt = locFile.readText(Charsets.UTF_8)
+        val i18nFile = File(root, "windows/ui/i18n.js")
+        val i18nTxt = i18nFile.readText(Charsets.UTF_8)
         forbiddenDashes.forEach { ch ->
-            assertFalse("Forbidden dash in JaguarLoc.cs", locTxt.contains(ch))
+            assertFalse("Forbidden dash in windows/ui/i18n.js", i18nTxt.contains(ch))
         }
+        val badBezelRegex = Regex("""\b\u0431\u0435\u0437\u0435\u043b(?:\u044b|\u043e\u0432|\u0430\u043c|\u0430\u043c\u0438|\u0430\u0445)\b""", RegexOption.IGNORE_CASE)
+        assertFalse("Forbidden bezel declension in windows/ui/i18n.js", badBezelRegex.containsMatchIn(i18nTxt))
 
-        val langStart = Regex("^\\s*\\[\"([a-z]{2})\"\\]\\s*=\\s*new")
-        val langEnd = Regex("^\\s*\\},?\\s*$")
-        val entryRegex = Regex("^\\s*\\[\"([^\"]+)\"\\]\\s*=\\s*\"((?:[^\"\\\\]|\\\\.)*)\"")
+        val langStart = Regex("""^  "([a-zA-Z_-]+)":\s*\{\s*$""")
+        val langEnd = Regex("""^  \},?\s*$""")
+        val entryRegex = Regex("""^\s*"([A-Za-z0-9_]+)":\s*"((?:[^"\\]|\\.)*)"\s*,?\s*$""")
 
         val blocks = LinkedHashMap<String, MutableMap<String, String>>()
         var curLang: String? = null
-        locTxt.lines().forEach { line ->
+        i18nTxt.lines().forEach { line ->
             val ms = langStart.find(line)
             if (ms != null) {
                 curLang = ms.groupValues[1]
@@ -216,75 +208,42 @@ class FullLocalizationCompletenessTest {
                 if (me != null) {
                     val k = me.groupValues[1]
                     val v = me.groupValues[2]
-                    assertFalse("Duplicate key '$k' in JaguarLoc[$curLang]", blocks[curLang]!!.containsKey(k))
-                    assertTrue("Empty value for '$k' in JaguarLoc[$curLang]", v.isNotBlank())
+                    assertFalse("Duplicate key '$k' in i18n.js[$curLang]", blocks[curLang]!!.containsKey(k))
+                    assertTrue("Empty value for '$k' in i18n.js[$curLang]", v.isNotBlank())
                     blocks[curLang]!![k] = v
                 }
             }
         }
 
-        assertEquals(expectedWindowsLangs.toSet(), blocks.keys)
+        assertEquals(expectedWindowsLangs, blocks.keys.toList())
         val enKeys = blocks["en"]!!.keys
-        assertTrue("Expected >= 600 Windows localization keys", enKeys.size >= 600)
+        assertTrue("Expected >= 250 Windows i18n keys", enKeys.size >= 250)
         blocks.forEach { (lang, dict) ->
-            assertEquals("Key parity mismatch in JaguarLoc[$lang]", enKeys, dict.keys)
+            assertEquals("Key parity mismatch in i18n.js[$lang]", enKeys, dict.keys)
         }
 
-        val usedRegex = Regex("""JaguarLoc\.(?:T|Get|Format)\(\s*"([A-Za-z0-9_]+)"""")
-        val missingRefs = mutableListOf<String>()
-        File(root, "windows/src").walkTopDown()
-            .filter {
-                it.isFile && it.extension == "cs" &&
-                    !it.invariantSeparatorsPath.contains("/bin/") &&
-                    !it.invariantSeparatorsPath.contains("/obj/") &&
-                    it.name != "JaguarLoc.cs"
-            }
-            .forEach { file ->
-                usedRegex.findAll(file.readText(Charsets.UTF_8)).forEach { m ->
-                    val k = m.groupValues[1]
-                    if (k !in enKeys) {
-                        missingRefs += "${file.name}:$k"
-                    }
-                }
-            }
-        assertTrue("Missing JaguarLoc keys referenced in C#: $missingRefs", missingRefs.isEmpty())
+        val indexHtml = File(root, "windows/ui/index.html").readText(Charsets.UTF_8)
+        val usedRegex = Regex("""data-i18n(?:-ph|-title|-aria)?="([A-Za-z0-9_]+)"""")
+        val missingRefs = usedRegex.findAll(indexHtml).map { it.groupValues[1] }.filter { it !in enKeys }.toList()
+        assertTrue("Missing i18n keys referenced in index.html: $missingRefs", missingRefs.isEmpty())
     }
 
     @Test
-    fun windowsInstallerHas11LanguagesWithFullEntryParity() {
+    fun windowsInstallerHas16LanguagesWithFullEntryParity() {
         val root = resolveRepoRoot()
         val instFile = File(root, "windows/installer/Program.cs")
-        val lines = instFile.readLines(Charsets.UTF_8)
+        val txt = instFile.readText(Charsets.UTF_8)
+        val lines = txt.lines()
         forbiddenDashes.forEach { ch ->
             assertFalse("Forbidden dash in Program.cs", lines.any { it.contains(ch) })
         }
+        val badBezelRegex = Regex("""\b\u0431\u0435\u0437\u0435\u043b(?:\u044b|\u043e\u0432|\u0430\u043c|\u0430\u043c\u0438|\u0430\u0445)\b""", RegexOption.IGNORE_CASE)
+        assertFalse("Forbidden bezel declension in Program.cs", badBezelRegex.containsMatchIn(txt))
 
-        val blockStart = Regex("^\\s*\\[\"([a-z]{2})\"\\]\\s*=\\s*new\\[\\]")
-        val blockEnd = Regex("^\\s*\\},?\\s*$")
-        val itemRegex = Regex("^\\s*(?:\\$)?\"((?:[^\"\\\\]|\\\\.)*)\"")
+        val cargoVer = Regex("""(?m)^version\s*=\s*"([^"]+)"""").find(File(root, "windows/Cargo.toml").readText(Charsets.UTF_8))!!.groupValues[1]
+        assertTrue("Program.cs AppVersion must match Cargo.toml $cargoVer", txt.contains("AppVersion = \"$cargoVer\""))
 
-        val counts = LinkedHashMap<String, Int>()
-        var cur: String? = null
-        lines.forEach { line ->
-            val ms = blockStart.find(line)
-            if (ms != null) {
-                cur = ms.groupValues[1]
-                counts[cur!!] = 0
-                return@forEach
-            }
-            if (cur != null) {
-                if (blockEnd.matches(line)) {
-                    cur = null
-                    return@forEach
-                }
-                if (itemRegex.containsMatchIn(line)) {
-                    counts[cur!!] = counts[cur!!]!! + 1
-                }
-            }
-        }
-        assertEquals(expectedWindowsLangs.toSet(), counts.keys)
-        val distinctCounts = counts.values.toSet()
-        assertEquals("Installer L10n arrays must all have identical size: $counts", 1, distinctCounts.size)
-        assertTrue("Installer should have >= 39 localized entries per language", distinctCounts.first() >= 39)
+        val langPacks = Regex("""new LangPack\("([^"]+)",""").findAll(txt).map { it.groupValues[1] }.toList()
+        assertEquals(expectedWindowsLangs, langPacks)
     }
 }

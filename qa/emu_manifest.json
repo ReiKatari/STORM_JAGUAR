@@ -2,9 +2,9 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM JAGUAR",
   "package": "com.stormjaguar.emulator",
-  "version": "1.0.7",
-  "version_code": 10007,
-  "previous_version": "1.0.4",
+  "version": "1.0.8",
+  "version_code": 10008,
+  "previous_version": "1.0.7",
   "rules_version_audited": 332,
   "platforms_verified": [
     {
@@ -32,7 +32,7 @@
   },
   "target_level": "EQ8",
   "status": "READY_FOR_BUILD",
-  "verified_at_utc": "2026-12-22T18:53:27Z",
+  "verified_at_utc": "2026-12-25T09:33:37Z",
   "screen_categories_verified": [
     "about_credits",
     "ingame_hud",
@@ -41,7 +41,7 @@
     "shader_preview",
     "sgw_store"
   ],
-  "artifact_path": "F:\\STORM JAGUAR\\app\\build\\outputs\\apk\\release\\STORM_JAGUAR_1.0.7.apk",
+  "artifact_path": "F:\\STORM JAGUAR\\Files\\STORM_JAGUAR_1.0.8.apk",
   "runtime_checks": {
     "vulkan_and_gles_boot": true,
     "frame_pacing_60fps": true,
@@ -62,22 +62,22 @@
     "internal_storage_storm_root_verified": true,
     "live_game_boot_verified": true
   },
-  "artifact_sha256": "9ad47986a5dc2676f312160ae27824a4976a56a377d3e76e462e69d8927f4887",
+  "artifact_sha256": "7dd6ddfde8e36dffd36bc5705faac872c16e3276c705ff78ed8c0e89fab76f5b",
   "release_artifacts": {
     "android_apk": {
-      "path": "releases/STORM_JAGUAR_1.0.5.apk",
-      "sha256": "26cd944bd9f3a4eba9563e5ca92ff33a7aae3012b9864594b03ce5c4973c061d",
-      "size_bytes": 24668066
+      "path": "Files/STORM_JAGUAR_1.0.8.apk",
+      "sha256": "7dd6ddfde8e36dffd36bc5705faac872c16e3276c705ff78ed8c0e89fab76f5b",
+      "size_bytes": 25794546
     },
     "windows_setup": {
-      "path": "releases/STORM_JAGUAR_1.0.5_Setup.exe",
-      "sha256": "3d609a06137aaa811ba982bb5208d7d59e3468a55042bcd1190f9c8069dd75ea",
-      "size_bytes": 129311144
+      "path": "Files/STORM_JAGUAR_1.0.8_Setup.exe",
+      "sha256": "8c2a71e31244a75b60b6096bc80cc4568559a043e7a1e2cba63d75cd1bf8a427",
+      "size_bytes": 65072616
     },
     "windows_zip": {
-      "path": "releases/STORM_JAGUAR_1.0.5_Windows.zip",
-      "sha256": "b649cfe17c74517041c949b96288d184809e472187c13620aefb61238c5a0d0d",
-      "size_bytes": 77164827
+      "path": "Files/STORM_JAGUAR_1.0.8_Portable.zip",
+      "sha256": "31e7abdbc4a5cbafc9b0a6a59473e1b3de0bd4de0c06195ed13d2ee13d0af1fa",
+      "size_bytes": 11730193
     }
   }
 }

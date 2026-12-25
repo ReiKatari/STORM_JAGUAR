@@ -528,22 +528,28 @@ internal fun computeJaguarKeypadGeometry(
     val safeW = (widthPx - safeLeftPx - safeRightPx).coerceAtLeast(1f)
     val safeH = (heightPx - safeTopPx - safeBottomPx).coerceAtLeast(1f)
 
+    val rightEdge = widthPx - safeRightPx - 8f * d
     val toggleW = 64f * d
     val toggleH = 26f * d
-    val toggleCx = safeLeftPx + safeW * 0.5f
-    val toggleCy = if (isLandscape) safeTopPx + 22f * d else (heightPx - safeBottomPx - toggleH * 0.6f)
+    val panelW = if (isLandscape) (132f * d).coerceAtMost(safeW * 0.22f) else (126f * d).coerceAtMost(safeW * 0.36f)
+    val panelH = if (isLandscape) (136f * d).coerceAtMost(safeH * 0.40f) else (142f * d).coerceAtMost(safeH * 0.24f)
+    val toggleLeft = (rightEdge - toggleW).coerceAtLeast(safeLeftPx + 8f * d)
+    val toggleTop = if (isLandscape) {
+        // Right wing dock below top-right wing hotkeys so 12-KEY never collides with TopCenter or viewport
+        (safeTopPx + 124f * d).coerceAtMost((heightPx - safeBottomPx - toggleH - 8f * d).coerceAtLeast(safeTopPx + 8f * d))
+    } else {
+        (heightPx - safeBottomPx - toggleH - 8f * d).coerceAtLeast(safeTopPx + 8f * d)
+    }
     val toggleRect = Rect(
-        left = toggleCx - toggleW * 0.5f,
-        top = toggleCy - toggleH * 0.5f,
-        right = toggleCx + toggleW * 0.5f,
-        bottom = toggleCy + toggleH * 0.5f,
+        left = toggleLeft,
+        top = toggleTop,
+        right = toggleLeft + toggleW,
+        bottom = toggleTop + toggleH,
     )
 
-    val panelW = if (isLandscape) (132f * d).coerceAtMost(safeW * 0.24f) else (126f * d).coerceAtMost(safeW * 0.36f)
-    val panelH = if (isLandscape) (136f * d).coerceAtMost(safeH * 0.42f) else (142f * d).coerceAtMost(safeH * 0.24f)
-    val panelLeft = toggleCx - panelW * 0.5f
+    val panelLeft = (rightEdge - panelW).coerceAtLeast(safeLeftPx + 8f * d)
     val panelTop = if (isLandscape) {
-        toggleRect.bottom + 6f * d
+        (toggleRect.bottom + 6f * d).coerceAtMost((heightPx - safeBottomPx - panelH - 8f * d).coerceAtLeast(safeTopPx + 8f * d))
     } else {
         (toggleRect.top - panelH - 8f * d).coerceAtLeast(safeTopPx + 8f * d)
     }
