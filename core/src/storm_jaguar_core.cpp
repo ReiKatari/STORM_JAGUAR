@@ -317,6 +317,19 @@ static bool lr_env(unsigned cmd, void* data) {
         case RETRO_ENVIRONMENT_GET_SAVE_DIRECTORY:
             if (data) { *static_cast<const char**>(data) = ctx->save_dir.empty() ? "." : ctx->save_dir.c_str(); return true; }
             return false;
+        case RETRO_ENVIRONMENT_GET_VARIABLE: {
+            auto* var = static_cast<struct retro_variable*>(data);
+            if (!var || !var->key) return false;
+            if (std::strcmp(var->key, "virtualjaguar_usefastblitter") == 0) { var->value = "enabled"; return true; }
+            if (std::strcmp(var->key, "virtualjaguar_bios") == 0) { var->value = "enabled"; return true; }
+            if (std::strcmp(var->key, "virtualjaguar_doom_res_hack") == 0) { var->value = "disabled"; return true; }
+            if (std::strcmp(var->key, "handy_rot") == 0) { var->value = "None"; return true; }
+            if (std::strcmp(var->key, "handy_lcd_ghosting") == 0) { var->value = "disabled"; return true; }
+            return false;
+        }
+        case RETRO_ENVIRONMENT_GET_VARIABLE_UPDATE:
+            if (data) *static_cast<bool*>(data) = false;
+            return true;
         case RETRO_ENVIRONMENT_GET_CAN_DUPE:
             if (data) { *static_cast<bool*>(data) = true; return true; }
             return false;
@@ -503,7 +516,9 @@ void storm_jaguar_get_default_config(StormJaguarConfig* out_cfg) {
     out_cfg->rewind_interval = 1;
     out_cfg->audio_latency_ms = 48;
     out_cfg->audio_stereo_panorama = 0;
-    out_cfg->audio_interp_mode = STORM_AUDIO_INTERP_LINEAR;
+    out_cfg->dynamic_rate_control = 1;
+    out_cfg->drc_max_skew = 0.005f;
+    out_cfg->audio_interp_mode = STORM_AUDIO_INTERP_HERMITE;
 }
 
 int storm_jaguar_set_config(StormJaguarContext* ctx, const StormJaguarConfig* cfg) {
