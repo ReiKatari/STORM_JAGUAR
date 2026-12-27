@@ -2,9 +2,9 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM JAGUAR",
   "package": "com.stormjaguar.emulator",
-  "version": "1.0.9",
-  "version_code": 10009,
-  "previous_version": "1.0.8",
+  "version": "1.0.10",
+  "version_code": 10010,
+  "previous_version": "1.0.9",
   "rules_version_audited": 333,
   "platforms_verified": [
     {
@@ -32,7 +32,7 @@
   },
   "target_level": "EQ8",
   "status": "release",
-  "verified_at_utc": "2026-12-26T01:45:31Z",
+  "verified_at_utc": "2026-12-27T20:27:55Z",
   "screen_categories_verified": [
     "about_credits",
     "ingame_hud",
@@ -41,7 +41,7 @@
     "shader_preview",
     "sgw_store"
   ],
-  "artifact_path": "Files/STORM_JAGUAR_1.0.9.apk",
+  "artifact_path": "Files/STORM_JAGUAR_1.0.10.apk",
   "runtime_checks": {
     "vulkan_and_gles_boot": true,
     "frame_pacing_60fps": true,
@@ -62,23 +62,23 @@
     "internal_storage_storm_root_verified": true,
     "live_game_boot_verified": true
   },
-  "artifact_sha256": "565ca1a34016e13a358d009a0c8a3c06ac6c0dc99e7e53dbc527a31b86fa586d",
+  "artifact_sha256": "912ab93ac87f96541fc5f48ceecffbdd1d8c5c647fd38720e98e06350af81e20",
   "release_artifacts": {
     "android_apk": {
-      "path": "Files/STORM_JAGUAR_1.0.9.apk",
-      "sha256": "565ca1a34016e13a358d009a0c8a3c06ac6c0dc99e7e53dbc527a31b86fa586d",
-      "size_bytes": 25846573
+      "path": "Files/STORM_JAGUAR_1.0.10.apk",
+      "sha256": "912ab93ac87f96541fc5f48ceecffbdd1d8c5c647fd38720e98e06350af81e20",
+      "size_bytes": 25898193
     },
     "windows_setup": {
-      "path": "Files/STORM_JAGUAR_1.0.9_Setup.exe",
-      "sha256": "7c8d78948104e470b66817d71cf94cbcf79708e493809eb9d0b1204e2eed7d7e",
-      "size_bytes": 131360344
+      "path": "Files/STORM_JAGUAR_1.0.10_Setup.exe",
+      "sha256": "67932381b3c0b96622a6dddc358dff725bd9bc095645df456fbac5697a016b08",
+      "size_bytes": 133146208
     },
     "windows_zip": {
-      "path": "Files/STORM_JAGUAR_1.0.9_Portable.zip",
-      "sha256": "0c1edb0d99f60dfd1cae2e547d5cddbbcaa81bf798e906ee062d2868b6163cb3",
-      "size_bytes": 12450985
+      "path": "Files/STORM_JAGUAR_1.0.10_Portable.zip",
+      "sha256": "d7d74696b0627b4da6e97109c5bf9c288b936e1547581ea0be33a0c7743e2fbf",
+      "size_bytes": 14298196
     }
   },
-  "notes": "EQ8 Ultra 333-rule release 1.0.9 (STORM JAGUAR): Rust Aurora Fluid desktop (close exits by default, E333), canonical STORM LIMITS installer, malisx2/Vulkan Driver Center persistence fixes, 3D/Neural shader fixes, and C++ core upgrades."
+  "notes": "EQ8 Ultra 333-rule Wave 2 release 1.0.10 (STORM JAGUAR): In-game SGW Walkthrough overlay (Windows & Android) with levels, bosses, secrets, 1-click cheats, mods & maps; guaranteed complete exit on [X] (E333, 1500ms watchdog, native WM_CLOSE verified); STORM CONNECT installer standard; STORM LIMITS UI (Laws 1-69, Law 66 About tab, 34 WOFF2 fonts)."
 }

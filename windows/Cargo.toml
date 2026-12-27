@@ -1,6 +1,6 @@
 [package]
 name = "storm_jaguar"
-version = "1.0.9"
+version = "1.0.10"
 edition = "2021"
 description = "STORM JAGUAR - Unified STORM Desktop Emulator"
 
