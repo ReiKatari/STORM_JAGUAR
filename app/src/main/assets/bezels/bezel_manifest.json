@@ -46,7 +46,8 @@
       "portraitCutLeft": 43,
       "portraitCutTop": 320,
       "portraitCutRight": 677,
-      "portraitCutBottom": 794
+      "portraitCutBottom": 794,
+      "platform": "all"
     },
     {
       "id": "classic_cartridge",
@@ -92,7 +93,8 @@
       "portraitCutLeft": 43,
       "portraitCutTop": 320,
       "portraitCutRight": 677,
-      "portraitCutBottom": 794
+      "portraitCutBottom": 794,
+      "platform": "all"
     },
     {
       "id": "super_border",
@@ -138,7 +140,8 @@
       "portraitCutLeft": 43,
       "portraitCutTop": 320,
       "portraitCutRight": 677,
-      "portraitCutBottom": 794
+      "portraitCutBottom": 794,
+      "platform": "all"
     },
     {
       "id": "cyber_arcade",
@@ -184,7 +187,8 @@
       "portraitCutLeft": 43,
       "portraitCutTop": 320,
       "portraitCutRight": 677,
-      "portraitCutBottom": 794
+      "portraitCutBottom": 794,
+      "platform": "all"
     },
     {
       "id": "museum_dark",
@@ -230,7 +234,8 @@
       "portraitCutLeft": 43,
       "portraitCutTop": 320,
       "portraitCutRight": 677,
-      "portraitCutBottom": 794
+      "portraitCutBottom": 794,
+      "platform": "all"
     },
     {
       "id": "retro_magazine",
@@ -276,7 +281,8 @@
       "portraitCutLeft": 43,
       "portraitCutTop": 320,
       "portraitCutRight": 677,
-      "portraitCutBottom": 794
+      "portraitCutBottom": 794,
+      "platform": "all"
     },
     {
       "id": "atari_jaguar__hardware_art",

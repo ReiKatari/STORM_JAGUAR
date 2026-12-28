@@ -292,6 +292,7 @@ struct StormJaguarContext {
     uint64_t simd_frames = 0;
     uint64_t rewind_blocks = 0;
     storm::AudioDsp audio_dsp;
+    float rewind_accum = 0.0f;
     storm::RewindRingBuffer rewind;
     storm::VideoPostProcessor vpp;
     storm::MemSearchSession mem_search;
@@ -627,6 +628,8 @@ void storm_jaguar_unload_rom(StormJaguarContext* ctx) {
     if (ctx->loaded && ctx->api.retro_unload_game) { tls_ctx = ctx; ctx->api.retro_unload_game(); }
     if (ctx->api.retro_deinit) { tls_ctx = ctx; ctx->api.retro_deinit(); }
     ctx->api.close();
+    ctx->audio_dsp.reset();
+    ctx->rewind.reset();
     ctx->loaded = false;
     ctx->backend = BACKEND_NONE;
     ctx->rom_bytes.clear();
@@ -737,7 +740,7 @@ int storm_jaguar_run_frame(StormJaguarContext* ctx) {
 
 void storm_jaguar_set_fast_forward(StormJaguarContext* ctx, float mult) {
     if (!ctx) return;
-    ctx->ff_mult = std::max(1.0f, mult);
+    ctx->ff_mult = (mult <= 0.0f) ? 16.0f : std::clamp(mult, 0.25f, 16.0f);
     ctx->audio_dsp.set_fast_forward_mult(ctx->ff_mult);
 }
 
@@ -856,7 +859,14 @@ int storm_jaguar_rewind_step(StormJaguarContext* ctx) { return storm_jaguar_rewi
 int storm_jaguar_rewind_step_speed(StormJaguarContext* ctx, float speed_mult) {
     if (!ctx || !ctx->loaded || !ctx->api.retro_unserialize) return -1;
     if (ctx->hardcore) return STORM_ERR_HARDCORE_BLOCKED;
-    int steps = std::max(1, static_cast<int>(std::round(speed_mult)));
+    if (!std::isfinite(speed_mult) || speed_mult <= 0.0f) speed_mult = 1.0f;
+    const float clamped = std::clamp(speed_mult, 0.25f, 8.0f);
+    ctx->rewind_accum += clamped;
+    const int steps = static_cast<int>(ctx->rewind_accum);
+    if (steps <= 0) {
+        return ctx->rewind.available_frames() > 0 ? 0 : -2;
+    }
+    ctx->rewind_accum -= static_cast<float>(steps);
     std::vector<uint8_t> state;
     bool got = false;
     for (int i = 0; i < steps; ++i) {

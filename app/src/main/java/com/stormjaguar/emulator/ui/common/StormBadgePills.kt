@@ -132,11 +132,11 @@ fun StormColorPill(
 const val StormBoxArtAspectRatio = 512f / 458f
 
 fun platformCoverPillColor(platform: Int): Color = when (platform) {
-    ru.stormgames.jaguar.NativeCore.PLATFORM_GBA -> Color(0xD90284C7)
-    ru.stormgames.jaguar.NativeCore.PLATFORM_GBC -> Color(0xD97C3AED)
-    ru.stormgames.jaguar.NativeCore.PLATFORM_SGB -> Color(0xD9D97706)
-    ru.stormgames.jaguar.NativeCore.PLATFORM_ANALOGUE_POCKET -> Color(0xD910B981)
-    ru.stormgames.jaguar.NativeCore.PLATFORM_POKEMON_MINI -> Color(0xD90284C7)
+    ru.stormgames.jaguar.NativeCore.PLATFORM_COJAG -> Color(0xD90284C7)
+    ru.stormgames.jaguar.NativeCore.PLATFORM_JAGUAR_CD -> Color(0xD97C3AED)
+    ru.stormgames.jaguar.NativeCore.PLATFORM_LYNX -> Color(0xD9D97706)
+    ru.stormgames.jaguar.NativeCore.PLATFORM_JAGUAR_HOMEBREW -> Color(0xD910B981)
+    ru.stormgames.jaguar.NativeCore.PLATFORM_LYNX_II -> Color(0xD90284C7)
     else -> Color(0xD9059669)
 }
 

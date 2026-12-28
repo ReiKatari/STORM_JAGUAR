@@ -1,5 +1,9 @@
 package com.stormjaguar.emulator.ui.emulator.overlay
+import androidx.compose.material.IconButton
+import com.stormjaguar.emulator.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.runtime.mutableStateOf
@@ -568,7 +572,7 @@ internal fun computeJaguarPortraitControlsTopPx(
     profile: SystemOverlayProfile,
     rects: ResolvedControlRects,
 ): Float {
-    val isPm = system == ConsoleSystem.LYNX || system == ConsoleSystem.LYNX_II
+    val isPm = false
     val showShoulders = !isPm && profile.showShoulders
     return listOfNotNull(
         if (profile.showDpad) rects.dpadCenter.y - rects.dpadRadius else null,
@@ -630,6 +634,7 @@ fun VirtualGamepadOverlay(
     onTakeScreenshot: () -> Unit = {},
     modifier: Modifier = Modifier,
     onTurboMaskChanged: (Int) -> Unit = {},
+    onKeypadChanged: (Int) -> Unit = {},
     hideGameplayControls: Boolean = false,
     rewindActive: Boolean = false,
     rewindSpeedMultiplier: Float = JaguarPrefs.coreConfigState.value.rewindSpeedMultiplier,
@@ -662,6 +667,7 @@ fun VirtualGamepadOverlay(
     var activeTouchMask by remember { mutableIntStateOf(0) }
     val touchMaskProvider = remember { { activeTouchMask } }
     var activeTurboMask by remember { mutableIntStateOf(0) }
+    var activeKeypadMask by remember { mutableIntStateOf(0) }
     val turboMaskProvider = remember { { activeTurboMask } }
     val pointerButtons = remember { mutableMapOf<Int, Int>() }
     val pointerTurboButtons = remember { mutableMapOf<Int, Int>() }
@@ -822,8 +828,8 @@ fun VirtualGamepadOverlay(
                     m to 0
                 }
                 RightStickMapping.AB_LR -> {
-                    val leftBit = if (isPokemonMini) NativeCore.KEY_C else NativeCore.KEY_L
-                    val upBit = if (isPokemonMini) NativeCore.KEY_SHAKE else NativeCore.KEY_R
+                    val leftBit = NativeCore.KEY_L
+                    val upBit = NativeCore.KEY_R
                     val m = when {
                         angle >= 337.5 || angle < 22.5 -> NativeCore.KEY_A
                         angle < 67.5 -> NativeCore.KEY_A or NativeCore.KEY_B
@@ -837,8 +843,8 @@ fun VirtualGamepadOverlay(
                     m to 0
                 }
                 RightStickMapping.TURBO_AB -> {
-                    val leftBit = if (isPokemonMini) NativeCore.KEY_C else NativeCore.KEY_L
-                    val upBit = if (isPokemonMini) NativeCore.KEY_SHAKE else NativeCore.KEY_R
+                    val leftBit = NativeCore.KEY_L
+                    val upBit = NativeCore.KEY_R
                     val t = when {
                         angle >= 337.5 || angle < 22.5 -> NativeCore.KEY_A
                         angle < 67.5 -> NativeCore.KEY_A or NativeCore.KEY_B
@@ -1388,8 +1394,30 @@ fun VirtualGamepadOverlay(
                         triggerHapticTick(vibrator, profile.hapticsEnabled)
                         keypadExpanded = !keypadExpanded
                     },
-                    onKeyPress = {
-                        triggerHapticTick(vibrator, profile.hapticsEnabled)
+                    onKeyChanged = { label, pressed ->
+                        val bit = when (label) {
+                            "0" -> NativeCore.KEYPAD_0
+                            "1" -> NativeCore.KEYPAD_1
+                            "2" -> NativeCore.KEYPAD_2
+                            "3" -> NativeCore.KEYPAD_3
+                            "4" -> NativeCore.KEYPAD_4
+                            "5" -> NativeCore.KEYPAD_5
+                            "6" -> NativeCore.KEYPAD_6
+                            "7" -> NativeCore.KEYPAD_7
+                            "8" -> NativeCore.KEYPAD_8
+                            "9" -> NativeCore.KEYPAD_9
+                            "*" -> NativeCore.KEYPAD_STAR
+                            "#" -> NativeCore.KEYPAD_HASH
+                            else -> 0
+                        }
+                        if (bit != 0) {
+                            val next = if (pressed) (activeKeypadMask or bit) else (activeKeypadMask and bit.inv())
+                            if (next != activeKeypadMask) {
+                                if (pressed) triggerHapticTick(vibrator, profile.hapticsEnabled)
+                                activeKeypadMask = next
+                                onKeypadChanged(next)
+                            }
+                        }
                     },
                 )
             }
@@ -1456,6 +1484,16 @@ fun VirtualGamepadOverlay(
             // PortraitDockBar: unified full-width edge-to-edge rectangular bar strictly BELOW gameRect.bottom (STORM JAGUAR / SNES standard)
             val dockWDp = with(density) { dockBarRect.width.toDp() }
             val dockHDp = with(density) { dockBarRect.height.toDp() }
+            val portraitHotkeySlots = listOfNotNull(
+                if (profile.showMenuBtn || !showAnyQuick) 0 else null,
+                if (profile.showQuickSaveBtn && showAnyQuick) 1 else null,
+                if (profile.showQuickLoadBtn && showAnyQuick) 2 else null,
+                if (profile.showFastForwardBtn && showAnyQuick) 3 else null,
+                if (profile.showRewindBtn && showAnyQuick) 4 else null,
+                if (profile.showScreenshotBtn && showAnyQuick) 5 else null,
+                if (showAnyQuick) 6 else null,
+                if (showAnyQuick) 7 else null,
+            ).take(8)
             val portraitCount = (
                 (if (profile.showMenuBtn || !showAnyQuick) 1 else 0) +
                     (if (profile.showQuickSaveBtn && showAnyQuick) 1 else 0) +
@@ -1477,7 +1515,12 @@ fun VirtualGamepadOverlay(
                     .offset { IntOffset(dockBarRect.left.roundToInt(), dockBarRect.top.roundToInt()) }
                     .size(dockWDp, dockHDp)
                     .background(Color(0xEB0B0F1A))
-                    .border(0.8.dp, crimsonAccent.copy(alpha = 0.28f))
+                    .drawBehind {
+                        val lineCol = crimsonAccent.copy(alpha = 0.28f)
+                        val stroke = 0.8.dp.toPx()
+                        drawLine(lineCol, Offset(0f, 0f), Offset(size.width, 0f), stroke)
+                        drawLine(lineCol, Offset(0f, size.height), Offset(size.width, size.height), stroke)
+                    }
                     .padding(horizontal = 8.dp, vertical = 4.dp)
                     .alpha(alpha.coerceIn(0.55f, 1.0f)),
                 horizontalArrangement = Arrangement.spacedBy(portGap, Alignment.CenterHorizontally),
@@ -1490,6 +1533,7 @@ fun VirtualGamepadOverlay(
                         borderGlow = crimsonAccent,
                         active = false,
                         sizeDp = portBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_menu),
                         onClick = { triggerHapticTick(vibrator, profile.hapticsEnabled); onOpenMenu() },
                     )
                 }
@@ -1500,6 +1544,7 @@ fun VirtualGamepadOverlay(
                         borderGlow = crimsonAccent,
                         active = false,
                         sizeDp = portBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_save),
                         onClick = { triggerHapticTick(vibrator, profile.hapticsEnabled); onQuickSave() },
                     )
                 }
@@ -1510,6 +1555,7 @@ fun VirtualGamepadOverlay(
                         borderGlow = crimsonAccent,
                         active = false,
                         sizeDp = portBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_load),
                         onClick = { triggerHapticTick(vibrator, profile.hapticsEnabled); onQuickLoad() },
                     )
                 }
@@ -1521,6 +1567,7 @@ fun VirtualGamepadOverlay(
                         active = fastForwardActive || showFastForwardRadial,
                         pulseWhenActive = true,
                         sizeDp = portBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_ff),
                         onClick = {},
                         speedController = ffGestureController,
                     )
@@ -1534,6 +1581,7 @@ fun VirtualGamepadOverlay(
                         active = rewindActive || showRewindRadial,
                         pulseWhenActive = true,
                         sizeDp = portBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_rewind),
                         onClick = {},
                         speedController = rewindGestureController,
                     )
@@ -1545,6 +1593,7 @@ fun VirtualGamepadOverlay(
                         borderGlow = crimsonAccent,
                         active = false,
                         sizeDp = portBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_screenshot),
                         onClick = { triggerHapticTick(vibrator, profile.hapticsEnabled); onTakeScreenshot() },
                     )
                 }
@@ -1555,6 +1604,7 @@ fun VirtualGamepadOverlay(
                         borderGlow = crimsonAccent,
                         active = leftMode != 0,
                         sizeDp = portBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_mode),
                         onClick = toggleStickMode,
                     )
                     StormDrawerIconButton(
@@ -1563,6 +1613,7 @@ fun VirtualGamepadOverlay(
                         borderGlow = crimsonAccent,
                         active = profile.swapDpadAndStick,
                         sizeDp = portBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_swap),
                         onClick = toggleLeftHanded,
                     )
                 }
@@ -1588,6 +1639,7 @@ fun VirtualGamepadOverlay(
                             borderGlow = crimsonAccent,
                             active = false,
                             sizeDp = symmetricBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_menu),
                             onClick = { triggerHapticTick(vibrator, profile.hapticsEnabled); onOpenMenu() },
                         )
                     }
@@ -1598,6 +1650,7 @@ fun VirtualGamepadOverlay(
                             borderGlow = crimsonAccent,
                             active = false,
                             sizeDp = symmetricBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_save),
                             onClick = { triggerHapticTick(vibrator, profile.hapticsEnabled); onQuickSave() },
                         )
                     }
@@ -1611,6 +1664,7 @@ fun VirtualGamepadOverlay(
                                 borderGlow = crimsonAccent,
                                 active = false,
                                 sizeDp = symmetricBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_load),
                                 onClick = { triggerHapticTick(vibrator, profile.hapticsEnabled); onQuickLoad() },
                             )
                         }
@@ -1622,6 +1676,7 @@ fun VirtualGamepadOverlay(
                                 active = fastForwardActive || showFastForwardRadial,
                                 pulseWhenActive = true,
                                 sizeDp = symmetricBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_ff),
                                 onClick = {},
                                 speedController = ffGestureController,
                             )
@@ -1650,6 +1705,7 @@ fun VirtualGamepadOverlay(
                                 active = rewindActive || showRewindRadial,
                                 pulseWhenActive = true,
                                 sizeDp = symmetricBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_rewind),
                                 onClick = {},
                                 speedController = rewindGestureController,
                             )
@@ -1661,6 +1717,7 @@ fun VirtualGamepadOverlay(
                                 borderGlow = crimsonAccent,
                                 active = false,
                                 sizeDp = symmetricBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_screenshot),
                                 onClick = { triggerHapticTick(vibrator, profile.hapticsEnabled); onTakeScreenshot() },
                             )
                         }
@@ -1672,6 +1729,7 @@ fun VirtualGamepadOverlay(
                             borderGlow = crimsonAccent,
                             active = leftMode != 0,
                             sizeDp = symmetricBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_mode),
                             onClick = toggleStickMode,
                         )
                         StormDrawerIconButton(
@@ -1680,6 +1738,7 @@ fun VirtualGamepadOverlay(
                             borderGlow = crimsonAccent,
                             active = profile.swapDpadAndStick,
                             sizeDp = symmetricBtnDp,
+                        contentDescription = stringResource(R.string.a11y_hotkey_swap),
                             onClick = toggleLeftHanded,
                         )
                     }
@@ -1714,6 +1773,7 @@ private fun StormDrawerIconButton(
     sizeDp: androidx.compose.ui.unit.Dp = 42.dp,
     pulseWhenActive: Boolean = false,
     engagedBorderGlow: Color = borderGlow,
+    contentDescription: String? = null,
     onLongPress: (() -> Unit)? = null,
     speedController: SpeedHotkeyGestureController? = null,
 ) {
@@ -1848,7 +1908,7 @@ private fun StormDrawerIconButton(
     ) {
         Icon(
             imageVector = icon,
-            contentDescription = null,
+            contentDescription = contentDescription,
             tint = tintColor,
             modifier = Modifier.size((sizeDp * 0.53f).coerceIn(13.dp, 21.dp)),
         )
@@ -2430,6 +2490,7 @@ private fun FloatingQuickActionButton(
     alpha: Float,
     onBoundsChanged: (Rect) -> Unit,
     hotkeyStyle: String = "circle",
+    contentDescription: String? = null,
     onClick: () -> Unit,
 ) {
     val density = LocalDensity.current
@@ -2491,7 +2552,7 @@ private fun FloatingQuickActionButton(
     ) {
         Icon(
             imageVector = icon,
-            contentDescription = null,
+            contentDescription = contentDescription,
             tint = if (active || isPressed) accent else Color.White,
             modifier = Modifier.size(iconDp),
         )
@@ -2652,7 +2713,7 @@ private fun JaguarKeypadOverlay(
     expanded: Boolean,
     style: JaguarButtonStyle,
     onToggle: () -> Unit,
-    onKeyPress: (String) -> Unit,
+    onKeyChanged: (String, Boolean) -> Unit,
 ) {
     val density = LocalDensity.current
     val toggleW = with(density) { geo.toggleRect.width.toDp() }
@@ -2698,8 +2759,7 @@ private fun JaguarKeypadOverlay(
                     horizontalArrangement = Arrangement.spacedBy(3.dp),
                 ) {
                     rowKeys.forEach { keyLabel ->
-                        val interactionSource = remember(keyLabel) { MutableInteractionSource() }
-                        val isPressed by interactionSource.collectIsPressedAsState()
+                        var isPressed by remember(keyLabel) { mutableStateOf(false) }
                         val pressAnim by animateFloatAsState(
                             targetValue = if (isPressed) 1f else 0f,
                             animationSpec = spring(stiffness = 780f, dampingRatio = 0.72f),
@@ -2784,7 +2844,20 @@ private fun JaguarKeypadOverlay(
                                         style = Stroke(width = 1.0f + 0.8f * pressAnim),
                                     )
                                 }
-                                .clickable(interactionSource = interactionSource, indication = null) { onKeyPress(keyLabel) },
+                                .pointerInput(keyLabel) {
+                                    detectTapGestures(
+                                        onPress = {
+                                            isPressed = true
+                                            onKeyChanged(keyLabel, true)
+                                            try {
+                                                tryAwaitRelease()
+                                            } finally {
+                                                isPressed = false
+                                                onKeyChanged(keyLabel, false)
+                                            }
+                                        },
+                                    )
+                                },
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(

@@ -688,12 +688,12 @@ private fun RomTechPassportCard(
     }
     val platformFullSpec = remember(rom.platform, rom.platformLabel) {
         when (rom.platform) {
-            NativeCore.PLATFORM_GB -> "Nintendo Game Boy"
-            NativeCore.PLATFORM_GBC -> "Nintendo Game Boy Color"
-            NativeCore.PLATFORM_GBA -> "Nintendo Game Boy Advance"
-            NativeCore.PLATFORM_SGB -> "Super Game Boy"
-            NativeCore.PLATFORM_ANALOGUE_POCKET -> "Analogue Pocket"
-            NativeCore.PLATFORM_POKEMON_MINI -> "Nintendo Pokemon Mini"
+            NativeCore.PLATFORM_JAGUAR -> "Atari Jaguar"
+            NativeCore.PLATFORM_JAGUAR_CD -> "Atari Jaguar CD"
+            NativeCore.PLATFORM_COJAG -> "Atari Cojag"
+            NativeCore.PLATFORM_LYNX -> "Atari Lynx"
+            NativeCore.PLATFORM_JAGUAR_HOMEBREW -> "Atari Jaguar Homebrew"
+            NativeCore.PLATFORM_LYNX_II -> "Atari Lynx II"
             else -> rom.platformLabel
         }
     }

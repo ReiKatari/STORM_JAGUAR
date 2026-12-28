@@ -37,11 +37,11 @@ object RomRepository {
     )
     private const val SGW_STREAM_CACHE_MAX_BYTES = 128L * 1024L * 1024L
     private val VALID_PLATFORMS = setOf(
-        NativeCore.PLATFORM_GB,
-        NativeCore.PLATFORM_GBC,
-        NativeCore.PLATFORM_GBA,
-        NativeCore.PLATFORM_SGB,
-        NativeCore.PLATFORM_POKEMON_MINI,
+        NativeCore.PLATFORM_JAGUAR,
+        NativeCore.PLATFORM_JAGUAR_CD,
+        NativeCore.PLATFORM_COJAG,
+        NativeCore.PLATFORM_LYNX,
+        NativeCore.PLATFORM_LYNX_II,
     )
     private val GENERIC_DISC_BASENAMES = setOf("disc", "disk", "track", "track01", "game", "title", "image", "rom")
 

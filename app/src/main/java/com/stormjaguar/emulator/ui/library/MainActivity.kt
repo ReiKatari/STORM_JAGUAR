@@ -292,7 +292,7 @@ class MainActivity : AppCompatActivity() {
                                 RomFilter.RUS_TRANSLATIONS -> SgwVersionMatcher.hasTranslationMarker(rom.fileName) ||
                                     installedMetaByUriState.value[rom.uriString]?.isRussian == true
                                 RomFilter.RETRO_ACHIEVEMENTS -> rom.md5.lowercase() in confirmedRaHashesState.value
-                                RomFilter.LYNX -> ((rom.hwFlags and NativeCore.HW_SGB) != 0) || rom.platform == NativeCore.PLATFORM_SGB
+                                RomFilter.LYNX -> ((rom.hwFlags and NativeCore.HW_SGB) != 0) || rom.platform == NativeCore.PLATFORM_LYNX
                                 else -> activeFilter.matchesPlatform(rom.platform)
                             }
                             val matchesMod = RomModTagExtractor.matchesModFilter(rom, modFilterState.value)
@@ -827,12 +827,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun sgwPlatformToNative(plat: SgwPlatform): Int = when (plat) {
-        SgwPlatform.JAGUAR -> NativeCore.PLATFORM_GB
-        SgwPlatform.LYNX -> NativeCore.PLATFORM_SGB
-        SgwPlatform.JAGUAR_HOMEBREW -> NativeCore.PLATFORM_ANALOGUE_POCKET
-        SgwPlatform.JAGUAR_CD -> NativeCore.PLATFORM_GBC
-        SgwPlatform.COJAG -> NativeCore.PLATFORM_GBA
-        SgwPlatform.LYNX_II -> NativeCore.PLATFORM_POKEMON_MINI
+        SgwPlatform.JAGUAR -> NativeCore.PLATFORM_JAGUAR
+        SgwPlatform.LYNX -> NativeCore.PLATFORM_LYNX
+        SgwPlatform.JAGUAR_HOMEBREW -> NativeCore.PLATFORM_JAGUAR_HOMEBREW
+        SgwPlatform.JAGUAR_CD -> NativeCore.PLATFORM_JAGUAR_CD
+        SgwPlatform.COJAG -> NativeCore.PLATFORM_COJAG
+        SgwPlatform.LYNX_II -> NativeCore.PLATFORM_LYNX_II
     }
 
     private fun mergeLocalAndCloudRoms(

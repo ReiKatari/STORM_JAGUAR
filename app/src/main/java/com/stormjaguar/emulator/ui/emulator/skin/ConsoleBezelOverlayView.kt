@@ -3,6 +3,7 @@ package com.stormjaguar.emulator.ui.emulator.skin
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.RectF
 import android.util.LruCache
 import android.net.Uri
 import androidx.annotation.StringRes
@@ -10,7 +11,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -136,7 +136,46 @@ object BezelRepository {
         val style: String,
         val landscapeFile: String?,
         val portraitFile: String?,
+        val landscapeCutout: RectF? = null,
+        val portraitCutout: RectF? = null,
     )
+
+    private fun parseNormalizedRect(
+        obj: org.json.JSONObject,
+        prefix: String,
+        arrKey: String,
+    ): RectF? {
+        val lk = if (prefix.isEmpty()) "cutoutLeft" else "${prefix}CutoutLeft"
+        val tk = if (prefix.isEmpty()) "cutoutTop" else "${prefix}CutoutTop"
+        val rk = if (prefix.isEmpty()) "cutoutRight" else "${prefix}CutoutRight"
+        val bk = if (prefix.isEmpty()) "cutoutBottom" else "${prefix}CutoutBottom"
+        if (obj.has(lk) && obj.has(rk)) {
+            return RectF(
+                obj.optDouble(lk, 0.15).toFloat(),
+                obj.optDouble(tk, 0.05).toFloat(),
+                obj.optDouble(rk, 0.85).toFloat(),
+                obj.optDouble(bk, 0.95).toFloat(),
+            )
+        }
+        val arr = obj.optJSONArray(arrKey)
+        if (arr != null && arr.length() >= 4) {
+            val x = arr.optDouble(0, 0.15).toFloat()
+            val y = arr.optDouble(1, 0.05).toFloat()
+            val w = arr.optDouble(2, 0.70).toFloat()
+            val h = arr.optDouble(3, 0.90).toFloat()
+            return RectF(x, y, x + w, y + h)
+        }
+        val cObjKey = if (prefix.isEmpty()) "cutout" else "${prefix}Cutout"
+        obj.optJSONObject(cObjKey)?.let { c ->
+            return RectF(
+                c.optDouble("left", 0.15).toFloat(),
+                c.optDouble("top", 0.05).toFloat(),
+                c.optDouble("right", 0.85).toFloat(),
+                c.optDouble("bottom", 0.95).toFloat(),
+            )
+        }
+        return null
+    }
 
     @Volatile private var bezelManifestCache: Map<String, BezelManifestEntry>? = null
 
@@ -159,7 +198,9 @@ object BezelRepository {
                 val port = listOf("portrait", "portraitAssetFile", "portraitFile")
                     .firstNotNullOfOrNull { k -> obj.optString(k, "").trim().takeIf { it.isNotEmpty() } }
                     ?.removePrefix("bezels/")?.trimStart('/')
-                val entry = BezelManifestEntry(plat, style, land, port)
+                val lCut = parseNormalizedRect(obj, "", "screen_rect")
+                val pCut = parseNormalizedRect(obj, "portrait", "portrait_screen_rect")
+                val entry = BezelManifestEntry(plat, style, land, port, lCut, pCut)
                 if (plat.isNotEmpty()) {
                     map["$plat/$style"] = entry
                     if (idVal.isNotEmpty()) map.putIfAbsent("$plat/$idVal", entry)
@@ -192,22 +233,31 @@ object BezelRepository {
         maxW: Int,
         maxH: Int,
         system: ConsoleSystem = ConsoleSystem.COJAG,
-    ): ImageBitmap? {
+    ): ImageBitmap? = loadStudioBezelBitmapAndCutout(context, styleKey, isPortrait, maxW, maxH, system)?.first
+
+    fun loadStudioBezelBitmapAndCutout(
+        context: Context,
+        styleKey: String,
+        isPortrait: Boolean,
+        maxW: Int,
+        maxH: Int,
+        system: ConsoleSystem = ConsoleSystem.COJAG,
+    ): Pair<ImageBitmap, RectF?>? {
         if (styleKey.isBlank() || styleKey == "none" || styleKey == "custom") return null
         val folder = resolvePlatformFolder(system)
         val suffix = if (isPortrait) "_portrait.webp" else ".webp"
         val cacheKey = "${folder}_${styleKey}${suffix}_${maxW.coerceAtLeast(64)}x${maxH.coerceAtLeast(64)}"
-        studioCache.get(cacheKey)?.let { return it }
-
         val manifest = ensureBezelManifest(context)
         val mEntry = manifest["$folder/$styleKey"] ?: manifest["$folder/${folder}_$styleKey"] ?: manifest["*/$styleKey"]
+        val resolvedCutout = if (isPortrait) (mEntry?.portraitCutout ?: mEntry?.landscapeCutout) else (mEntry?.landscapeCutout ?: mEntry?.portraitCutout)
+        studioCache.get(cacheKey)?.let { return it to resolvedCutout }
+
         val manifestPath = if (isPortrait) (mEntry?.portraitFile ?: mEntry?.landscapeFile) else mEntry?.landscapeFile
         val candidates = (listOfNotNull(manifestPath?.let { "bezels/$it" }) + if (isPortrait) {
             listOf(
                 "bezels/$folder/${styleKey}_portrait.webp",
                 "bezels/$folder/${folder}_${styleKey}_portrait.webp",
                 "bezels/$folder/${styleKey}.webp",
-                "bezels/$folder/${folder}_${styleKey}.webp",
                 "bezels/$folder/${folder}_${styleKey}.webp",
                 "bezels/${styleKey}_portrait.webp",
                 "bezels/${styleKey}.webp",
@@ -239,7 +289,7 @@ object BezelRepository {
             }.getOrNull()
             if (bmp != null) {
                 studioCache.put(cacheKey, bmp)
-                return bmp
+                return bmp to resolvedCutout
             }
         }
         return null
@@ -297,69 +347,69 @@ private data class BezelSystemThemeColors(
 private fun bezelThemeFor(system: ConsoleSystem): BezelSystemThemeColors = when (system) {
     ConsoleSystem.LYNX -> BezelSystemThemeColors(
         title = "ATARI LYNX",
-        subtitleRes = R.string.bezel_sub_gb,
+        subtitleRes = R.string.bezel_sub_1,
         primary = Color(0xFF334155),
         secondary = Color(0xFF0F172A),
         accent = Color(0xFFF59E0B),
         shellTint = Color(0xFF1E293B),
         stripeA = Color(0xFFF59E0B),
         stripeB = Color(0xFFEF4444),
-        chipCodeRes = R.string.bezel_chip_gb,
+        chipCodeRes = R.string.bezel_chip_1,
     )
     ConsoleSystem.JAGUAR_HOMEBREW -> BezelSystemThemeColors(
         title = "ATARI JAGUAR HOMEBREW",
-        subtitleRes = R.string.bezel_sub_gb,
+        subtitleRes = R.string.bezel_sub_1,
         primary = Color(0xFF1F242D),
         secondary = Color(0xFF0C0E14),
         accent = Color(0xFF10B981),
         shellTint = Color(0xFF141820),
         stripeA = Color(0xFF10B981),
         stripeB = Color(0xFF38BDF8),
-        chipCodeRes = R.string.bezel_chip_gb,
+        chipCodeRes = R.string.bezel_chip_1,
     )
     ConsoleSystem.JAGUAR -> BezelSystemThemeColors(
         title = "ATARI JAGUAR",
-        subtitleRes = R.string.bezel_sub_gb,
+        subtitleRes = R.string.bezel_sub_1,
         primary = Color(0xFF27272A),
         secondary = Color(0xFF09090B),
         accent = Color(0xFFEF4444),
         shellTint = Color(0xFF18181B),
         stripeA = Color(0xFFEF4444),
         stripeB = Color(0xFF38BDF8),
-        chipCodeRes = R.string.bezel_chip_gb,
+        chipCodeRes = R.string.bezel_chip_1,
     )
     ConsoleSystem.JAGUAR_CD -> BezelSystemThemeColors(
         title = "ATARI JAGUAR CD",
-        subtitleRes = R.string.bezel_sub_gbc,
+        subtitleRes = R.string.bezel_sub_2,
         primary = Color(0xFF4F46E5),
         secondary = Color(0xFF1E1B4B),
         accent = Color(0xFF38BDF8),
         shellTint = Color(0xFF312E81),
         stripeA = Color(0xFF6366F1),
         stripeB = Color(0xFFEF4444),
-        chipCodeRes = R.string.bezel_chip_gbc,
+        chipCodeRes = R.string.bezel_chip_2,
     )
     ConsoleSystem.COJAG -> BezelSystemThemeColors(
         title = "ATARI COJAG ARCADE",
-        subtitleRes = R.string.bezel_sub_gba,
+        subtitleRes = R.string.bezel_sub_3,
         primary = Color(0xFFB91C1C),
         secondary = Color(0xFF18181B),
         accent = Color(0xFFFACC15),
         shellTint = Color(0xFF7F1D1D),
         stripeA = Color(0xFFEF4444),
         stripeB = Color(0xFFFACC15),
-        chipCodeRes = R.string.bezel_chip_gba,
+        chipCodeRes = R.string.bezel_chip_3,
     )
     ConsoleSystem.LYNX_II -> BezelSystemThemeColors(
         title = "ATARI LYNX II",
-        subtitleRes = R.string.bezel_sub_pm,
+        subtitleRes = R.string.bezel_sub_4,
         primary = Color(0xFF2563EB),
         secondary = Color(0xFF102247),
         accent = Color(0xFFFACC15),
         shellTint = Color(0xFF1D4ED8),
         stripeA = Color(0xFF3B82F6),
         stripeB = Color(0xFFFACC15),
-        chipCodeRes = R.string.bezel_chip_pm,
+        chipCodeRes = R.string.bezel_chip_4,
     )
 }
 
@@ -383,16 +433,16 @@ fun ConsoleBezelOverlayView(
         if (wInt <= 1 || hInt <= 1) return@BoxWithConstraints
 
         val isPortraitLayout = hInt > wInt
-        val studioBmp by produceState<ImageBitmap?>(
+        val studioBezel by produceState<Pair<ImageBitmap, RectF?>?>(
             initialValue = null,
             system, style, isPortraitLayout, profile.customBezelPath, wInt, hInt,
         ) {
             value = kotlinx.coroutines.withContext(Dispatchers.IO) {
                 if (style == SystemBezelStyle.CUSTOM) {
-                    BezelRepository.loadScaledBitmap(profile.customBezelPath, wInt, hInt)
-                        ?: BezelRepository.loadStudioBezelBitmap(context, SystemBezelStyle.HARDWARE_ART.key, isPortraitLayout, wInt, hInt, system)
+                    BezelRepository.loadScaledBitmap(profile.customBezelPath, wInt, hInt)?.let { it to null }
+                        ?: BezelRepository.loadStudioBezelBitmapAndCutout(context, SystemBezelStyle.HARDWARE_ART.key, isPortraitLayout, wInt, hInt, system)
                 } else {
-                    BezelRepository.loadStudioBezelBitmap(context, style.key, isPortraitLayout, wInt, hInt, system)
+                    BezelRepository.loadStudioBezelBitmapAndCutout(context, style.key, isPortraitLayout, wInt, hInt, system)
                 }
             }
         }
@@ -401,7 +451,7 @@ fun ConsoleBezelOverlayView(
         var renderedW by remember { mutableIntStateOf(0) }
         var renderedH by remember { mutableIntStateOf(0) }
 
-        LaunchedEffect(wInt, hInt, system, style, studioBmp, screenRect, dimFactor) {
+        LaunchedEffect(wInt, hInt, system, style, studioBezel, screenRect, dimFactor) {
             if (renderedW != 0 && (renderedW != wInt || renderedH != hInt)) {
                 kotlinx.coroutines.delay(45L)
             }
@@ -418,10 +468,10 @@ fun ConsoleBezelOverlayView(
                     val holePath = Path().apply {
                         addRoundRect(RoundRect(rect = screenRect, cornerRadius = CornerRadius(6f, 6f)))
                     }
-                    val loadedStudioBmp = studioBmp
+                    val loadedStudio = studioBezel
                     clipPath(holePath, clipOp = ClipOp.Difference) {
-                        if (loadedStudioBmp != null) {
-                            drawStudioImageBezelFrame(loadedStudioBmp, wInt, hInt, screenRect, dimFactor)
+                        if (loadedStudio != null) {
+                            drawStudioImageBezelFrame(loadedStudio.first, loadedStudio.second, wInt, hInt, screenRect, dimFactor)
                         } else {
                             val effectiveStyle = if (style == SystemBezelStyle.CUSTOM) SystemBezelStyle.HARDWARE_ART else style
                             drawProceduralBezelArtwork(size.width, size.height, screenRect, system, effectiveStyle, dimFactor)
@@ -455,6 +505,7 @@ fun ConsoleBezelOverlayView(
 
 private fun DrawScope.drawStudioImageBezelFrame(
     bmp: ImageBitmap,
+    cutout: RectF?,
     cw: Int,
     ch: Int,
     screenRect: Rect,
@@ -463,74 +514,46 @@ private fun DrawScope.drawStudioImageBezelFrame(
     val bw = bmp.width.coerceAtLeast(4)
     val bh = bmp.height.coerceAtLeast(4)
     val isLandscape = cw >= ch
-    if (isLandscape && bw >= bh) {
-        // Align 1920x1080 studio bezel cleanly so its left/right wings frame the centered viewport
+    if ((isLandscape && bw >= bh) || (!isLandscape && bh >= bw)) {
         drawRect(color = Color(0xFF06080E).copy(alpha = dim), size = Size(cw.toFloat(), ch.toFloat()))
-        // Standard studio cutout is centered (~0.19..0.81 X, ~0.045..0.955 Y)
-        val srcCutLeft = (bw * 0.19f).roundToInt().coerceIn(8, bw / 2 - 4)
-        val srcCutRight = (bw * 0.81f).roundToInt().coerceIn(bw / 2 + 4, bw - 8)
-        val leftPillarDstW = screenRect.left.roundToInt().coerceAtLeast(0)
-        val rightPillarDstX = screenRect.right.roundToInt().coerceAtMost(cw)
-        val rightPillarDstW = (cw - rightPillarDstX).coerceAtLeast(0)
-        // Draw full background cover first so top/bottom & center rims align nicely, then sharp side wings
-        drawImage(
-            image = bmp,
-            dstOffset = IntOffset.Zero,
-            dstSize = IntSize(cw, ch),
-            alpha = dim,
-        )
-        if (leftPillarDstW > 8) {
-            drawImage(
-                image = bmp,
-                srcOffset = IntOffset.Zero,
-                srcSize = IntSize(srcCutLeft, bh),
-                dstOffset = IntOffset.Zero,
-                dstSize = IntSize(leftPillarDstW, ch),
-                alpha = dim,
-            )
-        }
-        if (rightPillarDstW > 8) {
-            drawImage(
-                image = bmp,
-                srcOffset = IntOffset(srcCutRight, 0),
-                srcSize = IntSize((bw - srcCutRight).coerceAtLeast(1), bh),
-                dstOffset = IntOffset(rightPillarDstX, 0),
-                dstSize = IntSize(rightPillarDstW, ch),
-                alpha = dim,
-            )
-        }
-    } else if (!isLandscape && bh >= bw) {
-        // Dedicated 1080x2400 portrait studio bezel: marquee top + deck bottom aligned tightly to screenRect
-        drawImage(
-            image = bmp,
-            dstOffset = IntOffset.Zero,
-            dstSize = IntSize(cw, ch),
-            alpha = dim,
-        )
-        val srcCutTop = (bh * 0.17f).roundToInt().coerceIn(8, bh / 2)
-        val srcCutBot = (bh * 0.54f).roundToInt().coerceIn(bh / 2, bh - 8)
-        val dstTopH = screenRect.top.roundToInt().coerceAtLeast(0)
-        val dstBotY = screenRect.bottom.roundToInt().coerceIn(dstTopH, ch)
-        val dstBotH = (ch - dstBotY).coerceAtLeast(0)
-        if (dstTopH > 4) {
-            drawImage(
-                image = bmp,
-                srcOffset = IntOffset.Zero,
-                srcSize = IntSize(bw, srcCutTop),
-                dstOffset = IntOffset.Zero,
-                dstSize = IntSize(cw, dstTopH),
-                alpha = dim,
-            )
-        }
-        if (dstBotH > 4) {
-            drawImage(
-                image = bmp,
-                srcOffset = IntOffset(0, srcCutBot),
-                srcSize = IntSize(bw, (bh - srcCutBot).coerceAtLeast(1)),
-                dstOffset = IntOffset(0, dstBotY),
-                dstSize = IntSize(cw, dstBotH),
-                alpha = dim,
-            )
+        val cLeft = (cutout?.left ?: if (isLandscape) 0.19f else 0.06f).coerceIn(0.02f, 0.48f)
+        val cRight = (cutout?.right ?: if (isLandscape) 0.81f else 0.94f).coerceIn(cLeft + 0.04f, 0.98f)
+        val cTop = (cutout?.top ?: if (isLandscape) 0.045f else 0.17f).coerceIn(0.01f, 0.48f)
+        val cBot = (cutout?.bottom ?: if (isLandscape) 0.955f else 0.54f).coerceIn(cTop + 0.04f, 0.99f)
+
+        val sx1 = (bw * cLeft).roundToInt().coerceIn(1, bw - 2)
+        val sx2 = (bw * cRight).roundToInt().coerceIn(sx1 + 1, bw - 1)
+        val sy1 = (bh * cTop).roundToInt().coerceIn(1, bh - 2)
+        val sy2 = (bh * cBot).roundToInt().coerceIn(sy1 + 1, bh - 1)
+
+        val dx1 = screenRect.left.roundToInt().coerceIn(0, cw)
+        val dx2 = screenRect.right.roundToInt().coerceIn(dx1, cw)
+        val dy1 = screenRect.top.roundToInt().coerceIn(0, ch)
+        val dy2 = screenRect.bottom.roundToInt().coerceIn(dy1, ch)
+
+        val srcXs = intArrayOf(0, sx1, sx2, bw)
+        val srcYs = intArrayOf(0, sy1, sy2, bh)
+        val dstXs = intArrayOf(0, dx1, dx2, cw)
+        val dstYs = intArrayOf(0, dy1, dy2, ch)
+
+        for (row in 0 until 3) {
+            val sh = srcYs[row + 1] - srcYs[row]
+            val dh = dstYs[row + 1] - dstYs[row]
+            if (sh <= 0 || dh <= 0) continue
+            for (col in 0 until 3) {
+                if (row == 1 && col == 1) continue
+                val sw = srcXs[col + 1] - srcXs[col]
+                val dw = dstXs[col + 1] - dstXs[col]
+                if (sw <= 0 || dw <= 0) continue
+                drawImage(
+                    image = bmp,
+                    srcOffset = IntOffset(srcXs[col], srcYs[row]),
+                    srcSize = IntSize(sw, sh),
+                    dstOffset = IntOffset(dstXs[col], dstYs[row]),
+                    dstSize = IntSize(dw, dh),
+                    alpha = dim,
+                )
+            }
         }
     } else {
         drawAdaptiveCustomPngBezel(bmp, cw, ch, screenRect, dim)
@@ -964,7 +987,7 @@ fun BezelMiniPreview(
                         val hole = Path().apply { addRoundRect(RoundRect(rect, CornerRadius(4f, 4f))) }
                         clipPath(hole, ClipOp.Difference) {
                             if (previewBmp != null) {
-                                drawStudioImageBezelFrame(previewBmp, wPx, hPx, rect, 1f)
+                                drawStudioImageBezelFrame(previewBmp, null, wPx, hPx, rect, 1f)
                             } else {
                                 drawProceduralBezelArtwork(size.width, size.height, rect, system, if (style == SystemBezelStyle.CUSTOM) SystemBezelStyle.HARDWARE_ART else style, 1f)
                             }
@@ -1002,12 +1025,7 @@ fun BezelPickerDialog(
 ) {
     val colors = watermelon
     var activeTab by remember { mutableStateOf(initialSystem) }
-    val profile = when (activeTab) {
-        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> JaguarPrefs.gbOverlayState.value
-        ConsoleSystem.JAGUAR_CD -> JaguarPrefs.gbcOverlayState.value
-        ConsoleSystem.COJAG -> JaguarPrefs.gbaOverlayState.value
-        ConsoleSystem.LYNX_II -> JaguarPrefs.pmOverlayState.value
-    }
+    val profile = JaguarPrefs.getOverlayProfile(activeTab)
     val activeStyle = SystemBezelStyle.fromKey(profile.bezelStyle)
 
     StormDsDialogScaffold(

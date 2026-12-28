@@ -83,12 +83,12 @@ import java.util.Locale
 import kotlin.math.absoluteValue
 
 fun platformBadgeColors(platform: Int): Pair<Color, Color> = when (platform) {
-    NativeCore.PLATFORM_GB -> Color(0xFF059669) to Color.White
-    NativeCore.PLATFORM_GBC -> Color(0xFF7C3AED) to Color.White
-    NativeCore.PLATFORM_GBA -> Color(0xFF0284C7) to Color.White
-    NativeCore.PLATFORM_SGB -> Color(0xFFD97706) to Color.White
-    NativeCore.PLATFORM_ANALOGUE_POCKET -> Color(0xFF10B981) to Color.White
-    NativeCore.PLATFORM_POKEMON_MINI -> Color(0xFF0F766E) to Color.White
+    NativeCore.PLATFORM_JAGUAR -> Color(0xFF059669) to Color.White
+    NativeCore.PLATFORM_JAGUAR_CD -> Color(0xFF7C3AED) to Color.White
+    NativeCore.PLATFORM_COJAG -> Color(0xFF0284C7) to Color.White
+    NativeCore.PLATFORM_LYNX -> Color(0xFFD97706) to Color.White
+    NativeCore.PLATFORM_JAGUAR_HOMEBREW -> Color(0xFF10B981) to Color.White
+    NativeCore.PLATFORM_LYNX_II -> Color(0xFF0F766E) to Color.White
     else -> Color(0xFF059669) to Color.White
 }
 

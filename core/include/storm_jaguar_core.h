@@ -20,7 +20,7 @@ extern "C" {
   #define STORM_JAGUAR_API __attribute__((visibility("default")))
 #endif
 
-#define STORM_JAGUAR_VERSION_STRING "1.0.10"
+#define STORM_JAGUAR_VERSION_STRING "1.0.11"
 
 /* Key bitmask */
 enum {

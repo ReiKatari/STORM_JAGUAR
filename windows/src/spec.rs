@@ -66,7 +66,7 @@ pub const SPEC: EmulatorSpec = EmulatorSpec {
     has_lightgun: true,
     has_mic: false,
     has_nfc: false,
-    has_disc_swap: false,
+    has_disc_swap: true,
     has_rumble: true,
     has_vmu: false,
     has_keyboard: false,

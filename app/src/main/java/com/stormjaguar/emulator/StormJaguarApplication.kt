@@ -10,6 +10,7 @@ import android.os.LocaleList
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
 import com.stormjaguar.emulator.data.JaguarPrefs
+import com.stormjaguar.emulator.data.StormEcosystemProfileSync
 import com.stormjaguar.emulator.data.StormUserStorage
 import com.stormjaguar.emulator.ui.theme.AppOrientationManager
 import com.stormjaguar.emulator.ui.theme.AppThemeManager
@@ -45,6 +46,7 @@ class StormJaguarApplication : Application() {
         JaguarPrefs.init(this)
         AppOrientationManager.registerLifecycleCallbacks(this)
         AppThemeManager.init(this)
+        StormEcosystemProfileSync.syncFromDisk(this)
         createNotificationChannels()
         StormUserStorage.ensureAndMigrateAsync(this)
     }

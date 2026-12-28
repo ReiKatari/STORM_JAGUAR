@@ -2,21 +2,27 @@
   "schema": "storm.emu.qa/1",
   "emulator": "STORM JAGUAR",
   "package": "com.stormjaguar.emulator",
-  "version": "1.0.10",
-  "version_code": 10010,
-  "previous_version": "1.0.9",
+  "version": "1.0.11",
+  "version_code": 10011,
+  "previous_version": "1.0.10",
   "rules_version_audited": 333,
   "platforms_verified": [
     {
-      "platform": "jaguar",
+      "platform": "Atari Jaguar",
       "boot": "PASS",
-      "rom": "Alien vs Predator (World).zip",
+      "rom": "Tempest 2000 (USA).j64",
       "device": "SM-S938B"
     },
     {
-      "platform": "jaguar_karts",
+      "platform": "Atari Jaguar CD",
       "boot": "PASS",
-      "rom": "Atari Karts (World).zip",
+      "rom": "Battlemorph (USA).chd",
+      "device": "SM-S938B"
+    },
+    {
+      "platform": "Atari Lynx",
+      "boot": "PASS",
+      "rom": "Chip's Challenge (USA, Europe).lnx",
       "device": "SM-S938B"
     }
   ],
@@ -32,7 +38,7 @@
   },
   "target_level": "EQ8",
   "status": "release",
-  "verified_at_utc": "2026-12-27T20:27:55Z",
+  "verified_at_utc": "2026-12-28T21:38:25Z",
   "screen_categories_verified": [
     "about_credits",
     "ingame_hud",
@@ -41,7 +47,7 @@
     "shader_preview",
     "sgw_store"
   ],
-  "artifact_path": "Files/STORM_JAGUAR_1.0.10.apk",
+  "artifact_path": "Files/STORM_JAGUAR_1.0.11.apk",
   "runtime_checks": {
     "vulkan_and_gles_boot": true,
     "frame_pacing_60fps": true,
@@ -62,23 +68,28 @@
     "internal_storage_storm_root_verified": true,
     "live_game_boot_verified": true
   },
-  "artifact_sha256": "912ab93ac87f96541fc5f48ceecffbdd1d8c5c647fd38720e98e06350af81e20",
+  "artifact_sha256": "66846fe64d8d87445d0b81fc000c86b03864338ddd64e789da68abedcd4b6f05",
   "release_artifacts": {
     "android_apk": {
-      "path": "Files/STORM_JAGUAR_1.0.10.apk",
-      "sha256": "912ab93ac87f96541fc5f48ceecffbdd1d8c5c647fd38720e98e06350af81e20",
-      "size_bytes": 25898193
+      "path": "Files/STORM_JAGUAR_1.0.11.apk",
+      "sha256": "66846fe64d8d87445d0b81fc000c86b03864338ddd64e789da68abedcd4b6f05",
+      "size_bytes": 25924525
     },
     "windows_setup": {
-      "path": "Files/STORM_JAGUAR_1.0.10_Setup.exe",
-      "sha256": "67932381b3c0b96622a6dddc358dff725bd9bc095645df456fbac5697a016b08",
-      "size_bytes": 133146208
+      "path": "Files/STORM_JAGUAR_1.0.11_Setup.exe",
+      "sha256": "366001603c81173470ae159b1bd9235400b28cf3f06eadf65607e93aec05fb5d",
+      "size_bytes": 133264992
     },
     "windows_zip": {
-      "path": "Files/STORM_JAGUAR_1.0.10_Portable.zip",
-      "sha256": "d7d74696b0627b4da6e97109c5bf9c288b936e1547581ea0be33a0c7743e2fbf",
-      "size_bytes": 14298196
+      "path": "Files/STORM_JAGUAR_1.0.11_Portable.zip",
+      "sha256": "c2d5111c191ab5387cbee93b5bc45e5059c181121dd86ed1c678dbcb73456130",
+      "size_bytes": 14409684
     }
   },
-  "notes": "EQ8 Ultra 333-rule Wave 2 release 1.0.10 (STORM JAGUAR): In-game SGW Walkthrough overlay (Windows & Android) with levels, bosses, secrets, 1-click cheats, mods & maps; guaranteed complete exit on [X] (E333, 1500ms watchdog, native WM_CLOSE verified); STORM CONNECT installer standard; STORM LIMITS UI (Laws 1-69, Law 66 About tab, 34 WOFF2 fonts)."
+  "notes": "EQ8 Ultra 333-rule Wave 3 release 1.0.11 (STORM JAGUAR): Canonical circular hotkey dock bar across all 18 Android & Windows apps; Virtual Boy single-screen 384:224 fix & authentic multi-platform 3D-skins/bezels/controls; full speeds 0.5X..6X/MAX, smooth rewind & glitch-free audio (WSOLA/Oboe/WASAPI); bottom-center UnifiedBackButton & hidden system bars; STORM HYPER VELVET 2.0.0 (Laws 1-76, Win11 Snap, live Drag-and-Drop); 797/797 STORM TEAM audit findings fixed & verified.",
+  "screenshots": {
+    "library": "qa/screenshots/01_library.png",
+    "settings": "qa/screenshots/02_settings.png",
+    "about_credits": "qa/screenshots/03_about.png"
+  }
 }

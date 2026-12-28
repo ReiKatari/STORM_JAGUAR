@@ -47,10 +47,10 @@ object BoxArtRepository {
     private const val USER_AGENT = "STORM-JAGUAR/1.0.7 (Android)"
     private const val FUZZY_MATCH_THRESHOLD = 0.58
 
-    private const val REPO_GB = "Atari_-_Jaguar"
-    private const val REPO_GBC = "Atari_-_Jaguar_CD"
-    private const val REPO_GBA = "Atari_-_Jaguar"
-    private const val REPO_POKEMON_MINI = "Atari_-_Lynx"
+    private const val REPO_JAGUAR = "Atari_-_Jaguar"
+    private const val REPO_JAGUAR_CD = "Atari_-_Jaguar_CD"
+    private const val REPO_COJAG = "Atari_-_Jaguar"
+    private const val REPO_LYNX = "Atari_-_Lynx"
 
     private data class IndexEntry(
         val fileName: String,
@@ -109,16 +109,14 @@ object BoxArtRepository {
     }
 
     private fun repoNameFor(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.JAGUAR, ConsoleSystem.JAGUAR_HOMEBREW, ConsoleSystem.COJAG -> REPO_GB
-        ConsoleSystem.JAGUAR_CD -> REPO_GBC
-        ConsoleSystem.COJAG -> REPO_GBA
-        ConsoleSystem.LYNX, ConsoleSystem.LYNX_II -> REPO_POKEMON_MINI
+        ConsoleSystem.JAGUAR, ConsoleSystem.JAGUAR_HOMEBREW -> REPO_JAGUAR
+        ConsoleSystem.JAGUAR_CD -> REPO_JAGUAR_CD
+        ConsoleSystem.COJAG -> REPO_COJAG
+        ConsoleSystem.LYNX, ConsoleSystem.LYNX_II -> REPO_LYNX
     }
 
     private fun assetNameFor(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.JAGUAR, ConsoleSystem.JAGUAR_HOMEBREW, ConsoleSystem.COJAG -> "boxart_index/jaguar.txt"
-        ConsoleSystem.JAGUAR_CD -> "boxart_index/jaguar_cd.txt"
-        ConsoleSystem.COJAG -> "boxart_index/jaguar.txt"
+        ConsoleSystem.JAGUAR, ConsoleSystem.JAGUAR_HOMEBREW, ConsoleSystem.JAGUAR_CD, ConsoleSystem.COJAG -> "boxart_index/jaguar.txt"
         ConsoleSystem.LYNX, ConsoleSystem.LYNX_II -> "boxart_index/lynx.txt"
     }
 
@@ -912,39 +910,18 @@ object BoxArtRepository {
     }
 
     private val japanRomajiAliases: Map<String, List<String>> = mapOf(
-        "golden sun" to listOf("ougon no taiyou hirakareshi fuuin"),
-        "golden sun the lost age" to listOf("ougon no taiyou ushinawareshi toki"),
-        "final fantasy tactics advance" to listOf("final fantasy tactics advance"),
-        "fire emblem" to listOf("fire emblem rekka no ken"),
-        "fire emblem the blazing blade" to listOf("fire emblem rekka no ken"),
-        "fire emblem the binding blade" to listOf("fire emblem fuuin no tsurugi"),
-        "fire emblem the sacred stones" to listOf("fire emblem seima no kouseki"),
-        "the legend of zelda the minish cap" to listOf("zelda no densetsu fushigi no boushi"),
-        "legend of zelda the the minish cap" to listOf("zelda no densetsu fushigi no boushi"),
-        "the legend of zelda links awakening dx" to listOf("zelda no densetsu yume o miru shima dx"),
-        "legend of zelda the links awakening dx" to listOf("zelda no densetsu yume o miru shima dx"),
-        "the legend of zelda oracle of seasons" to listOf("zelda no densetsu fushigi no ki no mi daichi no shou"),
-        "the legend of zelda oracle of ages" to listOf("zelda no densetsu fushigi no ki no mi jikuu no shou"),
-        "castlevania aria of sorrow" to listOf("castlevania akatsuki no minuet"),
-        "castlevania harmony of dissonance" to listOf("castlevania byakuya no concerto"),
-        "castlevania circle of the moon" to listOf("akumajou dracula circle of the moon"),
-        "advance wars" to listOf("game boy wars advance 1 2"),
-        "advance wars 2 black hole rising" to listOf("game boy wars advance 1 2"),
-        "mario and luigi superstar saga" to listOf("mario and luigi rpg"),
-        "mario kart super circuit" to listOf("mario kart advance"),
-        "kirby nightmare in dream land" to listOf("hoshi no kirby yume no izumi deluxe"),
-        "kirby and the amazing mirror" to listOf("hoshi no kirby kagami no daimeikyuu"),
-        "tactics ogre the knight of lodis" to listOf("tactics ogre gaiden the knight of lodis"),
-        "mega man battle network" to listOf("battle network rockman exe"),
-        "mega man zero" to listOf("rockman zero"),
-        "mega man zero 2" to listOf("rockman zero 2"),
-        "mega man zero 3" to listOf("rockman zero 3"),
-        "mega man zero 4" to listOf("rockman zero 4"),
-        "pokemon red" to listOf("pocket monsters aka"),
-        "pokemon blue" to listOf("pocket monsters ao"),
-        "pokemon yellow" to listOf("pocket monsters pikachu"),
-        "pokemon gold" to listOf("pocket monsters kin"),
-        "pokemon silver" to listOf("pocket monsters gin"),
+        "tempest 2000" to listOf("tempest 2000"),
+        "alien vs predator" to listOf("alien vs predator"),
+        "doom" to listOf("doom"),
+        "wolfenstein 3d" to listOf("wolfenstein 3d"),
+        "iron soldier" to listOf("iron soldier"),
+        "rayman" to listOf("rayman"),
+        "battlemorph" to listOf("battlemorph"),
+        "blue lightning" to listOf("blue lightning"),
+        "chips challenge" to listOf("chip s challenge"),
+        "california games" to listOf("california games"),
+        "toki" to listOf("toki"),
+        "raiden" to listOf("raiden"),
     )
 
     private fun buildSgwTitleVariants(

@@ -50,11 +50,11 @@ enum class SgwPlatform(
         }
 
         fun fromNativePlatform(platform: Int): SgwPlatform = when (platform) {
-            NativeCore.PLATFORM_SGB -> LYNX
-            NativeCore.PLATFORM_ANALOGUE_POCKET -> JAGUAR_HOMEBREW
-            NativeCore.PLATFORM_GBC -> JAGUAR_CD
-            NativeCore.PLATFORM_GBA -> COJAG
-            NativeCore.PLATFORM_POKEMON_MINI -> LYNX_II
+            NativeCore.PLATFORM_LYNX -> LYNX
+            NativeCore.PLATFORM_JAGUAR_HOMEBREW -> JAGUAR_HOMEBREW
+            NativeCore.PLATFORM_JAGUAR_CD -> JAGUAR_CD
+            NativeCore.PLATFORM_COJAG -> COJAG
+            NativeCore.PLATFORM_LYNX_II -> LYNX_II
             else -> JAGUAR
         }
     }

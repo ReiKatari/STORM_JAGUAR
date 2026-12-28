@@ -46,19 +46,19 @@ object JaguarPrefs {
 
     val autoSkinBezelOrientationState = mutableStateOf(false)
     val coreConfigState = mutableStateOf(JaguarCoreConfig())
-    val gbSkinState = mutableStateOf("dmg_classic")
-    val gbcSkinState = mutableStateOf("gbc_atomic_purple")
-    val gbaSkinState = mutableStateOf("gba_indigo")
-    val pmSkinState = mutableStateOf("pm_wooper_blue")
-    val gbSkinDimmingState = mutableIntStateOf(100)
-    val gbcSkinDimmingState = mutableIntStateOf(100)
-    val gbaSkinDimmingState = mutableIntStateOf(100)
-    val pmSkinDimmingState = mutableIntStateOf(100)
+    val jaguarSkinState = mutableStateOf("jag_classic")
+    val jagCdSkinState = mutableStateOf("jagcd_classic")
+    val cojagSkinState = mutableStateOf("cojag_arcade")
+    val lynxSkinState = mutableStateOf("lynx_classic")
+    val jaguarSkinDimmingState = mutableIntStateOf(100)
+    val jagCdSkinDimmingState = mutableIntStateOf(100)
+    val cojagSkinDimmingState = mutableIntStateOf(100)
+    val lynxSkinDimmingState = mutableIntStateOf(100)
 
-    val gbOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.JAGUAR))
-    val gbcOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.JAGUAR_CD))
-    val gbaOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.COJAG))
-    val pmOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.LYNX_II))
+    val jaguarOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.JAGUAR))
+    val jagCdOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.JAGUAR_CD))
+    val cojagOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.COJAG))
+    val lynxOverlayState = mutableStateOf(defaultOverlayFor(ConsoleSystem.LYNX))
     val romFoldersState = mutableStateOf<List<String>>(emptyList())
     val raHardcoreState = mutableStateOf(false)
     val installedVulkanDriversState = mutableStateOf<List<InstalledVulkanDriver>>(emptyList())
@@ -113,8 +113,8 @@ object JaguarPrefs {
             buttonStyle = "pm_wooper_blue",
             shaderOverlay = NativeCore.FILTER_NEAREST,
             showShoulders = false,
-            portraitControls = OrientationControlsLayout.defaultPortraitPokemonMini(),
-            landscapeControls = OrientationControlsLayout.defaultLandscapePokemonMini(),
+            portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = false),
+            landscapeControls = OrientationControlsLayout.defaultLandscape(),
         )
     }
 
@@ -155,11 +155,11 @@ object JaguarPrefs {
                 return if (f.isFile) f.absolutePath else cur
             }
             loaded = loaded.copy(
-                biosGbPath = seed(loaded.biosGbPath, "gb_bios.bin"),
-                biosGbcPath = seed(loaded.biosGbcPath, "gbc_bios.bin"),
-                biosGbaPath = seed(loaded.biosGbaPath, "gba_bios.bin"),
-                biosSgbPath = seed(loaded.biosSgbPath, "sgb_bios.bin"),
-                biosMinPath = seed(loaded.biosMinPath, "bios.min"),
+                biosPrimaryPath = seed(loaded.biosPrimaryPath, "jagboot.rom"),
+                biosSecondaryPath = seed(loaded.biosSecondaryPath, "jaguar_cd.rom"),
+                biosHandheldPath = seed(loaded.biosHandheldPath, "lynxboot.img"),
+                biosAddonPath = seed(loaded.biosAddonPath, "cojag_bios.rom"),
+                biosExtraPath = seed(loaded.biosExtraPath, "lynx2.img"),
             )
             prefs.edit()
                 .putString("core_config_json", json.encodeToString(loaded))
@@ -191,20 +191,20 @@ object JaguarPrefs {
         // Apply saved app language immediately
         applyAppLanguage(loaded.appLanguage)
 
-        gbSkinState.value = prefs.getString("gb_console_skin", "dmg_classic") ?: "dmg_classic"
-        gbcSkinState.value = prefs.getString("gbc_console_skin", "gbc_atomic_purple") ?: "gbc_atomic_purple"
-        gbaSkinState.value = prefs.getString("gba_console_skin", "gba_indigo") ?: "gba_indigo"
-        pmSkinState.value = prefs.getString("pm_console_skin", "pm_wooper_blue") ?: "pm_wooper_blue"
+        jaguarSkinState.value = prefs.getString("jaguar_skin", "jag_classic") ?: "jag_classic"
+        jagCdSkinState.value = prefs.getString("jaguar_cd_skin", "jagcd_classic") ?: "jagcd_classic"
+        cojagSkinState.value = prefs.getString("cojag_skin", "cojag_arcade") ?: "cojag_arcade"
+        lynxSkinState.value = prefs.getString("lynx_skin", "lynx_classic") ?: "lynx_classic"
 
-        gbSkinDimmingState.intValue = prefs.getInt("gb_skin_dimming", 100).coerceIn(30, 100)
-        gbcSkinDimmingState.intValue = prefs.getInt("gbc_skin_dimming", 100).coerceIn(30, 100)
-        gbaSkinDimmingState.intValue = prefs.getInt("gba_skin_dimming", 100).coerceIn(30, 100)
-        pmSkinDimmingState.intValue = prefs.getInt("pm_skin_dimming", 100).coerceIn(30, 100)
+        jaguarSkinDimmingState.intValue = prefs.getInt("jaguar_dimming", 100).coerceIn(30, 100)
+        jagCdSkinDimmingState.intValue = prefs.getInt("jaguar_cd_dimming", 100).coerceIn(30, 100)
+        cojagSkinDimmingState.intValue = prefs.getInt("cojag_dimming", 100).coerceIn(30, 100)
+        lynxSkinDimmingState.intValue = prefs.getInt("lynx_dimming", 100).coerceIn(30, 100)
 
-        gbOverlayState.value = loadOverlayProfile(ConsoleSystem.JAGUAR)
-        gbcOverlayState.value = loadOverlayProfile(ConsoleSystem.JAGUAR_CD)
-        gbaOverlayState.value = loadOverlayProfile(ConsoleSystem.COJAG)
-        pmOverlayState.value = loadOverlayProfile(ConsoleSystem.LYNX_II)
+        jaguarOverlayState.value = loadOverlayProfile(ConsoleSystem.JAGUAR)
+        jagCdOverlayState.value = loadOverlayProfile(ConsoleSystem.JAGUAR_CD)
+        cojagOverlayState.value = loadOverlayProfile(ConsoleSystem.COJAG)
+        lynxOverlayState.value = loadOverlayProfile(ConsoleSystem.LYNX)
         romFoldersState.value = loadRomFolders()
         raHardcoreState.value = prefs.getBoolean("ra_hardcore", false)
         installedVulkanDriversState.value = loadInstalledVulkanDrivers()
@@ -212,7 +212,7 @@ object JaguarPrefs {
         _sgwInstalledMetaFlow.value = getSgwInstalledMeta()
         hiddenPauseTilesState.value = loadHiddenPauseTilesInternal()
         pauseTileOrderState.value = loadPauseTileOrderInternal()
-        activeVirtualPortState.intValue = 1
+        activeVirtualPortState.intValue = prefs.getInt("active_virtual_port", 1).coerceIn(1, 2)
         devicePortAssignmentsState.value = loadDevicePortAssignmentsInternal()
     }
 
@@ -387,58 +387,58 @@ object JaguarPrefs {
     }
 
     fun getSkinKey(system: ConsoleSystem): String = when (system) {
-        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> gbSkinState.value
-        ConsoleSystem.JAGUAR_CD -> gbcSkinState.value
-        ConsoleSystem.COJAG -> gbaSkinState.value
-        ConsoleSystem.LYNX_II -> pmSkinState.value
+        ConsoleSystem.JAGUAR, ConsoleSystem.JAGUAR_HOMEBREW -> jaguarSkinState.value
+        ConsoleSystem.JAGUAR_CD -> jagCdSkinState.value
+        ConsoleSystem.COJAG -> cojagSkinState.value
+        ConsoleSystem.LYNX, ConsoleSystem.LYNX_II -> lynxSkinState.value
     }
 
     fun setSkinKey(system: ConsoleSystem, key: String) {
         when (system) {
-            ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> {
-                gbSkinState.value = key
-                prefs.edit().putString("gb_console_skin", key).apply()
+            ConsoleSystem.JAGUAR, ConsoleSystem.JAGUAR_HOMEBREW -> {
+                jaguarSkinState.value = key
+                prefs.edit().putString("jaguar_skin", key).apply()
             }
             ConsoleSystem.JAGUAR_CD -> {
-                gbcSkinState.value = key
-                prefs.edit().putString("gbc_console_skin", key).apply()
+                jagCdSkinState.value = key
+                prefs.edit().putString("jaguar_cd_skin", key).apply()
             }
             ConsoleSystem.COJAG -> {
-                gbaSkinState.value = key
-                prefs.edit().putString("gba_console_skin", key).apply()
+                cojagSkinState.value = key
+                prefs.edit().putString("cojag_skin", key).apply()
             }
-            ConsoleSystem.LYNX_II -> {
-                pmSkinState.value = key
-                prefs.edit().putString("pm_console_skin", key).apply()
+            ConsoleSystem.LYNX, ConsoleSystem.LYNX_II -> {
+                lynxSkinState.value = key
+                prefs.edit().putString("lynx_skin", key).apply()
             }
         }
     }
 
     fun getSkinDimming(system: ConsoleSystem): Int = when (system) {
-        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> gbSkinDimmingState.intValue
-        ConsoleSystem.JAGUAR_CD -> gbcSkinDimmingState.intValue
-        ConsoleSystem.COJAG -> gbaSkinDimmingState.intValue
-        ConsoleSystem.LYNX_II -> pmSkinDimmingState.intValue
+        ConsoleSystem.JAGUAR, ConsoleSystem.JAGUAR_HOMEBREW -> jaguarSkinDimmingState.intValue
+        ConsoleSystem.JAGUAR_CD -> jagCdSkinDimmingState.intValue
+        ConsoleSystem.COJAG -> cojagSkinDimmingState.intValue
+        ConsoleSystem.LYNX, ConsoleSystem.LYNX_II -> lynxSkinDimmingState.intValue
     }
 
     fun setSkinDimming(system: ConsoleSystem, percent: Int) {
         val clamped = percent.coerceIn(30, 100)
         when (system) {
-            ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> {
-                gbSkinDimmingState.intValue = clamped
-                prefs.edit().putInt("gb_skin_dimming", clamped).apply()
+            ConsoleSystem.JAGUAR, ConsoleSystem.JAGUAR_HOMEBREW -> {
+                jaguarSkinDimmingState.intValue = clamped
+                prefs.edit().putInt("jaguar_dimming", clamped).apply()
             }
             ConsoleSystem.JAGUAR_CD -> {
-                gbcSkinDimmingState.intValue = clamped
-                prefs.edit().putInt("gbc_skin_dimming", clamped).apply()
+                jagCdSkinDimmingState.intValue = clamped
+                prefs.edit().putInt("jaguar_cd_dimming", clamped).apply()
             }
             ConsoleSystem.COJAG -> {
-                gbaSkinDimmingState.intValue = clamped
-                prefs.edit().putInt("gba_skin_dimming", clamped).apply()
+                cojagSkinDimmingState.intValue = clamped
+                prefs.edit().putInt("cojag_dimming", clamped).apply()
             }
-            ConsoleSystem.LYNX_II -> {
-                pmSkinDimmingState.intValue = clamped
-                prefs.edit().putInt("pm_skin_dimming", clamped).apply()
+            ConsoleSystem.LYNX, ConsoleSystem.LYNX_II -> {
+                lynxSkinDimmingState.intValue = clamped
+                prefs.edit().putInt("lynx_dimming", clamped).apply()
             }
         }
     }
@@ -519,8 +519,8 @@ object JaguarPrefs {
                         decoded.copy(
                             layoutVersion = 12,
                             showShoulders = false,
-                            portraitControls = OrientationControlsLayout.defaultPortraitPokemonMini(),
-                            landscapeControls = OrientationControlsLayout.defaultLandscapePokemonMini(),
+                            portraitControls = OrientationControlsLayout.defaultPortrait(hasShoulders = false),
+                            landscapeControls = OrientationControlsLayout.defaultLandscape(),
                         )
                     } else {
                         decoded.copy(
@@ -556,18 +556,18 @@ object JaguarPrefs {
     }
 
     fun getOverlayProfile(system: ConsoleSystem): SystemOverlayProfile = when (system) {
-        ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> gbOverlayState.value
-        ConsoleSystem.JAGUAR_CD -> gbcOverlayState.value
-        ConsoleSystem.COJAG -> gbaOverlayState.value
-        ConsoleSystem.LYNX_II -> pmOverlayState.value
+        ConsoleSystem.JAGUAR, ConsoleSystem.JAGUAR_HOMEBREW -> jaguarOverlayState.value
+        ConsoleSystem.JAGUAR_CD -> jagCdOverlayState.value
+        ConsoleSystem.COJAG -> cojagOverlayState.value
+        ConsoleSystem.LYNX, ConsoleSystem.LYNX_II -> lynxOverlayState.value
     }
 
     fun saveOverlayProfile(system: ConsoleSystem, profile: SystemOverlayProfile) {
         when (system) {
-            ConsoleSystem.JAGUAR, ConsoleSystem.LYNX, ConsoleSystem.JAGUAR_HOMEBREW -> gbOverlayState.value = profile
-            ConsoleSystem.JAGUAR_CD -> gbcOverlayState.value = profile
-            ConsoleSystem.COJAG -> gbaOverlayState.value = profile
-            ConsoleSystem.LYNX_II -> pmOverlayState.value = profile
+            ConsoleSystem.JAGUAR, ConsoleSystem.JAGUAR_HOMEBREW -> jaguarOverlayState.value = profile
+            ConsoleSystem.JAGUAR_CD -> jagCdOverlayState.value = profile
+            ConsoleSystem.COJAG -> cojagOverlayState.value = profile
+            ConsoleSystem.LYNX, ConsoleSystem.LYNX_II -> lynxOverlayState.value = profile
         }
         prefs.edit().putString(overlayPrefKey(system), json.encodeToString(profile)).apply()
         prefsRevisionState.intValue++
@@ -825,9 +825,10 @@ object JaguarPrefs {
         prefsRevisionState.intValue++
     }
 
-    fun setActiveVirtualPort(@Suppress("UNUSED_PARAMETER") port: Int) {
-        activeVirtualPortState.intValue = 1
-        prefs.edit().putInt("active_virtual_port", 1).apply()
+    fun setActiveVirtualPort(port: Int) {
+        val clamped = port.coerceIn(1, 2)
+        activeVirtualPortState.intValue = clamped
+        prefs.edit().putInt("active_virtual_port", clamped).apply()
         prefsRevisionState.intValue++
     }
 
@@ -1062,15 +1063,15 @@ object JaguarPrefs {
 
     fun exportAllPrefsJson(): String = buildString {
         appendLine("{")
-        appendLine("  \"gbSkin\": \"${gbSkinState.value}\",")
-        appendLine("  \"gbcSkin\": \"${gbcSkinState.value}\",")
-        appendLine("  \"gbaSkin\": \"${gbaSkinState.value}\",")
-        appendLine("  \"pmSkin\": \"${pmSkinState.value}\",")
+        appendLine("  \"jaguarSkin\": \"${jaguarSkinState.value}\",")
+        appendLine("  \"jagCdSkin\": \"${jagCdSkinState.value}\",")
+        appendLine("  \"cojagSkin\": \"${cojagSkinState.value}\",")
+        appendLine("  \"lynxSkin\": \"${lynxSkinState.value}\",")
         appendLine("  \"coreConfig\": ${json.encodeToString(coreConfigState.value)},")
-        appendLine("  \"gbOverlay\": ${json.encodeToString(gbOverlayState.value)},")
-        appendLine("  \"gbcOverlay\": ${json.encodeToString(gbcOverlayState.value)},")
-        appendLine("  \"gbaOverlay\": ${json.encodeToString(gbaOverlayState.value)},")
-        appendLine("  \"pmOverlay\": ${json.encodeToString(pmOverlayState.value)}")
+        appendLine("  \"jaguarOverlay\": ${json.encodeToString(jaguarOverlayState.value)},")
+        appendLine("  \"jagCdOverlay\": ${json.encodeToString(jagCdOverlayState.value)},")
+        appendLine("  \"cojagOverlay\": ${json.encodeToString(cojagOverlayState.value)},")
+        appendLine("  \"lynxOverlay\": ${json.encodeToString(lynxOverlayState.value)}")
         append("}")
     }
 }

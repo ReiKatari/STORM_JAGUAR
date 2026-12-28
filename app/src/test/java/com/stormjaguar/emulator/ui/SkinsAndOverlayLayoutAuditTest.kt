@@ -55,11 +55,11 @@ class SkinsAndOverlayLayoutAuditTest {
     )
 
     private val allPlatforms = listOf(
-        PlatformSpec("GB", NativeCore.PLATFORM_GB, ConsoleSystem.JAGUAR, 160, 144),
-        PlatformSpec("SGB", NativeCore.PLATFORM_SGB, ConsoleSystem.JAGUAR, 256, 224),
-        PlatformSpec("GBC", NativeCore.PLATFORM_GBC, ConsoleSystem.JAGUAR_CD, 160, 144),
-        PlatformSpec("GBA", NativeCore.PLATFORM_GBA, ConsoleSystem.COJAG, 240, 160),
-        PlatformSpec("POKEMON_MINI", NativeCore.PLATFORM_POKEMON_MINI, ConsoleSystem.LYNX_II, 96, 64),
+        PlatformSpec("JAGUAR", ConsoleSystem.JAGUAR.id, ConsoleSystem.JAGUAR, 320, 240),
+        PlatformSpec("LYNX", ConsoleSystem.LYNX.id, ConsoleSystem.LYNX, 160, 102),
+        PlatformSpec("JAGUAR_CD", ConsoleSystem.JAGUAR_CD.id, ConsoleSystem.JAGUAR_CD, 320, 240),
+        PlatformSpec("COJAG", ConsoleSystem.COJAG.id, ConsoleSystem.COJAG, 320, 240),
+        PlatformSpec("LYNX_II", ConsoleSystem.LYNX_II.id, ConsoleSystem.LYNX_II, 160, 102),
     )
 
     private fun collectActiveControlBoxes(
@@ -67,7 +67,7 @@ class SkinsAndOverlayLayoutAuditTest {
         profile: SystemOverlayProfile,
         r: ResolvedControlRects,
     ): List<Pair<String, Rect>> {
-        val isPm = system == ConsoleSystem.LYNX_II
+        val isPm = false
         val showShoulders = !isPm && profile.showShoulders
         val out = mutableListOf<Pair<String, Rect>>()
 
@@ -121,18 +121,18 @@ class SkinsAndOverlayLayoutAuditTest {
 
     @Test
     fun everyPlatformHasAtLeastTenUniqueConsoleSkinsOnAndroidAndWindows() {
-        val gbSkins = JaguarSkinId.forSystem(ConsoleSystem.JAGUAR).filter { it != JaguarSkinId.NONE }
-        val gbcSkins = JaguarSkinId.forSystem(ConsoleSystem.JAGUAR_CD).filter { it != JaguarSkinId.NONE }
-        val gbaSkins = JaguarSkinId.forSystem(ConsoleSystem.COJAG).filter { it != JaguarSkinId.NONE }
-        val pmSkins = JaguarSkinId.forSystem(ConsoleSystem.LYNX_II).filter { it != JaguarSkinId.NONE }
+        val jagSkins = JaguarSkinId.forSystem(ConsoleSystem.JAGUAR).filter { it != JaguarSkinId.NONE }
+        val jagCdSkins = JaguarSkinId.forSystem(ConsoleSystem.JAGUAR_CD).filter { it != JaguarSkinId.NONE }
+        val cojagSkins = JaguarSkinId.forSystem(ConsoleSystem.COJAG).filter { it != JaguarSkinId.NONE }
+        val lynxSkins = JaguarSkinId.forSystem(ConsoleSystem.LYNX_II).filter { it != JaguarSkinId.NONE }
 
-        assertTrue("GB skins must be >= 12 (found ${gbSkins.size})", gbSkins.size >= 12)
-        assertTrue("GBC skins must be >= 12 (found ${gbcSkins.size})", gbcSkins.size >= 12)
-        assertTrue("GBA skins must be >= 16 (found ${gbaSkins.size})", gbaSkins.size >= 16)
-        assertTrue("Pokemon Mini skins must be >= 10 (found ${pmSkins.size})", pmSkins.size >= 10)
+        assertTrue("Jaguar skins must be >= 12 (found ${jagSkins.size})", jagSkins.size >= 12)
+        assertTrue("Jaguar CD skins must be >= 12 (found ${jagCdSkins.size})", jagCdSkins.size >= 12)
+        assertTrue("CoJag skins must be >= 16 (found ${cojagSkins.size})", cojagSkins.size >= 16)
+        assertTrue("Lynx skins must be >= 10 (found ${lynxSkins.size})", lynxSkins.size >= 10)
 
         // Verify unique keys
-        val allNonNone = gbSkins + gbcSkins + gbaSkins + pmSkins
+        val allNonNone = jagSkins + jagCdSkins + cojagSkins + lynxSkins
         assertEquals(allNonNone.size, allNonNone.map { it.key }.distinct().size)
 
         // Verify Windows Rust skins3d_manifest.json has >= 15 entries and all assets exist
@@ -286,11 +286,11 @@ class SkinsAndOverlayLayoutAuditTest {
 
         // 3. Region badge resolution across GB / SGB / GBC / GBA / Pokemon Mini
         val testRoms = listOf(
-            RomEntry("u1", "Tetris (USA).gb", "TETRIS", NativeCore.PLATFORM_GB, "", RomRepository.resolveNormalizedRomRegion("WW", "Tetris (USA).gb"), 1L, "m1", 32768L, 0) to "USA",
-            RomEntry("u2", "Donkey Kong (USA, Europe) (SGB Enhanced).sgb", "DONKEY KONG", NativeCore.PLATFORM_SGB, "", RomRepository.resolveNormalizedRomRegion("WW", "Donkey Kong (USA, Europe) (SGB Enhanced).sgb"), 2L, "m2", 524288L, NativeCore.HW_SGB) to "USA",
-            RomEntry("u3", "The Legend of Zelda - Oracle of Ages (Europe).gbc", "ZELDA", NativeCore.PLATFORM_GBC, "AZ8P", RomRepository.resolveNormalizedRomRegion("WW", "The Legend of Zelda - Oracle of Ages (Europe).gbc"), 3L, "m3", 1048576L, NativeCore.HW_CGB) to "EUR",
-            RomEntry("u4", "Metroid Fusion (USA) [RUS].gba", "METROID4", NativeCore.PLATFORM_GBA, "AMTE", RomRepository.resolveNormalizedRomRegion("USA", "Metroid Fusion (USA) [RUS].gba"), 4L, "m4", 8388608L, 0) to "USA",
-            RomEntry("u5", "Pokemon Party mini (Japan).min", "PARTY MINI", NativeCore.PLATFORM_POKEMON_MINI, "MPMJ", RomRepository.resolveNormalizedRomRegion("JPN", "Pokemon Party mini (Japan).min"), 5L, "m5", 524288L, NativeCore.HW_SHOCK) to "JPN",
+            RomEntry("u1", "Tempest 2000 (USA).j64", "TEMPEST 2000", NativeCore.PLATFORM_JAGUAR, "", RomRepository.resolveNormalizedRomRegion("WW", "Tempest 2000 (USA).j64"), 1L, "m1", 2097152L, 0) to "USA",
+            RomEntry("u2", "Chip's Challenge (USA, Europe).lnx", "CHIPS", NativeCore.PLATFORM_LYNX, "", RomRepository.resolveNormalizedRomRegion("WW", "Chip's Challenge (USA, Europe).lnx"), 2L, "m2", 131072L, 0) to "USA",
+            RomEntry("u3", "Battlemorph (Europe).chd", "BATTLEMORPH", NativeCore.PLATFORM_JAGUAR_CD, "", RomRepository.resolveNormalizedRomRegion("WW", "Battlemorph (Europe).chd"), 3L, "m3", 1048576L, 0) to "EUR",
+            RomEntry("u4", "Area 51 (USA).chd", "AREA 51", NativeCore.PLATFORM_COJAG, "", RomRepository.resolveNormalizedRomRegion("USA", "Area 51 (USA).chd"), 4L, "m4", 8388608L, 0) to "USA",
+            RomEntry("u5", "Blue Lightning (Japan).lnx", "BLUE LIGHTNING", NativeCore.PLATFORM_LYNX_II, "", RomRepository.resolveNormalizedRomRegion("JPN", "Blue Lightning (Japan).lnx"), 5L, "m5", 131072L, 0) to "JPN",
         )
         for ((rom, expectedCode) in testRoms) {
             val (_, code) = resolveRomRegionBadge(rom)

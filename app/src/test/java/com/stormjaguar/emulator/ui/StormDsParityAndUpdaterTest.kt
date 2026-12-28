@@ -151,8 +151,8 @@ class StormDsParityAndUpdaterTest {
         assertEquals(52, com.stormjaguar.emulator.ui.emulator.skin.JaguarSkinId.entries.size)
         assertEquals(19, com.stormjaguar.emulator.ui.emulator.overlay.ButtonThemeManager.STYLES.size)
         assertTrue(ru.stormgames.jaguar.NativeCore.KEY_C != 0)
-        assertTrue(ru.stormgames.jaguar.NativeCore.KEY_POWER != 0)
-        assertTrue(ru.stormgames.jaguar.NativeCore.KEY_SHAKE != 0)
+        assertTrue(ru.stormgames.jaguar.NativeCore.KEY_OPTION != 0)
+        assertTrue(ru.stormgames.jaguar.NativeCore.KEY_PAUSE != 0)
     }
 
     @Test
@@ -611,16 +611,18 @@ class StormDsParityAndUpdaterTest {
         val repoRoot = resolveRepoRoot()
 
         val gradle = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradle.contains("versionCode = 10010"))
-        assertTrue(gradle.contains("versionName = \"1.0.10\""))
+        val expectedVer = Regex("""versionName\s*=\s*"([^"]+)"""").find(gradle)!!.groupValues[1]
+        val expectedCode = expectedVer.split(".").let { it[0].toInt() * 10000 + it[1].toInt() * 100 + it[2].toInt() }
+        assertTrue(gradle.contains("versionCode = $expectedCode"))
+        assertTrue(gradle.contains("versionName = \"$expectedVer\""))
 
         val coreHeader = File(repoRoot, "core/include/storm_jaguar_core.h").readText(Charsets.UTF_8)
-        assertTrue(coreHeader.contains("#define STORM_JAGUAR_VERSION_STRING \"1.0.10\""))
+        assertTrue(coreHeader.contains("#define STORM_JAGUAR_VERSION_STRING \"$expectedVer\""))
 
         val cargoToml = File(repoRoot, "windows/Cargo.toml").readText(Charsets.UTF_8)
-        assertTrue(cargoToml.contains("version = \"1.0.10\""))
+        assertTrue(cargoToml.contains("version = \"$expectedVer\""))
         val programCs = File(repoRoot, "windows/installer/Program.cs").readText(Charsets.UTF_8)
-        assertTrue(programCs.contains("AppVersion = \"1.0.10\""))
+        assertTrue(programCs.contains("AppVersion = \"$expectedVer\""))
 
         val installerPs1 = File(repoRoot, "windows/Build_Installer.ps1").readText(Charsets.UTF_8)
         assertTrue(installerPs1.contains("Cargo.toml"))
@@ -646,7 +648,7 @@ class StormDsParityAndUpdaterTest {
 
         val skinView = File(repoRoot, "app/src/main/java/com/stormjaguar/emulator/ui/emulator/skin/ConsoleSkinOverlayView.kt").readText(Charsets.UTF_8)
         assertFalse(skinView.contains("STORM mini AURORA"))
-        assertTrue(skinView.contains("STORM MINI AURORA"))
+        assertTrue(skinView.contains("STORM AURORA JAGUAR"))
 
         val winAppJs = File(repoRoot, "windows/ui/app.js").readText(Charsets.UTF_8)
         assertTrue(winAppJs.contains("skin3d_id"))
@@ -811,11 +813,12 @@ class StormDsParityAndUpdaterTest {
     fun storm_jaguar_single_core_arm64_wx_jit_and_vulkan_portability_contracts_hold() {
         val repoRoot = resolveRepoRoot()
         val gradleText = File(repoRoot, "app/build.gradle.kts").readText(Charsets.UTF_8)
-        assertTrue(gradleText.contains("versionName = \"1.0.10\""))
+        val expectedVer2 = Regex("""versionName\s*=\s*"([^"]+)"""").find(gradleText)!!.groupValues[1]
+        assertTrue(gradleText.contains("versionName = \"$expectedVer2\""))
         assertTrue(gradleText.contains("targets(\"storm_jaguar_core\", \"storm_jaguar_vj\", \"storm_jaguar_handy\")"))
 
         val headerText = File(repoRoot, "core/include/storm_jaguar_core.h").readText(Charsets.UTF_8)
-        assertTrue(headerText.contains("STORM_JAGUAR_VERSION_STRING \"1.0.10\""))
+        assertTrue(headerText.contains("STORM_JAGUAR_VERSION_STRING \"$expectedVer2\""))
 
         val compilerHpp = File(repoRoot, "core/src/storm_compiler.hpp").readText(Charsets.UTF_8)
         assertTrue(compilerHpp.contains("FASTMEM_SLOT_COUNT = 16"))
